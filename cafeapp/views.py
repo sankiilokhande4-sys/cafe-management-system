@@ -1102,3 +1102,114 @@ def my_orders(request, table_id):
             "orders": orders,
         }
     )
+
+# =====================================================
+# LIVE TABLE MAP: add this block to the end of views.py
+# =====================================================
+#
+# 3) In urls.py, add these three paths (keep your own URL style):
+#        path("admin-table-map/", views.admin_table_map, name="admin_table_map"),
+#        path("admin-table-map/status/", views.admin_table_status, name="admin_table_status"),
+#        path("admin-table-map/action/", views.admin_table_action, name="admin_table_action"),
+#
+# 4) Put admin_table_map.html in templates/cafeapp/ (next to admin_menu.html).
+# =====================================================
+
+
+# =========================
+# LIVE TABLE MAP
+# =========================
+import json
+# Orders that still occupy a table.
+ACTIVE_ORDER_STATUSES = ["pending", "preparing", "ready"]
+
+# Order status in the database -> colour state on the map.
+MAP_STATE = {
+    "pending": "new",          # red, waiting for Accept
+    "preparing": "preparing",  # orange
+    "ready": "served",         # green
+}
+
+# If a table has several active orders, show the most urgent one.
+MAP_PRIORITY = {"new": 3, "preparing": 2, "served": 1}
+
+
+@user_passes_test(is_admin_user, login_url="/admin-login/")
+def admin_table_map(request):
+    return render(request, "cafeapp/admin_table_map.html")
+
+
+@never_cache
+@user_passes_test(is_admin_user, login_url="/admin-login/")
+def admin_table_status(request):
+    """JSON used by the map. Tables with no active order are left out (shown as free)."""
+    orders = (
+        Order.objects
+        .select_related("table")
+        .prefetch_related("items")
+        .filter(status__in=ACTIVE_ORDER_STATUSES)
+        .order_by("order_time")
+    )
+
+    tables = {}
+
+    for order in orders:
+        key = str(order.table.table_number)
+        state = MAP_STATE[order.status]
+
+        row = tables.setdefault(key, {
+            "table": key,
+            "status": state,
+            "items": 0,
+            "total": Decimal("0"),
+            "since": order.order_time.isoformat(),   # earliest active order
+        })
+
+        if MAP_PRIORITY[state] > MAP_PRIORITY[row["status"]]:
+            row["status"] = state
+
+        row["items"] += sum(item.quantity for item in order.items.all())
+        row["total"] += order.total_amount
+
+    for row in tables.values():
+        row["total"] = float(row["total"])
+
+    return JsonResponse({"tables": list(tables.values())})
+
+
+@user_passes_test(is_admin_user, login_url="/admin-login/")
+@require_POST
+def admin_table_action(request):
+    """Buttons in the map's side panel. Body: {"table": "T3", "status": "preparing|served|free"}"""
+    try:
+        data = json.loads(request.body or "{}")
+    except ValueError:
+        return JsonResponse({"success": False, "error": "Bad request."}, status=400)
+
+    table_number = str(data.get("table", "")).strip()
+    action = data.get("status")
+
+    # button -> (orders it applies to, new order status)
+    rules = {
+        "preparing": (["pending"], "preparing"),                 # Accept order
+        "served": (["pending", "preparing"], "ready"),           # Mark served
+        "free": (ACTIVE_ORDER_STATUSES, "completed"),            # Close table
+    }
+
+    if not table_number or action not in rules:
+        return JsonResponse({"success": False, "error": "Bad request."}, status=400)
+
+    from_statuses, to_status = rules[action]
+
+    orders = Order.objects.filter(
+        table__table_number=table_number,
+        status__in=from_statuses,
+    )
+
+    updated = 0
+    for order in orders:
+        order.status = to_status
+        order.save()
+        updated += 1
+
+    return JsonResponse({"success": True, "updated": updated})

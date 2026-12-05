@@ -970,6 +970,104 @@
         }
 
 
+        /* =========================================
+           COLLAPSIBLE SIDEBAR
+        ========================================= */
+        .sidebar {
+            transition: width 0.28s ease, padding 0.28s ease;
+        }
+        .main {
+            transition: width 0.28s ease, margin-left 0.28s ease;
+        }
+        .brand { position: relative; }
+        .brand-content { min-width: 0; }
+        .brand-text {
+            min-width: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            transition: opacity 0.2s ease, width 0.2s ease;
+        }
+        .sidebar-toggle {
+            position: absolute;
+            top: 7px;
+            right: 5px;
+            width: 27px;
+            height: 27px;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 7px;
+            background: rgba(255,255,255,0.08);
+            color: #dce8ee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.28s ease;
+        }
+        .sidebar-toggle:hover {
+            background: rgba(255,255,255,0.18);
+            color: #ffffff;
+        }
+        .nav-link {
+            position: relative;
+            min-height: 40px;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+        .nav-icon { flex: 0 0 18px; }
+        .nav-label { overflow: hidden; text-overflow: ellipsis; }
+
+        body.sidebar-collapsed .sidebar {
+            width: 76px;
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+        body.sidebar-collapsed .main {
+            width: calc(100% - 76px);
+            margin-left: 76px;
+        }
+        body.sidebar-collapsed .brand {
+            padding-left: 8px;
+            padding-right: 8px;
+        }
+        body.sidebar-collapsed .brand-content { justify-content: center; }
+        body.sidebar-collapsed .brand-text,
+        body.sidebar-collapsed .nav-title,
+        body.sidebar-collapsed .nav-label { display: none; }
+        body.sidebar-collapsed .brand-icon { flex: 0 0 38px; }
+        body.sidebar-collapsed .sidebar-toggle {
+            top: 49px;
+            right: 13px;
+            width: 24px;
+            height: 24px;
+        }
+        body.sidebar-collapsed .nav-link {
+            justify-content: center;
+            padding-left: 0;
+            padding-right: 0;
+        }
+        body.sidebar-collapsed .nav-icon {
+            width: 100%;
+            flex-basis: 100%;
+            font-size: 16px;
+        }
+        body.sidebar-collapsed .nav-link.active::before {
+            content: "";
+            position: absolute;
+            left: -10px;
+            top: 8px;
+            bottom: 8px;
+            width: 3px;
+            border-radius: 0 4px 4px 0;
+            background: #65b8df;
+        }
+        @media (max-width: 650px) {
+            .sidebar-toggle { display: none; }
+            body.sidebar-collapsed .main {
+                width: 100%;
+                margin-left: 0;
+            }
+        }
+
         @media (max-width: 1100px) {
 
             .quick-grid {
@@ -1241,6 +1339,12 @@
 
             </div>
 
+            <button type="button" class="sidebar-toggle" id="sidebarToggle"
+                    aria-label="Collapse sidebar" aria-expanded="true"
+                    title="Collapse sidebar">
+                <i class="bi bi-chevron-left"></i>
+            </button>
+
         </div>
 
 
@@ -1260,7 +1364,7 @@
 
             </span>
 
-            Dashboard
+            <span class="nav-label">Dashboard</span>
 
         </a>
 
@@ -1276,8 +1380,15 @@
 
             </span>
 
-            Orders
+            <span class="nav-label">Orders</span>
 
+        </a>
+
+        <a href="{%url 'admin_table_map' %} " class="nav-link">
+            <span class="nav-icon">
+                <i class="bi bi-map"></i>
+            </span>
+            <span class="nav-label">Table Map</span>
         </a>
 
 
@@ -1297,7 +1408,7 @@
 
             </span>
 
-            Menu
+            <span class="nav-label">Menu</span>
 
         </a>
 
@@ -1313,7 +1424,7 @@
 
             </span>
 
-            Categories
+            <span class="nav-label">Categories</span>
 
         </a>
 
@@ -1329,7 +1440,7 @@
 
             </span>
 
-            Tables
+            <span class="nav-label">Tables</span>
 
         </a>
 
@@ -1341,7 +1452,7 @@
         <i class="bi bi-images"></i>
     </span>
 
-    Banners
+    <span class="nav-label">Banners</span>
 
 </a>
         <a
@@ -1355,7 +1466,7 @@
 
             </span>
 
-            QR Codes
+            <span class="nav-label">QR Codes</span>
 
         </a>
 
@@ -1373,7 +1484,7 @@
 
                 </span>
 
-                Logout
+                <span class="nav-label">Logout</span>
 
             </a>
 
@@ -2023,6 +2134,46 @@
 ========================================== -->
 
 <script>
+    /* ---------- COLLAPSIBLE SIDEBAR ---------- */
+    (function () {
+        const sidebarToggle = document.getElementById("sidebarToggle");
+        const sidebar = document.querySelector(".sidebar");
+        const storageKey = "cafeAdminSidebarCollapsed";
+
+        if (!sidebarToggle || !sidebar) return;
+
+        function setSidebarState(collapsed) {
+            document.body.classList.toggle("sidebar-collapsed", collapsed);
+            sidebarToggle.setAttribute("aria-expanded", String(!collapsed));
+            sidebarToggle.setAttribute("aria-label",
+                collapsed ? "Expand sidebar" : "Collapse sidebar");
+            sidebarToggle.setAttribute("title",
+                collapsed ? "Expand sidebar" : "Collapse sidebar");
+            sidebarToggle.innerHTML = collapsed
+                ? '<i class="bi bi-chevron-right"></i>'
+                : '<i class="bi bi-chevron-left"></i>';
+        }
+
+        let savedState = false;
+        try {
+            savedState = localStorage.getItem(storageKey) === "true";
+        } catch (error) {
+            savedState = false;
+        }
+        setSidebarState(savedState);
+
+        sidebarToggle.addEventListener("click", function () {
+            const collapsed = !document.body.classList.contains("sidebar-collapsed");
+            setSidebarState(collapsed);
+            try {
+                localStorage.setItem(storageKey, String(collapsed));
+            } catch (error) {
+                // Sidebar still works if browser storage is unavailable.
+            }
+        });
+    })();
+
+
     let lastOrderId = Number(
         "{% if recent_orders %}{{ recent_orders.0.id }}{% else %}0{% endif %}"
     );

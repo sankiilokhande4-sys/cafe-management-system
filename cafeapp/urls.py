@@ -191,6 +191,9 @@ path(
     views.my_orders,
     name="my_orders"
 ),
+path("admin-table-map/", views.admin_table_map, name="admin_table_map"),
+path("admin-table-map/status/", views.admin_table_status, name="admin_table_status"),
+path("admin-table-map/action/", views.admin_table_action, name="admin_table_action"),
 path("admin-menu/<int:item_id>/customizations/", views.admin_item_customizations, name="admin_item_customizations"),
 path("admin-menu/<int:item_id>/customizations/add-group/", views.admin_add_group, name="admin_add_group"),
 path("admin-menu/group/<int:group_id>/toggle/", views.admin_toggle_group, name="admin_toggle_group"),
