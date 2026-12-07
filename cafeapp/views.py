@@ -1138,6 +1138,17 @@ MAP_PRIORITY = {"new": 3, "preparing": 2, "served": 1}
 def admin_table_map(request):
     return render(request, "cafeapp/admin_table_map.html")
 
+import re
+
+def map_id(table):
+    raw = str(table.table_number).strip().upper()
+    m = re.search(r"\d+", raw)
+    if not m:
+        return raw
+    num = str(int(m.group()))
+    if raw.startswith("S") or "SNOOKER" in raw:
+        return "S" + num
+    return "T" + num
 
 @never_cache
 @user_passes_test(is_admin_user, login_url="/admin-login/")
@@ -1154,7 +1165,7 @@ def admin_table_status(request):
     tables = {}
 
     for order in orders:
-        key = str(order.table.table_number)
+        key = map_id(order.table)          # "1" -> "T1"
         state = MAP_STATE[order.status]
 
         row = tables.setdefault(key, {
@@ -1162,7 +1173,7 @@ def admin_table_status(request):
             "status": state,
             "items": 0,
             "total": Decimal("0"),
-            "since": order.order_time.isoformat(),   # earliest active order
+            "since": order.order_time.isoformat(),
         })
 
         if MAP_PRIORITY[state] > MAP_PRIORITY[row["status"]]:
@@ -1175,41 +1186,297 @@ def admin_table_status(request):
         row["total"] = float(row["total"])
 
     return JsonResponse({"tables": list(tables.values())})
-
-
+  
 @user_passes_test(is_admin_user, login_url="/admin-login/")
 @require_POST
 def admin_table_action(request):
-    """Buttons in the map's side panel. Body: {"table": "T3", "status": "preparing|served|free"}"""
+    """Body: {"table": "T3", "status": "pending|preparing|ready|completed|cancelled"}"""
     try:
         data = json.loads(request.body or "{}")
     except ValueError:
         return JsonResponse({"success": False, "error": "Bad request."}, status=400)
 
-    table_number = str(data.get("table", "")).strip()
+    code = str(data.get("table", "")).strip().upper()
     action = data.get("status")
 
-    # button -> (orders it applies to, new order status)
-    rules = {
-        "preparing": (["pending"], "preparing"),                 # Accept order
-        "served": (["pending", "preparing"], "ready"),           # Mark served
-        "free": (ACTIVE_ORDER_STATUSES, "completed"),            # Close table
-    }
+    ALLOWED = {"pending", "preparing", "ready", "completed", "cancelled"}
 
-    if not table_number or action not in rules:
+    if not code or action not in ALLOWED:
         return JsonResponse({"success": False, "error": "Bad request."}, status=400)
 
-    from_statuses, to_status = rules[action]
-
-    orders = Order.objects.filter(
-        table__table_number=table_number,
-        status__in=from_statuses,
-    )
+    active = Order.objects.filter(
+        status__in=ACTIVE_ORDER_STATUSES
+    ).select_related("table")
 
     updated = 0
-    for order in orders:
-        order.status = to_status
-        order.save()
-        updated += 1
+    for order in active:
+        if map_id(order.table) == code and order.status != action:
+            order.status = action
+            order.save()
+            updated += 1
 
     return JsonResponse({"success": True, "updated": updated})
+
+
+
+import calendar
+from datetime import date, datetime, time, timedelta
+
+from django.conf import settings
+from django.db.models import Count, DecimalField, ExpressionWrapper, F, Sum
+from django.db.models.functions import TruncDate, TruncMonth
+from django.utils import timezone
+
+ORDER_STATUSES = [
+    ("pending", "Pending"),
+    ("preparing", "Preparing"),
+    ("ready", "Ready"),
+    ("completed", "Completed"),
+    ("cancelled", "Cancelled"),
+]
+
+# Money for one order line = quantity x (item price + customization extra).
+# ADJUST: if customization_price already holds the TOTAL extra for the line
+# (not per piece), use  F("quantity") * F("price") + F("customization_price")
+LINE_TOTAL = ExpressionWrapper(
+    F("quantity") * (F("price") + F("customization_price")),
+    output_field=DecimalField(max_digits=14, decimal_places=2),
+)
+
+
+def _parse_date(value):
+    try:
+        return datetime.strptime(value, "%Y-%m-%d").date()
+    except (TypeError, ValueError):
+        return None
+
+
+def _resolve_period(request):
+    """Returns (period_key, start_date, end_date, label). End date is inclusive."""
+    today = timezone.localdate()
+    period = request.GET.get("period", "month")
+
+    start, end, label = today.replace(day=1), today, "This month"
+
+    if period == "today":
+        start = end = today
+        label = "Today"
+
+    elif period == "yesterday":
+        start = end = today - timedelta(days=1)
+        label = "Yesterday"
+
+    elif period == "7days":
+        start = today - timedelta(days=6)
+        label = "Last 7 days"
+
+    elif period == "30days":
+        start = today - timedelta(days=29)
+        label = "Last 30 days"
+
+    elif period == "lastmonth":
+        end = today.replace(day=1) - timedelta(days=1)
+        start = end.replace(day=1)
+        label = end.strftime("%B %Y")
+
+    elif period == "year":
+        start = date(today.year, 1, 1)
+        label = "This year (%d)" % today.year
+
+    elif period == "pickmonth":
+        try:
+            y, m = [int(p) for p in request.GET.get("month", "").split("-")]
+            start = date(y, m, 1)
+            end = date(y, m, calendar.monthrange(y, m)[1])
+            label = start.strftime("%B %Y")
+        except (ValueError, TypeError):
+            period = "month"
+
+    elif period == "pickyear":
+        try:
+            y = int(request.GET.get("year", ""))
+            start, end = date(y, 1, 1), date(y, 12, 31)
+            label = "Year %d" % y
+        except (ValueError, TypeError):
+            period = "month"
+
+    elif period == "custom":
+        s = _parse_date(request.GET.get("from"))
+        e = _parse_date(request.GET.get("to"))
+        if s and e:
+            if s > e:
+                s, e = e, s
+            start, end = s, e
+            label = "%s to %s" % (s.strftime("%d %b %Y"), e.strftime("%d %b %Y"))
+        else:
+            period = "month"
+
+    elif period != "month":
+        period = "month"
+
+    return period, start, end, label
+
+
+def _day_bounds(start, end):
+    """Start (inclusive) and end (exclusive) datetimes for a date range."""
+    s = datetime.combine(start, time.min)
+    e = datetime.combine(end + timedelta(days=1), time.min)
+    if settings.USE_TZ:
+        tz = timezone.get_current_timezone()
+        s, e = timezone.make_aware(s, tz), timezone.make_aware(e, tz)
+    return s, e
+
+
+def _income(start, end):
+    s, e = _day_bounds(start, end)
+    total = (
+        Order.objects.filter(status="completed", order_time__gte=s, order_time__lt=e)
+        .aggregate(t=Sum("total_amount"))["t"]
+    )
+    return total or Decimal("0")
+
+
+@user_passes_test(is_admin_user, login_url="/admin-login/")
+def admin_analytics(request):
+    today = timezone.localdate()
+    period, start, end, label = _resolve_period(request)
+    start_dt, end_dt = _day_bounds(start, end)
+
+    orders = Order.objects.filter(order_time__gte=start_dt, order_time__lt=end_dt)
+    completed = orders.filter(status="completed")
+
+    # ---------- headline numbers ----------
+    income = completed.aggregate(t=Sum("total_amount"))["t"] or Decimal("0")
+    total_orders = orders.count()
+    completed_count = completed.count()
+    cancelled_count = orders.filter(status="cancelled").count()
+    in_progress = orders.filter(status__in=["pending", "preparing", "ready"]).count()
+    avg_order = (income / completed_count) if completed_count else Decimal("0")
+
+    # compare with the previous period of the same length
+    span = (end - start).days + 1
+    prev_end = start - timedelta(days=1)
+    prev_start = prev_end - timedelta(days=span - 1)
+    prev_income = _income(prev_start, prev_end)
+    change_pct = None
+    if prev_income > 0:
+        change_pct = round(float((income - prev_income) / prev_income * 100), 1)
+
+    # ---------- income trend (daily, or monthly for long periods) ----------
+    labels, income_series, order_series = [], [], []
+
+    if span <= 62:
+        rows = (
+            completed.annotate(d=TruncDate("order_time")).values("d")
+            .annotate(total=Sum("total_amount"), n=Count("id"))
+        )
+        by_day = {r["d"]: r for r in rows}
+        for i in range(span):
+            d = start + timedelta(days=i)
+            r = by_day.get(d)
+            labels.append(d.strftime("%d %b"))
+            income_series.append(float(r["total"]) if r else 0)
+            order_series.append(r["n"] if r else 0)
+    else:
+        rows = (
+            completed.annotate(m=TruncMonth("order_time")).values("m")
+            .annotate(total=Sum("total_amount"), n=Count("id"))
+        )
+        by_month = {(r["m"].year, r["m"].month): r for r in rows}
+        y, m = start.year, start.month
+        while (y, m) <= (end.year, end.month):
+            r = by_month.get((y, m))
+            labels.append(date(y, m, 1).strftime("%b %Y"))
+            income_series.append(float(r["total"]) if r else 0)
+            order_series.append(r["n"] if r else 0)
+            m += 1
+            if m > 12:
+                y, m = y + 1, 1
+
+    chart = {"labels": labels, "income": income_series, "orders": order_series}
+
+    # ---------- orders by status ----------
+    counts = {r["status"]: r["c"] for r in orders.values("status").annotate(c=Count("id"))}
+    status_rows = [
+        {
+            "key": key,
+            "label": text,
+            "count": counts.get(key, 0),
+            "pct": round(counts.get(key, 0) * 100 / total_orders) if total_orders else 0,
+        }
+        for key, text in ORDER_STATUSES
+    ]
+
+    # ---------- payment methods (completed orders) ----------
+    payment_rows = list(
+        completed.values("payment_method")
+        .annotate(n=Count("id"), total=Sum("total_amount"))
+        .order_by("-total")
+    )
+
+    # ---------- product sales (completed orders only) ----------
+    items = OrderItem.objects.filter(
+        order__status="completed",
+        order__order_time__gte=start_dt,
+        order__order_time__lt=end_dt,
+    )
+
+    product_stats = (
+        items.values("menu_item_id", "menu_item__name", "menu_item__category__name")
+        .annotate(qty=Sum("quantity"), revenue=Sum(LINE_TOTAL))
+    )
+
+    top_products = list(product_stats.order_by("-qty", "-revenue")[:10])
+    top_max = top_products[0]["qty"] if top_products else 0
+    for p in top_products:
+        p["pct"] = round(p["qty"] * 100 / top_max) if top_max else 0
+
+    slow_products = list(product_stats.order_by("qty", "revenue")[:5])
+
+    category_sales = list(
+        items.values("menu_item__category__name")
+        .annotate(qty=Sum("quantity"), revenue=Sum(LINE_TOTAL))
+        .order_by("-revenue")
+    )
+
+    # menu items with NO sale in this period
+    sold_ids = set(items.values_list("menu_item_id", flat=True))
+    unsold_products = list(
+        MenuItem.objects.select_related("category")
+        .exclude(id__in=sold_ids)
+        .order_by("category__name", "name")
+    )
+
+    # ---------- form helpers ----------
+    first_order = Order.objects.order_by("order_time").values_list("order_time", flat=True).first()
+    first_year = first_order.year if first_order else today.year
+    years = list(range(today.year, first_year - 1, -1))
+
+    context = {
+        "period": period,
+        "label": label,
+        "start": start,
+        "end": end,
+        "income": income,
+        "prev_income": prev_income,
+        "change_pct": change_pct,
+        "total_orders": total_orders,
+        "completed_count": completed_count,
+        "cancelled_count": cancelled_count,
+        "in_progress": in_progress,
+        "avg_order": avg_order,
+        "chart": chart,
+        "status_rows": status_rows,
+        "payment_rows": payment_rows,
+        "top_products": top_products,
+        "slow_products": slow_products,
+        "category_sales": category_sales,
+        "unsold_products": unsold_products,
+        "years": years,
+        "sel_month": request.GET.get("month") or today.strftime("%Y-%m"),
+        "sel_year": request.GET.get("year") or str(today.year),
+        "sel_from": request.GET.get("from") or start.isoformat(),
+        "sel_to": request.GET.get("to") or end.isoformat(),
+    }
+
+    return render(request, "cafeapp/admin_analytics.html", context)

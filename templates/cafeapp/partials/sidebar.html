@@ -1,0 +1,224 @@
+{% comment %}
+  SHARED ADMIN SIDEBAR  (orange / black / white)
+  Save as: templates/cafeapp/partials/sidebar.html
+  Use on every admin page:  {% include "cafeapp/partials/sidebar.html" %}
+  Add / rename / reorder a link by editing ONLY this file.
+
+  Optional pending-orders badge on "Orders":
+  pass `pending_count` from a view, or add the context processor shown in the chat reply.
+{% endcomment %}
+
+<style>
+:root { --sb-w: 240px; --sb-w-min: 76px; --sb-orange: #f97316; --sb-orange-hi: #fb923c; --sb-ink: #14110f; }
+
+/* ---------- shell ---------- */
+#appSidebar { position: fixed; left: 0; top: 0; bottom: 0; width: var(--sb-w); display: flex !important; flex-direction: column; background: linear-gradient(180deg, #181513 0%, #0e0d0c 100%); border-right: 1px solid rgba(255,255,255,.06); padding: 16px 12px 12px; z-index: 100; transition: width .28s ease, padding .28s ease, transform .25s ease; }
+
+/* ---------- brand ---------- */
+#appSidebar .brand { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 4px 16px; margin-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,.08); }
+#appSidebar .brand-link { display: flex; align-items: center; gap: 11px; min-width: 0; text-decoration: none; }
+#appSidebar .brand-icon { flex: 0 0 40px; width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(145deg, var(--sb-orange-hi), #ea580c); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 19px; box-shadow: 0 6px 16px rgba(249,115,22,.35); }
+#appSidebar .brand-text { min-width: 0; white-space: nowrap; overflow: hidden; }
+#appSidebar .brand-text h1 { margin: 0; color: #fff; font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
+#appSidebar .brand-text p { margin: 3px 0 0; color: #8d857d; font-size: 11px; }
+#appSidebar .sidebar-toggle { flex: 0 0 28px; width: 28px; height: 28px; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; background: rgba(255,255,255,.05); color: #cfc6bd; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background .18s, color .18s; }
+#appSidebar .sidebar-toggle:hover { background: rgba(249,115,22,.18); color: #fff; border-color: rgba(249,115,22,.4); }
+
+/* ---------- links ---------- */
+#appSidebar .nav { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 2px 0; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.18) transparent; }
+#appSidebar .nav-link { position: relative; display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 6px 10px 6px 7px; margin-bottom: 3px; border-radius: 12px; color: #b9b0a7; font-size: 13px; font-weight: 500; text-decoration: none; white-space: nowrap; transition: background .18s, color .18s; }
+#appSidebar .nav-link:hover { background: rgba(255,255,255,.06); color: #fff; }
+#appSidebar .nav-icon { flex: 0 0 34px; width: 34px; height: 34px; border-radius: 10px; background: rgba(255,255,255,.06); color: #d4cbc2; display: flex; align-items: center; justify-content: center; font-size: 16px; transition: background .18s, color .18s, box-shadow .18s; }
+#appSidebar .nav-link:hover .nav-icon { background: rgba(255,255,255,.11); color: #fff; }
+#appSidebar .nav-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+#appSidebar .nav-link.active { background: rgba(249,115,22,.13); color: #fff; font-weight: 600; }
+#appSidebar .nav-link.active .nav-icon { background: var(--sb-orange); color: var(--sb-ink); box-shadow: 0 4px 12px rgba(249,115,22,.4); }
+#appSidebar .nav-link.active::before { content: ""; position: absolute; left: -12px; top: 11px; bottom: 11px; width: 4px; border-radius: 0 4px 4px 0; background: var(--sb-orange); }
+
+#appSidebar .nav-badge { margin-left: auto; min-width: 22px; height: 22px; padding: 0 7px; border-radius: 999px; background: var(--sb-orange); color: var(--sb-ink); font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; }
+
+#appSidebar a:focus-visible, #appSidebar button:focus-visible { outline: 2px solid var(--sb-orange-hi); outline-offset: 2px; }
+
+/* ---------- footer: profile + logout ---------- */
+#appSidebar .side-foot { padding-top: 12px; margin-top: 8px; border-top: 1px solid rgba(255,255,255,.08); }
+#appSidebar .profile { display: flex; align-items: center; gap: 11px; padding: 9px 10px; margin-bottom: 8px; border-radius: 12px; background: rgba(255,255,255,.05); }
+#appSidebar .avatar { flex: 0 0 36px; width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(145deg, var(--sb-orange-hi), var(--sb-orange)); color: var(--sb-ink); font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+#appSidebar .profile-text { min-width: 0; }
+#appSidebar .profile-name { color: #fff; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#appSidebar .profile-role { margin-top: 2px; color: #8d857d; font-size: 11px; }
+#appSidebar .logout-link { margin-bottom: 0; color: #dca79f; }
+#appSidebar .logout-link .nav-icon { background: rgba(239,68,68,.12); color: #ff9d90; }
+#appSidebar .logout-link:hover { background: rgba(239,68,68,.13); color: #ffc2b8; }
+#appSidebar .logout-link:hover .nav-icon { background: rgba(239,68,68,.22); color: #ffc2b8; }
+
+/* ---------- page offset (beats any old rules left in a page) ---------- */
+body .main { margin-left: var(--sb-w) !important; width: calc(100% - var(--sb-w)) !important; max-width: none !important; transition: width .28s ease, margin-left .28s ease; }
+
+/* ---------- tooltip shown when collapsed ---------- */
+#sbTip { position: fixed; z-index: 120; transform: translateY(-50%); padding: 7px 11px; border-radius: 8px; background: #0e0d0c; border: 1px solid rgba(255,255,255,.14); color: #fff; font-size: 12px; font-weight: 600; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .12s; box-shadow: 0 8px 22px rgba(0,0,0,.28); }
+#sbTip.show { opacity: 1; }
+
+/* ---------- collapsed (desktop only) ---------- */
+@media (min-width: 801px) {
+  body.sidebar-collapsed #appSidebar { width: var(--sb-w-min); padding-left: 10px; padding-right: 10px; }
+  body.sidebar-collapsed .main { margin-left: var(--sb-w-min) !important; width: calc(100% - var(--sb-w-min)) !important; }
+  body.sidebar-collapsed #appSidebar .brand { flex-direction: column; padding-left: 0; padding-right: 0; gap: 12px; }
+  body.sidebar-collapsed #appSidebar .brand-text,
+  body.sidebar-collapsed #appSidebar .nav-label,
+  body.sidebar-collapsed #appSidebar .profile-text { display: none; }
+  body.sidebar-collapsed #appSidebar .nav-link { justify-content: center; padding-left: 0; padding-right: 0; }
+  body.sidebar-collapsed #appSidebar .nav-link.active::before { left: -10px; }
+  body.sidebar-collapsed #appSidebar .nav-badge { position: absolute; top: 3px; left: 31px; min-width: 18px; height: 18px; padding: 0 5px; font-size: 10px; border: 2px solid #14110f; }
+  body.sidebar-collapsed #appSidebar .profile { justify-content: center; padding: 8px 0; }
+}
+
+/* ---------- mobile drawer ---------- */
+#sbBackdrop { display: none; position: fixed; inset: 0; background: rgba(8,7,6,.55); z-index: 95; }
+#sbBackdrop.open { display: block; }
+#sbOpen { display: none; }
+
+@media (max-width: 800px) {
+  #appSidebar { width: var(--sb-w); transform: translateX(-105%); box-shadow: none; }
+  #appSidebar.open { transform: none; box-shadow: 18px 0 44px rgba(0,0,0,.35); }
+  body .main { margin-left: 0 !important; width: 100% !important; }
+  #appSidebar .sidebar-toggle { display: none; }
+  #sbOpen { display: flex; position: fixed; left: 14px; bottom: 14px; z-index: 90; width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--sb-orange); color: var(--sb-ink); font-size: 22px; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(249,115,22,.45); cursor: pointer; }
+  #sbOpen:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #appSidebar, body .main, #appSidebar .nav-link, #appSidebar .nav-icon, #sbTip { transition: none !important; }
+}
+@media print { #appSidebar, #sbOpen, #sbBackdrop, #sbTip { display: none !important; } body .main { margin: 0 !important; width: 100% !important; } }
+</style>
+
+<div id="sbBackdrop"></div>
+<div id="sbTip" role="tooltip"></div>
+
+<aside class="sidebar" id="appSidebar" aria-label="Main navigation">
+
+  <div class="brand">
+    <a class="brand-link" href="{% url 'admin_dashboard' %}" aria-label="Cafe Admin home">
+      <span class="brand-icon"><i class="bi bi-cup-hot-fill"></i></span>
+      <span class="brand-text"><h1>Cafe Admin</h1><p>Management console</p></span>
+    </a>
+    <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Collapse sidebar"><i class="bi bi-chevron-left"></i></button>
+  </div>
+
+  <nav class="nav">
+    {% with n=request.resolver_match.url_name %}
+
+    <a href="{% url 'admin_dashboard' %}" data-tip="Dashboard" class="nav-link {% if n == 'admin_dashboard' %}active{% endif %}">
+      <span class="nav-icon"><i class="bi bi-grid-1x2-fill"></i></span><span class="nav-label">Dashboard</span>
+    </a>
+
+    <a href="{% url 'admin_orders' %}" data-tip="Orders" class="nav-link {% if n == 'admin_orders' or n == 'admin_order_detail' or n == 'admin_order_bill' %}active{% endif %}">
+      <span class="nav-icon"><i class="bi bi-receipt"></i></span><span class="nav-label">Orders</span>
+      {% if pending_count %}<span class="nav-badge" aria-label="{{ pending_count }} pending orders">{% if pending_count > 99 %}99+{% else %}{{ pending_count }}{% endif %}</span>{% endif %}
+    </a>
+
+    <a href="{% url 'admin_table_map' %}" data-tip="Live Table Map" class="nav-link {% if n == 'admin_table_map' %}active{% endif %}">
+      <span class="nav-icon"><i class="bi bi-map"></i></span><span class="nav-label">Live Table Map</span>
+    </a>
+
+    <a href="{% url 'admin_analytics' %}" data-tip="Analytics" class="nav-link {% if n == 'admin_analytics' %}active{% endif %}">
+      <span class="nav-icon"><i class="bi bi-bar-chart-line-fill"></i></span><span class="nav-label">Analytics</span>
+    </a>
+
+    <a href="{% url 'admin_menu' %}" data-tip="Menu" class="nav-link {% if n == 'admin_menu' or n == 'admin_add_menu' or n == 'admin_edit_menu' or n == 'admin_delete_menu' or n == 'admin_item_customizations' %}active{% endif %}">
+      <span class="nav-icon"><i class="bi bi-menu-button-wide"></i></span><span class="nav-label">Menu</span>
+    </a>
+
+    <a href="{% url 'admin_categories' %}" data-tip="Categories" class="nav-link {% if n == 'admin_categories' or n == 'admin_add_category' or n == 'admin_edit_category' or n == 'admin_delete_category' %}active{% endif %}">
+      <span class="nav-icon"><i class="bi bi-folder2-open"></i></span><span class="nav-label">Categories</span>
+    </a>
+
+    <a href="{% url 'admin_tables' %}" data-tip="Tables" class="nav-link {% if n == 'admin_tables' or n == 'admin_add_table' or n == 'admin_edit_table' %}active{% endif %}">
+      <span class="nav-icon"><i class="bi bi-grid-3x3-gap"></i></span><span class="nav-label">Tables</span>
+    </a>
+
+    <a href="{% url 'admin_banners' %}" data-tip="Banners" class="nav-link {% if n == 'admin_banners' %}active{% endif %}">
+      <span class="nav-icon"><i class="bi bi-images"></i></span><span class="nav-label">Banners</span>
+    </a>
+
+    <a href="{% url 'admin_qr_codes' %}" data-tip="QR Codes" class="nav-link {% if n == 'admin_qr_codes' %}active{% endif %}">
+      <span class="nav-icon"><i class="bi bi-qr-code"></i></span><span class="nav-label">QR Codes</span>
+    </a>
+
+    {% endwith %}
+  </nav>
+
+  <div class="side-foot">
+    <div class="profile" data-tip="{{ request.user.get_username|default:'Admin' }}">
+      <span class="avatar">{{ request.user.get_username|default:"A"|slice:":1"|upper }}</span>
+      <span class="profile-text">
+        <div class="profile-name">{{ request.user.get_username|default:"Admin" }}</div>
+        <div class="profile-role">Administrator</div>
+      </span>
+    </div>
+
+    <a href="{% url 'admin_logout' %}" data-tip="Logout" class="nav-link logout-link">
+      <span class="nav-icon"><i class="bi bi-box-arrow-right"></i></span><span class="nav-label">Logout</span>
+    </a>
+  </div>
+</aside>
+
+<button type="button" id="sbOpen" aria-label="Open menu" aria-expanded="false"><i class="bi bi-list"></i></button>
+
+<script>
+(function () {
+  var side = document.getElementById("appSidebar");
+  var toggle = document.getElementById("sidebarToggle");
+  var back = document.getElementById("sbBackdrop");
+  var opener = document.getElementById("sbOpen");
+  var tip = document.getElementById("sbTip");
+  var KEY = "cafeAdminSidebarCollapsed";
+
+  function hideTip() { tip.classList.remove("show"); }
+
+  /* ---------- collapse / expand (desktop) ---------- */
+  function setCollapsed(c) {
+    document.body.classList.toggle("sidebar-collapsed", c);
+    toggle.innerHTML = c ? '<i class="bi bi-chevron-right"></i>' : '<i class="bi bi-chevron-left"></i>';
+    toggle.setAttribute("aria-label", c ? "Expand sidebar" : "Collapse sidebar");
+    hideTip();
+  }
+
+  var saved = false;
+  try { saved = localStorage.getItem(KEY) === "true"; } catch (e) {}
+  setCollapsed(saved);
+
+  toggle.addEventListener("click", function () {
+    var c = !document.body.classList.contains("sidebar-collapsed");
+    setCollapsed(c);
+    try { localStorage.setItem(KEY, String(c)); } catch (e) {}
+  });
+
+  /* ---------- mark the current page for screen readers ---------- */
+  var current = side.querySelector(".nav-link.active");
+  if (current) current.setAttribute("aria-current", "page");
+
+  /* ---------- mobile drawer ---------- */
+  function openDrawer() { side.classList.add("open"); back.classList.add("open"); opener.setAttribute("aria-expanded", "true"); }
+  function closeDrawer() { side.classList.remove("open"); back.classList.remove("open"); opener.setAttribute("aria-expanded", "false"); }
+  opener.addEventListener("click", openDrawer);
+  back.addEventListener("click", closeDrawer);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeDrawer(); });
+
+  /* ---------- tooltip while collapsed ---------- */
+  function showTip(el) {
+    if (!document.body.classList.contains("sidebar-collapsed") || window.innerWidth <= 800) return;
+    var r = el.getBoundingClientRect();
+    tip.textContent = el.getAttribute("data-tip");
+    tip.style.top = (r.top + r.height / 2) + "px";
+    tip.style.left = (r.right + 12) + "px";
+    tip.classList.add("show");
+  }
+
+  side.addEventListener("mouseover", function (e) { var el = e.target.closest("[data-tip]"); if (el) showTip(el); });
+  side.addEventListener("mouseout", hideTip);
+  side.addEventListener("focusin", function (e) { var el = e.target.closest("[data-tip]"); if (el) showTip(el); });
+  side.addEventListener("focusout", hideTip);
+})();
+</script>

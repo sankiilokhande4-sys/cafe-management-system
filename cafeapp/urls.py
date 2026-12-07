@@ -191,6 +191,7 @@ path(
     views.my_orders,
     name="my_orders"
 ),
+path("admin-analytics/", views.admin_analytics, name="admin_analytics"),
 path("admin-table-map/", views.admin_table_map, name="admin_table_map"),
 path("admin-table-map/status/", views.admin_table_status, name="admin_table_status"),
 path("admin-table-map/action/", views.admin_table_action, name="admin_table_action"),

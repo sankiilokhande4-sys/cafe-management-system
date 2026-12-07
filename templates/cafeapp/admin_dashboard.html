@@ -1,2360 +1,481 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>Cafe Admin Dashboard</title>
-
-
-    <!-- Bootstrap Icons -->
-
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
-        rel="stylesheet"
-    >
-
-
-    <style>
-
-        * {
-            box-sizing: border-box;
-        }
-
-
-        body {
-            margin: 0;
-
-            font-family:
-                -apple-system,
-                BlinkMacSystemFont,
-                "Segoe UI",
-                Arial,
-                sans-serif;
-
-            background: #f4f7f9;
-
-            color: #27343b;
-        }
-
-
-        a {
-            text-decoration: none;
-        }
-
-
-        /* =========================================
-           LAYOUT
-        ========================================= */
-
-        .layout {
-            min-height: 100vh;
-        }
-
-
-        /* =========================================
-           SIDEBAR
-        ========================================= */
-
-        .sidebar {
-            position: fixed;
-
-            left: 0;
-            top: 0;
-            bottom: 0;
-
-            width: 225px;
-
-            background: #17384d;
-
-            padding: 18px 13px;
-
-            overflow-y: auto;
-
-            z-index: 100;
-        }
-
-
-        /* BRAND */
-
-        .brand {
-            padding: 5px 10px 20px;
-
-            border-bottom:
-                1px solid
-                rgba(255,255,255,0.12);
-
-            margin-bottom: 17px;
-        }
-
-
-        .brand-content {
-            display: flex;
-
-            align-items: center;
-
-            gap: 10px;
-        }
-
-
-        .brand-icon {
-            width: 38px;
-            height: 38px;
-
-            border-radius: 8px;
-
-            background: #ffffff;
-
-            color: #17384d;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            font-size: 19px;
-        }
-
-
-        .brand-text h1 {
-            margin: 0;
-
-            color: #ffffff;
-
-            font-size: 16px;
-
-            font-weight: 600;
-        }
-
-
-        .brand-text p {
-            margin: 3px 0 0;
-
-            color: #9eb5c2;
-
-            font-size: 9px;
-        }
-
-
-        /* NAVIGATION */
-
-        .nav-title {
-            padding: 8px 10px;
-
-            color: #7894a4;
-
-            font-size: 9px;
-
-            font-weight: 600;
-
-            text-transform: uppercase;
-
-            letter-spacing: 0.8px;
-        }
-
-
-        .nav-link {
-            display: flex;
-
-            align-items: center;
-
-            gap: 11px;
-
-            padding: 10px 11px;
-
-            margin-bottom: 3px;
-
-            border-radius: 6px;
-
-            color: #d0dce2;
-
-            font-size: 12px;
-
-            transition:
-                background 0.2s ease,
-                color 0.2s ease;
-        }
-
-
-        .nav-link:hover {
-            background:
-                rgba(255,255,255,0.08);
-
-            color: #ffffff;
-        }
-
-
-        .nav-link.active {
-            background: #ffffff;
-
-            color: #17384d;
-
-            font-weight: 600;
-        }
-
-
-        .nav-icon {
-            width: 18px;
-
-            text-align: center;
-
-            font-size: 14px;
-        }
-
-
-        .logout {
-            margin-top: 20px;
-
-            padding-top: 13px;
-
-            border-top:
-                1px solid
-                rgba(255,255,255,0.12);
-        }
-
-
-        .logout .nav-link {
-            color: #ffb5af;
-        }
-
-
-        .logout .nav-link:hover {
-            color: #ffffff;
-
-            background:
-                rgba(255,255,255,0.08);
-        }
-
-
-        /* =========================================
-           MAIN
-        ========================================= */
-
-        .main {
-            width:
-                calc(100% - 225px);
-
-            margin-left: 225px;
-
-            min-height: 100vh;
-
-            padding: 0 26px 30px;
-        }
-
-
-        /* =========================================
-           TOP HEADER
-        ========================================= */
-
-        .top-header {
-            height: 60px;
-
-            margin:
-                0 -26px 22px;
-
-            padding:
-                0 26px;
-
-            background: #ffffff;
-
-            border-bottom:
-                1px solid #e3e8eb;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: space-between;
-        }
-
-
-        .header-left {
-            display: flex;
-
-            align-items: center;
-
-            gap: 8px;
-        }
-
-
-        .header-left h2 {
-            margin: 0;
-
-            font-size: 18px;
-
-            font-weight: 600;
-
-            color: #26343b;
-        }
-
-
-        .header-right {
-            display: flex;
-
-            align-items: center;
-
-            gap: 7px;
-
-            color: #7b878d;
-
-            font-size: 10px;
-        }
-
-
-        .online-dot {
-            width: 7px;
-            height: 7px;
-
-            border-radius: 50%;
-
-            background: #35a66f;
-        }
-
-
-        /* =========================================
-           PAGE INTRO
-        ========================================= */
-
-        .page-intro {
-            margin-bottom: 17px;
-        }
-
-
-        .page-intro h3 {
-            margin: 0;
-
-            font-size: 18px;
-
-            font-weight: 600;
-
-            color: #26343b;
-        }
-
-
-        .page-intro p {
-            margin: 4px 0 0;
-
-            font-size: 12px;
-
-            color: #89959a;
-        }
-
-
-        /* =========================================
-           NEW ORDER NOTIFICATION
-        ========================================= */
-
-
-            .new-order-notification {
-                position: fixed;
-                top: 18px;
-                right: 20px;
-                width: 350px;
-                max-width: calc(100vw - 30px);
-                background: #ffffff;
-                border: 1px solid #dce5e9;
-                border-left: 4px solid #315b72;
-                border-radius: 10px;
-                padding: 14px 15px;
-                box-shadow: 0 10px 30px rgba(23,56,77,0.16);
-                z-index: 9999;
-                display: flex;
-                flex-wrap: wrap;
-                align-items: flex-start;
-                gap: 12px;
-                overflow: hidden;
-                opacity: 0;
-                visibility: hidden;
-                transform: translateY(-15px);
-                transition:
-                    opacity 0.25s ease,
-                    visibility 0.25s ease,
-                    transform 0.25s ease;
-            }
-
-            .new-order-notification.show {
-                opacity: 1;
-                visibility: visible;
-                transform: translateY(0);
-            }
-
-            .notification-icon {
-                width: 38px;
-                height: 38px;
-                flex-shrink: 0;
-                border-radius: 8px;
-                background: #e8f1f5;
-                color: #315b72;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                font-size: 17px;
-            }
-
-            .notification-content {
-                min-width: 0;
-                flex: 1;
-            }
-
-            .notification-title {
-                margin: 0 0 3px;
-                color: #26343b;
-                font-size: 13px;
-                font-weight: 700;
-            }
-
-            .notification-message {
-                margin: 0;
-                color: #68777e;
-                font-size: 11px;
-                line-height: 1.45;
-            }
-
-            .notification-order {
-                margin-top: 5px;
-                color: #315b72;
-                font-size: 11px;
-                font-weight: 600;
-            }
-
-            .notification-close {
-                width: 24px;
-                height: 24px;
-                flex-shrink: 0;
-                border: none;
-                background: transparent;
-                color: #8a969c;
-                cursor: pointer;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                border-radius: 5px;
-            }
-
-            .notification-close:hover {
-                background: #f1f4f5;
-                color: #34454d;
-            }
-
-            /* Accept / Wait buttons */
-
-            .notification-actions {
-                width: 100%;
-                display: flex;
-                gap: 8px;
-                margin-top: 4px;
-                padding-left: 50px;
-            }
-
-            .notif-btn {
-                flex: 1;
-                border: none;
-                border-radius: 6px;
-                padding: 8px 10px;
-                font-size: 11px;
-                font-weight: 600;
-                cursor: pointer;
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                gap: 5px;
-                transition: background 0.2s ease, opacity 0.2s ease;
-            }
-
-            .notif-btn:disabled {
-                opacity: 0.6;
-                cursor: not-allowed;
-            }
-
-            .notif-btn-accept {
-                background: #315b72;
-                color: #ffffff;
-            }
-
-            .notif-btn-accept:hover:not(:disabled) {
-                background: #17384d;
-            }
-
-            .notif-btn-wait {
-                background: #edf2f4;
-                color: #36576a;
-            }
-
-            .notif-btn-wait:hover:not(:disabled) {
-                background: #dfe8ec;
-            }
-
-            /* Progress bar */
-
-            .notification-progress {
-                position: absolute;
-                left: 0;
-                bottom: 0;
-                height: 3px;
-                width: 100%;
-                background: #315b72;
-                transform-origin: left;
-                transform: scaleX(0);
-            }
-
-            .new-order-notification.show .notification-progress {
-                animation: notifProgress 8s linear forwards;
-            }
-
-            .new-order-notification:hover .notification-progress {
-                animation-play-state: paused;
-            }
-
-            @keyframes notifProgress {
-                from { transform: scaleX(1); }
-                to   { transform: scaleX(0); }
-            }
-
-            /* Sound toggle */
-
-            .sound-toggle {
-                display: inline-flex;
-                align-items: center;
-                gap: 5px;
-                border: 1px solid #e0e6e9;
-                background: #ffffff;
-                color: #51636d;
-                font-size: 10px;
-                padding: 5px 9px;
-                border-radius: 20px;
-                cursor: pointer;
-                margin-right: 10px;
-            }
-
-            .sound-toggle.off {
-                color: #a33b3b;
-                border-color: #f1caca;
-            }
-        /* =========================================
-           STATISTICS
-        ========================================= */
-
-        .stats {
-            display: grid;
-
-            grid-template-columns:
-                repeat(4, 1fr);
-
-            gap: 12px;
-
-            margin-bottom: 23px;
-        }
-
-
-        .stat-card {
-            min-height: 90px;
-
-            border-radius: 8px;
-
-            padding: 14px 15px;
-
-            border:
-                1px solid
-                rgba(0,0,0,0.035);
-        }
-
-
-        .stat-card.pending {
-            background: #fff5e4;
-        }
-
-
-        .stat-card.preparing {
-            background: #e8f3ff;
-        }
-
-
-        .stat-card.ready {
-            background: #e7f7ef;
-        }
-
-
-        .stat-card.completed {
-            background: #eeeeee;
-        }
-
-
-        .stat-content {
-            height: 100%;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: space-between;
-        }
-
-
-        .stat-title {
-            margin-bottom: 7px;
-
-            color: #77848a;
-
-            font-size: 10px;
-
-            font-weight: 500;
-        }
-
-
-        .stat-number {
-            font-size: 24px;
-
-            font-weight: 650;
-
-            color: #26343b;
-        }
-
-
-        .stat-icon {
-            width: 34px;
-            height: 34px;
-
-            border-radius: 8px;
-
-            background:
-                rgba(255,255,255,0.7);
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            color: #51636d;
-
-            font-size: 16px;
-        }
-
-
-        /* =========================================
-           SECTION TITLE
-        ========================================= */
-
-        .section-title {
-            margin: 0 0 11px;
-
-            font-size: 15px;
-
-            font-weight: 600;
-
-            color: #34454d;
-        }
-
-
-        /* =========================================
-           QUICK MANAGEMENT
-        ========================================= */
-
-        .quick-grid {
-            display: grid;
-
-            grid-template-columns:
-                repeat(5, 1fr);
-
-            gap: 10px;
-
-            margin-bottom: 23px;
-        }
-
-
-        .quick-card {
-            display: block;
-
-            background: #ffffff;
-
-            border:
-                1px solid #e0e6e9;
-
-            border-radius: 8px;
-
-            padding: 14px;
-
-            color: #26343b;
-
-            transition:
-                border-color 0.2s ease,
-                box-shadow 0.2s ease,
-                transform 0.2s ease;
-        }
-
-
-        .quick-card:hover {
-            border-color: #9aadb7;
-
-            box-shadow:
-                0 4px 12px
-                rgba(35,55,65,0.07);
-
-            transform:
-                translateY(-2px);
-        }
-
-
-        .quick-icon {
-            width: 34px;
-            height: 34px;
-
-            border-radius: 8px;
-
-            background: #edf2f4;
-
-            color: #36576a;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            font-size: 16px;
-
-            margin-bottom: 10px;
-        }
-
-
-        .quick-card h4 {
-            margin: 0 0 4px;
-
-            font-size: 12px;
-
-            font-weight: 600;
-
-            color: #30434d;
-        }
-
-
-        .quick-card p {
-            margin: 0;
-
-            font-size: 10px;
-
-            line-height: 1.45;
-
-            color: #89959a;
-        }
-
-
-        /* =========================================
-           RECENT ORDERS
-        ========================================= */
-
-        .orders-card {
-            background: #ffffff;
-
-            border:
-                1px solid #dfe5e8;
-
-            border-radius: 8px;
-
-            overflow: hidden;
-
-            box-shadow:
-                0 1px 2px
-                rgba(0,0,0,0.02);
-        }
-
-
-        .orders-header {
-            min-height: 50px;
-
-            padding:
-                0 17px;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: space-between;
-
-            border-bottom:
-                1px solid #e7ebed;
-        }
-
-
-        .orders-header h3 {
-            margin: 0;
-
-            font-size: 15px;
-
-            font-weight: 600;
-
-            color: #34454d;
-        }
-
-
-        .view-all {
-            display: flex;
-
-            align-items: center;
-
-            gap: 4px;
-
-            color: #315b72;
-
-            font-size: 10px;
-
-            font-weight: 600;
-        }
-
-
-        .view-all i {
-            font-size: 9px;
-        }
-
-
-        .table-wrapper {
-            width: 100%;
-
-            overflow-x: auto;
-        }
-
-
-        table {
-            width: 100%;
-
-            border-collapse: collapse;
-
-            min-width: 650px;
-        }
-
-
-        th {
-            background: #f8fafb;
-
-            color: #78868c;
-
-            font-size: 10px;
-
-            font-weight: 600;
-
-            text-align: left;
-
-            padding:
-                11px 15px;
-
-            border-bottom:
-                1px solid #e5eaec;
-        }
-
-
-        td {
-            padding:
-                12px 15px;
-
-            font-size: 11px;
-
-            color: #58666d;
-
-            border-bottom:
-                1px solid #edf0f1;
-        }
-
-
-        tbody tr:last-child td {
-            border-bottom: none;
-        }
-
-
-        tbody tr:hover {
-            background: #fafcfd;
-        }
-
-
-        .order-id {
-            color: #31576c;
-
-            font-weight: 600;
-        }
-
-
-        .table-number {
-            color: #3c4e56;
-
-            font-weight: 600;
-        }
-
-
-        .amount {
-            color: #303d43;
-
-            font-weight: 600;
-        }
-
-
-        /* =========================================
-           STATUS
-        ========================================= */
-
-        .status {
-            display: inline-flex;
-
-            align-items: center;
-
-            padding:
-                4px 9px;
-
-            border-radius: 20px;
-
-            font-size: 9px;
-
-            font-weight: 600;
-
-            line-height: 1;
-        }
-
-
-        .status-pending {
-            background: #fff0ca;
-
-            color: #9a6800;
-        }
-
-
-        .status-preparing {
-            background: #dceeff;
-
-            color: #28628c;
-        }
-
-
-        .status-ready {
-            background: #ccefdc;
-
-            color: #24734a;
-        }
-
-
-        .status-completed {
-            background: #e6e8e9;
-
-            color: #626b6f;
-        }
-
-
-        .status-cancelled {
-            background: #f9dddd;
-
-            color: #a33b3b;
-        }
-
-
-        .empty {
-            padding: 38px;
-
-            text-align: center;
-
-            color: #8b9599;
-
-            font-size: 11px;
-        }
-
-
-        /* =========================================
-           MOBILE
-        ========================================= */
-
-        .mobile-header {
-            display: none;
-        }
-
-
-        /* =========================================
-           COLLAPSIBLE SIDEBAR
-        ========================================= */
-        .sidebar {
-            transition: width 0.28s ease, padding 0.28s ease;
-        }
-        .main {
-            transition: width 0.28s ease, margin-left 0.28s ease;
-        }
-        .brand { position: relative; }
-        .brand-content { min-width: 0; }
-        .brand-text {
-            min-width: 0;
-            white-space: nowrap;
-            overflow: hidden;
-            transition: opacity 0.2s ease, width 0.2s ease;
-        }
-        .sidebar-toggle {
-            position: absolute;
-            top: 7px;
-            right: 5px;
-            width: 27px;
-            height: 27px;
-            border: 1px solid rgba(255,255,255,0.15);
-            border-radius: 7px;
-            background: rgba(255,255,255,0.08);
-            color: #dce8ee;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: background 0.2s ease, transform 0.28s ease;
-        }
-        .sidebar-toggle:hover {
-            background: rgba(255,255,255,0.18);
-            color: #ffffff;
-        }
-        .nav-link {
-            position: relative;
-            min-height: 40px;
-            white-space: nowrap;
-            overflow: hidden;
-        }
-        .nav-icon { flex: 0 0 18px; }
-        .nav-label { overflow: hidden; text-overflow: ellipsis; }
-
-        body.sidebar-collapsed .sidebar {
-            width: 76px;
-            padding-left: 10px;
-            padding-right: 10px;
-        }
-        body.sidebar-collapsed .main {
-            width: calc(100% - 76px);
-            margin-left: 76px;
-        }
-        body.sidebar-collapsed .brand {
-            padding-left: 8px;
-            padding-right: 8px;
-        }
-        body.sidebar-collapsed .brand-content { justify-content: center; }
-        body.sidebar-collapsed .brand-text,
-        body.sidebar-collapsed .nav-title,
-        body.sidebar-collapsed .nav-label { display: none; }
-        body.sidebar-collapsed .brand-icon { flex: 0 0 38px; }
-        body.sidebar-collapsed .sidebar-toggle {
-            top: 49px;
-            right: 13px;
-            width: 24px;
-            height: 24px;
-        }
-        body.sidebar-collapsed .nav-link {
-            justify-content: center;
-            padding-left: 0;
-            padding-right: 0;
-        }
-        body.sidebar-collapsed .nav-icon {
-            width: 100%;
-            flex-basis: 100%;
-            font-size: 16px;
-        }
-        body.sidebar-collapsed .nav-link.active::before {
-            content: "";
-            position: absolute;
-            left: -10px;
-            top: 8px;
-            bottom: 8px;
-            width: 3px;
-            border-radius: 0 4px 4px 0;
-            background: #65b8df;
-        }
-        @media (max-width: 650px) {
-            .sidebar-toggle { display: none; }
-            body.sidebar-collapsed .main {
-                width: 100%;
-                margin-left: 0;
-            }
-        }
-
-        @media (max-width: 1100px) {
-
-            .quick-grid {
-                grid-template-columns:
-                    repeat(3, 1fr);
-            }
-
-        }
-
-
-        @media (max-width: 850px) {
-
-            .stats {
-                grid-template-columns:
-                    repeat(2, 1fr);
-            }
-
-
-            .quick-grid {
-                grid-template-columns:
-                    repeat(2, 1fr);
-            }
-
-        }
-
-
-        @media (max-width: 650px) {
-
-            .sidebar {
-                display: none;
-            }
-
-
-            .main {
-                width: 100%;
-
-                margin-left: 0;
-
-                padding:
-                    0 12px 20px;
-            }
-
-
-            .mobile-header {
-                display: flex;
-
-                align-items: center;
-
-                justify-content: space-between;
-
-                margin:
-                    0 -12px;
-
-                padding:
-                    10px 13px;
-
-                background: #17384d;
-
-                color: white;
-            }
-
-
-            .mobile-brand {
-                display: flex;
-
-                align-items: center;
-
-                gap: 8px;
-
-                font-size: 13px;
-
-                font-weight: 600;
-            }
-
-
-            .mobile-brand-icon {
-                width: 29px;
-                height: 29px;
-
-                border-radius: 6px;
-
-                background: #ffffff;
-
-                color: #17384d;
-
-                display: flex;
-
-                align-items: center;
-
-                justify-content: center;
-            }
-
-
-            .mobile-logout {
-                color: #ffffff;
-
-                font-size: 10px;
-            }
-
-
-            .top-header {
-                height: 52px;
-
-                margin:
-                    0 -12px 16px;
-
-                padding:
-                    0 13px;
-            }
-
-
-            .header-left h2 {
-                font-size: 15px;
-            }
-
-
-            .header-right {
-                font-size: 9px;
-            }
-
-
-            .page-intro h3 {
-                font-size: 17px;
-            }
-
-
-            .page-intro p {
-                font-size: 11px;
-            }
-
-
-            .stats {
-                grid-template-columns:
-                    repeat(2, 1fr);
-
-                gap: 8px;
-            }
-
-
-            .stat-card {
-                min-height: 78px;
-
-                padding: 12px;
-            }
-
-
-            .stat-title {
-                font-size: 9px;
-            }
-
-
-            .stat-number {
-                font-size: 21px;
-            }
-
-
-            .stat-icon {
-                width: 30px;
-                height: 30px;
-
-                font-size: 14px;
-            }
-
-
-            .quick-grid {
-                grid-template-columns:
-                    repeat(2, 1fr);
-
-                gap: 8px;
-            }
-
-
-            .quick-card {
-                padding: 12px;
-            }
-
-
-            .quick-icon {
-                width: 31px;
-                height: 31px;
-
-                font-size: 14px;
-            }
-
-
-            .quick-card h4 {
-                font-size: 11px;
-            }
-
-
-            .quick-card p {
-                font-size: 9px;
-            }
-
-
-            .orders-header {
-                padding:
-                    0 12px;
-            }
-
-
-            .orders-header h3 {
-                font-size: 13px;
-            }
-
-
-            .view-all {
-                font-size: 9px;
-            }
-
-
-            /* Mobile notification */
-
-            .new-order-notification {
-                top: 12px;
-
-                right: 12px;
-
-                width:
-                    calc(100vw - 24px);
-
-                padding: 12px;
-            }
-
-        }
-
-    </style>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard | Cafe Admin</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<style>
+:root {
+  --navy: #17384d;
+  --navy-2: #315b72;
+  --bg: #f4f7f9;
+  --surface: #ffffff;
+  --line: #e1e7ea;
+  --text: #26343b;
+  --muted: #7b898f;
+
+  --pending: #d98a00;   --pending-bg: #fff3d6;  --pending-fg: #9a6800;
+  --prep: #2f7fc1;      --prep-bg: #e3f0fc;     --prep-fg: #28628c;
+  --ready: #1f9d63;     --ready-bg: #dcf3e6;    --ready-fg: #1b6e46;
+  --done: #7d878c;      --done-bg: #e9ecee;     --done-fg: #5b6468;
+  --cancel-bg: #fbe3e1; --cancel-fg: #a33b3b;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; background: var(--bg); color: var(--text); }
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; }
+:focus-visible { outline: 2px solid var(--navy-2); outline-offset: 2px; }
+
+/* ===== main shell (offset comes from the shared sidebar) ===== */
+.main { min-height: 100vh; padding: 0 26px 40px; }
+
+.top-header { height: 60px; margin: 0 -26px 24px; padding: 0 26px; background: var(--surface); border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.top-header h2 { margin: 0; font-size: 18px; font-weight: 600; }
+.header-right { display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: 11px; }
+.online { display: inline-flex; align-items: center; gap: 7px; }
+.online-dot { width: 7px; height: 7px; border-radius: 50%; background: #35a66f; box-shadow: 0 0 0 3px rgba(53,166,111,.18); }
+
+.sound-toggle { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border: 1px solid #cfe6da; background: #eef8f2; color: #1b6e46; border-radius: 999px; font-size: 11px; font-weight: 600; cursor: pointer; }
+.sound-toggle.off { background: #fdf0ef; border-color: #f1caca; color: var(--cancel-fg); }
+
+/* ===== welcome ===== */
+.welcome { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+.welcome h3 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -.02em; }
+.welcome p { margin: 5px 0 0; font-size: 13px; color: var(--muted); }
+.btn { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 16px; border-radius: 9px; border: 1px solid transparent; background: var(--navy); color: #fff; font-size: 12px; font-weight: 600; cursor: pointer; transition: background .15s; }
+.btn:hover { background: #102a3a; }
+
+/* ===== order pipeline (the one memorable element) ===== */
+.pipeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 26px; }
+.stage { position: relative; display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 18px 16px; overflow: hidden; transition: border-color .15s, box-shadow .15s; }
+.stage:hover { border-color: #b8c7cf; box-shadow: 0 10px 26px rgba(23,56,77,.09); }
+.stage::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--c); }
+.stage:not(:last-child)::after { content: "\f285"; font-family: "bootstrap-icons"; position: absolute; right: -14px; top: 50%; z-index: 2; width: 26px; height: 26px; margin-top: -13px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); color: #98a6ad; font-size: 11px; display: flex; align-items: center; justify-content: center; }
+.stage.pending { --c: var(--pending); --soft: var(--pending-bg); --fg: var(--pending-fg); }
+.stage.preparing { --c: var(--prep); --soft: var(--prep-bg); --fg: var(--prep-fg); }
+.stage.ready { --c: var(--ready); --soft: var(--ready-bg); --fg: var(--ready-fg); }
+.stage.completed { --c: var(--done); --soft: var(--done-bg); --fg: var(--done-fg); }
+
+.stage-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.stage-name { font-size: 13px; font-weight: 600; color: var(--text); }
+.stage-icon { width: 36px; height: 36px; border-radius: 10px; background: var(--soft); color: var(--fg); display: flex; align-items: center; justify-content: center; font-size: 17px; }
+.stage-count { font-size: 40px; line-height: 1; font-weight: 700; letter-spacing: -.03em; color: var(--text); font-variant-numeric: tabular-nums; }
+.stage-hint { margin-top: 8px; font-size: 11px; color: var(--muted); }
+
+/* one deliberate motion: pending orders waiting for you */
+.stage.pending.has-items { border-color: #f0d28a; background: linear-gradient(180deg, #fffaf0, #fff); }
+.stage.pending.has-items .stage-icon { animation: nudge 1.8s ease-in-out infinite; }
+@keyframes nudge { 0%, 100% { transform: rotate(0); } 8%, 24% { transform: rotate(-12deg); } 16%, 32% { transform: rotate(12deg); } 40% { transform: rotate(0); } }
+
+/* ===== sections ===== */
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0 0 12px; }
+.section-head h3 { margin: 0; font-size: 16px; font-weight: 600; }
+.section-head span { font-size: 11px; color: var(--muted); }
+
+/* ===== quick links ===== */
+.quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 28px; }
+.quick { display: flex; align-items: center; gap: 13px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; transition: border-color .15s, box-shadow .15s; }
+.quick:hover { border-color: #b8c7cf; box-shadow: 0 8px 22px rgba(23,56,77,.08); }
+.quick-icon { flex: 0 0 42px; width: 42px; height: 42px; border-radius: 11px; display: flex; align-items: center; justify-content: center; font-size: 19px; background: var(--ic-bg); color: var(--ic); }
+.quick h4 { margin: 0 0 3px; font-size: 13px; font-weight: 600; }
+.quick p { margin: 0; font-size: 11px; line-height: 1.4; color: var(--muted); }
+.quick .go { margin-left: auto; color: #b3bec4; font-size: 12px; transition: color .15s, transform .15s; }
+.quick:hover .go { color: var(--navy-2); transform: translateX(2px); }
+.ic-orders { --ic: #315b72; --ic-bg: #e4eef3; }
+.ic-map { --ic: #1f9d63; --ic-bg: #dff3e8; }
+.ic-analytics { --ic: #7a4fc1; --ic-bg: #ece4f8; }
+.ic-menu { --ic: #d98a00; --ic-bg: #fff0cf; }
+.ic-cat { --ic: #2f7fc1; --ic-bg: #e0eefb; }
+.ic-table { --ic: #c0562f; --ic-bg: #fbe6dc; }
+.ic-banner { --ic: #c0398a; --ic-bg: #fae2f0; }
+.ic-qr { --ic: #3f4f58; --ic-bg: #e7ebed; }
+
+/* ===== recent orders ===== */
+.orders-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.orders-header { min-height: 54px; padding: 0 18px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+.orders-header h3 { margin: 0; font-size: 15px; font-weight: 600; }
+.view-all { display: inline-flex; align-items: center; gap: 5px; color: var(--navy-2); font-size: 11px; font-weight: 600; }
+.view-all:hover { color: var(--navy); }
+.table-wrapper { width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 640px; }
+th { background: #f8fafb; color: var(--muted); font-size: 11px; font-weight: 600; text-align: left; padding: 11px 18px; border-bottom: 1px solid var(--line); }
+td { padding: 13px 18px; font-size: 12px; color: #54636a; border-bottom: 1px solid #edf0f1; }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: #fafcfd; }
+.order-id { color: var(--navy-2); font-weight: 700; }
+.table-chip { display: inline-block; padding: 3px 9px; border-radius: 6px; background: #eef2f4; color: #3c4e56; font-weight: 600; font-size: 11px; }
+.amount { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.status { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; font-size: 11px; font-weight: 600; line-height: 1; }
+.status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.status-pending { background: var(--pending-bg); color: var(--pending-fg); }
+.status-preparing { background: var(--prep-bg); color: var(--prep-fg); }
+.status-ready { background: var(--ready-bg); color: var(--ready-fg); }
+.status-completed { background: var(--done-bg); color: var(--done-fg); }
+.status-cancelled { background: var(--cancel-bg); color: var(--cancel-fg); }
+.row-link { display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 7px; background: #eef2f4; color: var(--navy-2); font-size: 11px; font-weight: 600; }
+.row-link:hover { background: #dfe8ec; }
+.empty { padding: 44px 20px; text-align: center; color: var(--muted); font-size: 13px; }
+.empty i { display: block; margin-bottom: 8px; font-size: 30px; color: #b3bec4; }
+
+/* ===== new-order popup ===== */
+.new-order-notification { position: fixed; top: 18px; right: 20px; width: 360px; max-width: calc(100vw - 24px); background: var(--surface); border: 1px solid #dce5e9; border-left: 4px solid var(--navy-2); border-radius: 12px; padding: 15px 16px; box-shadow: 0 14px 36px rgba(23,56,77,.2); z-index: 9999; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; overflow: hidden; opacity: 0; visibility: hidden; transform: translateY(-14px); transition: opacity .25s, visibility .25s, transform .25s; }
+.new-order-notification.show { opacity: 1; visibility: visible; transform: none; }
+.notification-icon { width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; background: var(--pending-bg); color: var(--pending-fg); display: flex; align-items: center; justify-content: center; font-size: 18px; }
+.notification-content { min-width: 0; flex: 1; }
+.notification-title { margin: 0 0 3px; font-size: 14px; font-weight: 700; }
+.notification-message { margin: 0; color: #68777e; font-size: 12px; line-height: 1.45; }
+.notification-order { margin-top: 6px; color: var(--navy-2); font-size: 12px; font-weight: 700; }
+.notification-close { width: 26px; height: 26px; flex-shrink: 0; border: 0; background: transparent; color: #8a969c; cursor: pointer; display: flex; align-items: center; justify-content: center; border-radius: 6px; }
+.notification-close:hover { background: #f1f4f5; color: #34454d; }
+.notification-actions { width: 100%; display: flex; gap: 8px; padding-left: 52px; }
+.notif-btn { flex: 1; border: 0; border-radius: 8px; padding: 9px 10px; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: background .15s, opacity .15s; }
+.notif-btn:disabled { opacity: .6; cursor: not-allowed; }
+.notif-btn-accept { background: var(--navy-2); color: #fff; }
+.notif-btn-accept:hover:not(:disabled) { background: var(--navy); }
+.notif-btn-wait { background: #edf2f4; color: #36576a; }
+.notif-btn-wait:hover:not(:disabled) { background: #dfe8ec; }
+.notification-progress { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--navy-2); transform-origin: left; transform: scaleX(0); }
+.new-order-notification.show .notification-progress { animation: notifProgress 8s linear forwards; }
+.new-order-notification:hover .notification-progress { animation-play-state: paused; }
+@keyframes notifProgress { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
+/* ===== responsive ===== */
+@media (max-width: 1100px) {
+  .pipeline { grid-template-columns: repeat(2, 1fr); }
+  .stage:nth-child(2)::after { display: none; }
+  .quick-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 800px) {
+  .main { padding: 0 14px 90px; }
+  .top-header { margin: 0 -14px 18px; padding: 0 14px; }
+  .welcome h3 { font-size: 20px; }
+  .header-right .online { display: none; }
+}
+@media (max-width: 560px) {
+  .pipeline { gap: 10px; }
+  .stage { padding: 14px; }
+  .stage::after { display: none !important; }
+  .stage-count { font-size: 32px; }
+  .quick-grid { grid-template-columns: 1fr; }
+  .notification-actions { padding-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage.pending.has-items .stage-icon, .new-order-notification.show .notification-progress { animation: none; }
+}
+</style>
 </head>
-
-
 <body>
 
-
-<div class="layout">
-
-
-    <!-- =========================================
-         SIDEBAR
-    ========================================== -->
-
-    <aside class="sidebar">
-
-
-        <div class="brand">
-
-            <div class="brand-content">
-
-
-                <div class="brand-icon">
-
-                    <i class="bi bi-cup-hot-fill"></i>
-
-                </div>
-
-
-                <div class="brand-text">
-
-                    <h1>
-                        Cafe Admin
-                    </h1>
-
-                    <p>
-                        Administration Panel
-                    </p>
-
-                </div>
-
-
-            </div>
-
-            <button type="button" class="sidebar-toggle" id="sidebarToggle"
-                    aria-label="Collapse sidebar" aria-expanded="true"
-                    title="Collapse sidebar">
-                <i class="bi bi-chevron-left"></i>
-            </button>
-
-        </div>
-
-
-        <div class="nav-title">
-            Main
-        </div>
-
-
-        <a
-            href="{% url 'admin_dashboard' %}"
-            class="nav-link active"
-        >
-
-            <span class="nav-icon">
-
-                <i class="bi bi-grid-1x2-fill"></i>
-
-            </span>
-
-            <span class="nav-label">Dashboard</span>
-
-        </a>
-
-
-        <a
-            href="{% url 'admin_orders' %}"
-            class="nav-link"
-        >
-
-            <span class="nav-icon">
-
-                <i class="bi bi-receipt"></i>
-
-            </span>
-
-            <span class="nav-label">Orders</span>
-
-        </a>
-
-        <a href="{%url 'admin_table_map' %} " class="nav-link">
-            <span class="nav-icon">
-                <i class="bi bi-map"></i>
-            </span>
-            <span class="nav-label">Table Map</span>
-        </a>
-
-
-        <div class="nav-title">
-            Management
-        </div>
-
-
-        <a
-            href="{% url 'admin_menu' %}"
-            class="nav-link"
-        >
-
-            <span class="nav-icon">
-
-                <i class="bi bi-menu-button-wide"></i>
-
-            </span>
-
-            <span class="nav-label">Menu</span>
-
-        </a>
-
-
-        <a
-            href="{% url 'admin_categories' %}"
-            class="nav-link"
-        >
-
-            <span class="nav-icon">
-
-                <i class="bi bi-folder2-open"></i>
-
-            </span>
-
-            <span class="nav-label">Categories</span>
-
-        </a>
-
-
-        <a
-            href="{% url 'admin_tables' %}"
-            class="nav-link"
-        >
-
-            <span class="nav-icon">
-
-                <i class="bi bi-grid-3x3-gap"></i>
-
-            </span>
-
-            <span class="nav-label">Tables</span>
-
-        </a>
-
-         <a
-    href="{% url 'admin_banners' %}"
-    class="nav-link"
->
-    <span class="nav-icon">
-        <i class="bi bi-images"></i>
-    </span>
-
-    <span class="nav-label">Banners</span>
-
-</a>
-        <a
-            href="{% url 'admin_qr_codes' %}"
-            class="nav-link"
-        >
-
-            <span class="nav-icon">
-
-                <i class="bi bi-qr-code"></i>
-
-            </span>
-
-            <span class="nav-label">QR Codes</span>
-
-        </a>
-
-
-        <div class="logout">
-
-            <a
-                href="{% url 'admin_logout' %}"
-                class="nav-link"
-            >
-
-                <span class="nav-icon">
-
-                    <i class="bi bi-box-arrow-right"></i>
-
-                </span>
-
-                <span class="nav-label">Logout</span>
-
-            </a>
-
-        </div>
-
-
-    </aside>
-
-
-    <!-- =========================================
-         MAIN CONTENT
-    ========================================== -->
-
-    <main class="main">
-
-            <!-- NEW ORDER NOTIFICATION -->
-                <div
-                    id="newOrderNotification"
-                    class="new-order-notification"
-                    aria-live="polite"
-                    aria-atomic="true"
-                >
-                    <div class="notification-icon">
-                        <i class="bi bi-bell-fill"></i>
-                    </div>
-
-                    <div class="notification-content">
-                        <p class="notification-title">New Order Received!</p>
-
-                        <p id="notificationMessage" class="notification-message">
-                            A new order has been placed.
-                        </p>
-
-                        <div id="notificationOrder" class="notification-order">
-                            Order #0 — ₹0
-                        </div>
-                    </div>
-
-                    <button
-                        type="button"
-                        class="notification-close"
-                        id="notificationClose"
-                        aria-label="Close notification"
-                    >
-                        <i class="bi bi-x-lg"></i>
-                    </button>
-
-                    <div class="notification-actions">
-                        <button type="button" id="acceptOrderBtn" class="notif-btn notif-btn-accept">
-                            <i class="bi bi-check-lg"></i> Accept
-                        </button>
-                        <button type="button" id="waitOrderBtn" class="notif-btn notif-btn-wait">
-                            <i class="bi bi-hourglass-split"></i> Wait
-                        </button>
-                    </div>
-
-                    <div class="notification-progress" id="notificationProgress"></div>
-                </div>
-
-        <!-- MOBILE HEADER -->
-
-        <div class="mobile-header">
-
-
-            <div class="mobile-brand">
-
-                <div class="mobile-brand-icon">
-
-                    <i class="bi bi-cup-hot-fill"></i>
-
-                </div>
-
-                Cafe Admin
-
-            </div>
-
-
-            <a
-                href="{% url 'admin_logout' %}"
-                class="mobile-logout"
-            >
-
-                <i class="bi bi-box-arrow-right"></i>
-
-                Logout
-
-            </a>
-
-
-        </div>
-
-
-        <!-- TOP HEADER -->
-
-        <header class="top-header">
-
-
-            <div class="header-left">
-
-                <h2>
-                    Dashboard
-                </h2>
-
-            </div>
-            <button type="button" id="soundToggle" class="sound-toggle">
-                <i class="bi bi-volume-up-fill"></i>
-                <span>Sound On</span>
-            </button>
-
-            <div class="header-right">
-
-                <span class="online-dot"></span>
-
-                Online
-
-                <span>
-                    •
-                </span>
-
-                Cafe Admin
-
-            </div>
-
-
-        </header>
-
-
-        <!-- PAGE INTRO -->
-
-        <div class="page-intro">
-
-            <h3>
-                Dashboard
-            </h3>
-
-            <p>
-                Manage and monitor your cafe orders.
-            </p>
-
-        </div>
-
-
-        <!-- =========================================
-             STATISTICS
-        ========================================== -->
-
-        <section class="stats">
-
-
-            <!-- PENDING -->
-
-            <div class="stat-card pending">
-
-
-                <div class="stat-content">
-
-
-                    <div>
-
-                        <div class="stat-title">
-                            Pending Orders
-                        </div>
-
-                        <div class="stat-number">
-                            {{ pending_orders }}
-                        </div>
-
-                    </div>
-
-
-                    <div class="stat-icon">
-
-                        <i class="bi bi-hourglass-split"></i>
-
-                    </div>
-
-
-                </div>
-
-
-            </div>
-
-
-            <!-- PREPARING -->
-
-            <div class="stat-card preparing">
-
-
-                <div class="stat-content">
-
-
-                    <div>
-
-                        <div class="stat-title">
-                            Preparing
-                        </div>
-
-                        <div class="stat-number">
-                            {{ preparing_orders }}
-                        </div>
-
-                    </div>
-
-
-                    <div class="stat-icon">
-
-                        <i class="bi bi-fire"></i>
-
-                    </div>
-
-
-                </div>
-
-
-            </div>
-
-
-            <!-- READY -->
-
-            <div class="stat-card ready">
-
-
-                <div class="stat-content">
-
-
-                    <div>
-
-                        <div class="stat-title">
-                            Ready
-                        </div>
-
-                        <div class="stat-number">
-                            {{ ready_orders }}
-                        </div>
-
-                    </div>
-
-
-                    <div class="stat-icon">
-
-                        <i class="bi bi-check-circle"></i>
-
-                    </div>
-
-
-                </div>
-
-
-            </div>
-
-
-            <!-- COMPLETED -->
-
-            <div class="stat-card completed">
-
-
-                <div class="stat-content">
-
-
-                    <div>
-
-                        <div class="stat-title">
-                            Completed
-                        </div>
-
-                        <div class="stat-number">
-                            {{ completed_orders }}
-                        </div>
-
-                    </div>
-
-
-                    <div class="stat-icon">
-
-                        <i class="bi bi-check2-all"></i>
-
-                    </div>
-
-
-                </div>
-
-
-            </div>
-
-
-        </section>
-
-
-        <!-- =========================================
-             QUICK MANAGEMENT
-        ========================================== -->
-
-        <h3 class="section-title">
-            Quick Management
-        </h3>
-
-
-        <section class="quick-grid">
-
-
-            <!-- ORDERS -->
-
-            <a
-                href="{% url 'admin_orders' %}"
-                class="quick-card"
-            >
-
-                <div class="quick-icon">
-
-                    <i class="bi bi-receipt-cutoff"></i>
-
-                </div>
-
-
-                <h4>
-                    Orders
-                </h4>
-
-
-                <p>
-                    View and manage orders.
-                </p>
-
-            </a>
-
-
-            <!-- MENU -->
-
-            <a
-                href="{% url 'admin_menu' %}"
-                class="quick-card"
-            >
-
-                <div class="quick-icon">
-
-                    <i class="bi bi-menu-button-wide"></i>
-
-                </div>
-
-
-                <h4>
-                    Menu
-                </h4>
-
-
-                <p>
-                    Add and manage menu items.
-                </p>
-
-            </a>
-
-
-            <!-- CATEGORIES -->
-
-            <a
-                href="{% url 'admin_categories' %}"
-                class="quick-card"
-            >
-
-                <div class="quick-icon">
-
-                    <i class="bi bi-folder2-open"></i>
-
-                </div>
-
-
-                <h4>
-                    Categories
-                </h4>
-
-
-                <p>
-                    Manage menu categories.
-                </p>
-
-            </a>
-
-
-            <!-- TABLES -->
-
-            <a
-                href="{% url 'admin_tables' %}"
-                class="quick-card"
-            >
-
-                <div class="quick-icon">
-
-                    <i class="bi bi-grid-3x3-gap"></i>
-
-                </div>
-
-
-                <h4>
-                    Tables
-                </h4>
-
-
-                <p>
-                    Manage cafe tables.
-                </p>
-
-            </a>
-
-
-            <!-- QR -->
-
-            <a
-                href="{% url 'admin_qr_codes' %}"
-                class="quick-card"
-            >
-
-                <div class="quick-icon">
-
-                    <i class="bi bi-qr-code"></i>
-
-                </div>
-
-
-                <h4>
-                    QR Codes
-                </h4>
-
-
-                <p>
-                    Generate table QR codes.
-                </p>
-
-            </a>
-
-
-        </section>
-
-
-        <!-- =========================================
-             RECENT ORDERS
-        ========================================== -->
-
-        <section class="orders-card">
-
-
-            <div class="orders-header">
-
-
-                <h3>
-                    Recent Orders
-                </h3>
-
-
-                <a
-                    href="{% url 'admin_orders' %}"
-                    class="view-all"
-                >
-
-                    View All
-
-                    <i class="bi bi-arrow-right"></i>
-
-                </a>
-
-
-            </div>
-
-
-            {% if recent_orders %}
-
-
-                <div class="table-wrapper">
-
-
-                    <table>
-
-
-                        <thead>
-
-                            <tr>
-
-                                <th>
-                                    Order
-                                </th>
-
-                                <th>
-                                    Table
-                                </th>
-
-                                <th>
-                                    Total
-                                </th>
-
-                                <th>
-                                    Status
-                                </th>
-
-                                <th>
-                                    Time
-                                </th>
-
-                            </tr>
-
-                        </thead>
-
-
-                        <tbody>
-
-
-                            {% for order in recent_orders %}
-
-
-                                <tr>
-
-
-                                    <td class="order-id">
-
-                                        #{{ order.id }}
-
-                                    </td>
-
-
-                                    <td class="table-number">
-
-                                        Table
-                                        {{ order.table.table_number }}
-
-                                    </td>
-
-
-                                    <td class="amount">
-
-                                        ₹{{ order.total_amount }}
-
-                                    </td>
-
-
-                                    <td>
-
-
-                                        {% if order.status == "pending" %}
-
-                                            <span
-                                                class="status status-pending"
-                                            >
-
-                                                {{ order.get_status_display }}
-
-                                            </span>
-
-
-                                        {% elif order.status == "preparing" %}
-
-                                            <span
-                                                class="status status-preparing"
-                                            >
-
-                                                {{ order.get_status_display }}
-
-                                            </span>
-
-
-                                        {% elif order.status == "ready" %}
-
-                                            <span
-                                                class="status status-ready"
-                                            >
-
-                                                {{ order.get_status_display }}
-
-                                            </span>
-
-
-                                        {% elif order.status == "completed" %}
-
-                                            <span
-                                                class="status status-completed"
-                                            >
-
-                                                {{ order.get_status_display }}
-
-                                            </span>
-
-
-                                        {% elif order.status == "cancelled" %}
-
-                                            <span
-                                                class="status status-cancelled"
-                                            >
-
-                                                {{ order.get_status_display }}
-
-                                            </span>
-
-                                        {% endif %}
-
-
-                                    </td>
-
-
-                                    <td>
-
-                                        {{ order.order_time|date:"d M Y, h:i A" }}
-
-                                    </td>
-
-
-                                </tr>
-
-
-                            {% endfor %}
-
-
-                        </tbody>
-
-
-                    </table>
-
-
-                </div>
-
-
-            {% else %}
-
-
-                <div class="empty">
-
-                    <i class="bi bi-inbox"></i>
-
-                    <br>
-                    <br>
-
-                    No orders found.
-
-                </div>
-
-
-            {% endif %}
-
-
-        </section>
-
-
-    </main>
-
-
+{% include "cafeapp/partials/sidebar.html" %}
+
+<main class="main">
+
+  <header class="top-header">
+    <h2>Dashboard</h2>
+    <div class="header-right">
+      <button type="button" id="soundToggle" class="sound-toggle">
+        <i class="bi bi-volume-up-fill"></i><span>Sound on</span>
+      </button>
+      <span class="online"><span class="online-dot"></span>Online</span>
+    </div>
+  </header>
+
+  <div class="welcome">
+    <div>
+      <h3>Today at the cafe</h3>
+      <p>{% now "l, d F Y" %} &ndash; manage and monitor your cafe orders.</p>
+    </div>
+    <a class="btn" href="{% url 'admin_table_map' %}"><i class="bi bi-map"></i>Open live table map</a>
+  </div>
+
+  <!-- ===== order pipeline ===== -->
+  <section class="pipeline" id="pipeline">
+    <a class="stage pending {% if pending_orders %}has-items{% endif %}" href="{% url 'admin_orders' %}?status=pending">
+      <div class="stage-top"><span class="stage-name">Pending</span><span class="stage-icon"><i class="bi bi-hourglass-split"></i></span></div>
+      <div class="stage-count">{{ pending_orders }}</div>
+      <div class="stage-hint">{% if pending_orders %}Waiting for you to accept{% else %}Nothing waiting{% endif %}</div>
+    </a>
+
+    <a class="stage preparing" href="{% url 'admin_orders' %}?status=preparing">
+      <div class="stage-top"><span class="stage-name">Preparing</span><span class="stage-icon"><i class="bi bi-fire"></i></span></div>
+      <div class="stage-count">{{ preparing_orders }}</div>
+      <div class="stage-hint">In the kitchen</div>
+    </a>
+
+    <a class="stage ready" href="{% url 'admin_orders' %}?status=ready">
+      <div class="stage-top"><span class="stage-name">Ready</span><span class="stage-icon"><i class="bi bi-check-circle"></i></span></div>
+      <div class="stage-count">{{ ready_orders }}</div>
+      <div class="stage-hint">Ready to serve</div>
+    </a>
+
+    <a class="stage completed" href="{% url 'admin_orders' %}?status=completed">
+      <div class="stage-top"><span class="stage-name">Completed</span><span class="stage-icon"><i class="bi bi-check2-all"></i></span></div>
+      <div class="stage-count">{{ completed_orders }}</div>
+      <div class="stage-hint">Served and closed</div>
+    </a>
+  </section>
+
+  <!-- ===== quick links (same 8 pages as the sidebar) ===== -->
+  <div class="section-head"><h3>Quick management</h3><span>Jump to any section</span></div>
+
+  <section class="quick-grid">
+    <a class="quick ic-orders" href="{% url 'admin_orders' %}">
+      <span class="quick-icon"><i class="bi bi-receipt-cutoff"></i></span>
+      <div><h4>Orders</h4><p>View and update orders</p></div>
+      <i class="bi bi-chevron-right go"></i>
+    </a>
+    <a class="quick ic-map" href="{% url 'admin_table_map' %}">
+      <span class="quick-icon"><i class="bi bi-map"></i></span>
+      <div><h4>Live table map</h4><p>See every table at a glance</p></div>
+      <i class="bi bi-chevron-right go"></i>
+    </a>
+    <a class="quick ic-analytics" href="{% url 'admin_analytics' %}">
+      <span class="quick-icon"><i class="bi bi-bar-chart-line-fill"></i></span>
+      <div><h4>Analytics</h4><p>Income and best sellers</p></div>
+      <i class="bi bi-chevron-right go"></i>
+    </a>
+    <a class="quick ic-menu" href="{% url 'admin_menu' %}">
+      <span class="quick-icon"><i class="bi bi-menu-button-wide"></i></span>
+      <div><h4>Menu</h4><p>Add and edit menu items</p></div>
+      <i class="bi bi-chevron-right go"></i>
+    </a>
+    <a class="quick ic-cat" href="{% url 'admin_categories' %}">
+      <span class="quick-icon"><i class="bi bi-folder2-open"></i></span>
+      <div><h4>Categories</h4><p>Organise your menu</p></div>
+      <i class="bi bi-chevron-right go"></i>
+    </a>
+    <a class="quick ic-table" href="{% url 'admin_tables' %}">
+      <span class="quick-icon"><i class="bi bi-grid-3x3-gap"></i></span>
+      <div><h4>Tables</h4><p>Manage cafe tables</p></div>
+      <i class="bi bi-chevron-right go"></i>
+    </a>
+    <a class="quick ic-banner" href="{% url 'admin_banners' %}">
+      <span class="quick-icon"><i class="bi bi-images"></i></span>
+      <div><h4>Banners</h4><p>Menu page promotions</p></div>
+      <i class="bi bi-chevron-right go"></i>
+    </a>
+    <a class="quick ic-qr" href="{% url 'admin_qr_codes' %}">
+      <span class="quick-icon"><i class="bi bi-qr-code"></i></span>
+      <div><h4>QR codes</h4><p>Print table QR codes</p></div>
+      <i class="bi bi-chevron-right go"></i>
+    </a>
+  </section>
+
+  <!-- ===== recent orders ===== -->
+  <section class="orders-card" id="recentOrders">
+    <div class="orders-header">
+      <h3>Recent orders</h3>
+      <a href="{% url 'admin_orders' %}" class="view-all">View all orders<i class="bi bi-arrow-right"></i></a>
+    </div>
+
+    {% if recent_orders %}
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr><th>Order</th><th>Table</th><th>Total</th><th>Status</th><th>Time</th><th>Details</th></tr>
+          </thead>
+          <tbody>
+            {% for order in recent_orders %}
+              <tr>
+                <td class="order-id">#{{ order.id }}</td>
+                <td><span class="table-chip">Table {{ order.table.table_number }}</span></td>
+                <td class="amount">₹{{ order.total_amount }}</td>
+                <td><span class="status status-{{ order.status }}">{{ order.get_status_display }}</span></td>
+                <td>{{ order.order_time|date:"d M Y, h:i A" }}</td>
+                <td><a class="row-link" href="{% url 'admin_order_detail' order.id %}"><i class="bi bi-eye"></i>View</a></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="empty"><i class="bi bi-inbox"></i>No orders yet. New orders will appear here.</div>
+    {% endif %}
+  </section>
+
+</main>
+
+<!-- ===== new-order popup ===== -->
+<div id="newOrderNotification" class="new-order-notification" aria-live="polite" aria-atomic="true">
+  <div class="notification-icon"><i class="bi bi-bell-fill"></i></div>
+
+  <div class="notification-content">
+    <p class="notification-title">New order received</p>
+    <p id="notificationMessage" class="notification-message">A new order has been placed.</p>
+    <div id="notificationOrder" class="notification-order">Order #0 &ndash; ₹0</div>
+  </div>
+
+  <button type="button" class="notification-close" id="notificationClose" aria-label="Close notification"><i class="bi bi-x-lg"></i></button>
+
+  <div class="notification-actions">
+    <button type="button" id="acceptOrderBtn" class="notif-btn notif-btn-accept"><i class="bi bi-check-lg"></i>Accept</button>
+    <button type="button" id="waitOrderBtn" class="notif-btn notif-btn-wait"><i class="bi bi-hourglass-split"></i>Wait</button>
+  </div>
+
+  <div class="notification-progress" id="notificationProgress"></div>
 </div>
 
-
-<!-- =========================================
-     NEW ORDER NOTIFICATION SCRIPT
-========================================== -->
-
 <script>
-    /* ---------- COLLAPSIBLE SIDEBAR ---------- */
-    (function () {
-        const sidebarToggle = document.getElementById("sidebarToggle");
-        const sidebar = document.querySelector(".sidebar");
-        const storageKey = "cafeAdminSidebarCollapsed";
+(function () {
+  /* ---------- Django endpoints ---------- */
+  var NEW_ORDERS_URL = "{% url 'admin_new_orders' %}";
+  var ACCEPT_URL = "{% url 'admin_accept_order' %}";
+  var CSRF = "{{ csrf_token }}";
+  var POLL_MS = 3000, REFRESH_MS = 8000;
 
-        if (!sidebarToggle || !sidebar) return;
+  var lastOrderId = Number("{% if recent_orders %}{{ recent_orders.0.id }}{% else %}0{% endif %}") || 0;
+  var currentOrderId = null, checkingOrders = false;
 
-        function setSidebarState(collapsed) {
-            document.body.classList.toggle("sidebar-collapsed", collapsed);
-            sidebarToggle.setAttribute("aria-expanded", String(!collapsed));
-            sidebarToggle.setAttribute("aria-label",
-                collapsed ? "Expand sidebar" : "Collapse sidebar");
-            sidebarToggle.setAttribute("title",
-                collapsed ? "Expand sidebar" : "Collapse sidebar");
-            sidebarToggle.innerHTML = collapsed
-                ? '<i class="bi bi-chevron-right"></i>'
-                : '<i class="bi bi-chevron-left"></i>';
-        }
+  var box = document.getElementById("newOrderNotification");
+  var msgEl = document.getElementById("notificationMessage");
+  var orderEl = document.getElementById("notificationOrder");
+  var closeBtn = document.getElementById("notificationClose");
+  var progress = document.getElementById("notificationProgress");
+  var acceptBtn = document.getElementById("acceptOrderBtn");
+  var waitBtn = document.getElementById("waitOrderBtn");
+  var soundBtn = document.getElementById("soundToggle");
 
-        let savedState = false;
-        try {
-            savedState = localStorage.getItem(storageKey) === "true";
-        } catch (error) {
-            savedState = false;
-        }
-        setSidebarState(savedState);
+  /* ---------- Sound ---------- */
+  var soundEnabled = true, audioCtx = null;
+  try { soundEnabled = localStorage.getItem("orderSound") !== "off"; } catch (e) {}
 
-        sidebarToggle.addEventListener("click", function () {
-            const collapsed = !document.body.classList.contains("sidebar-collapsed");
-            setSidebarState(collapsed);
-            try {
-                localStorage.setItem(storageKey, String(collapsed));
-            } catch (error) {
-                // Sidebar still works if browser storage is unavailable.
-            }
-        });
-    })();
+  function paintSoundButton() {
+    soundBtn.classList.toggle("off", !soundEnabled);
+    soundBtn.querySelector("i").className = "bi " + (soundEnabled ? "bi-volume-up-fill" : "bi-volume-mute-fill");
+    soundBtn.querySelector("span").textContent = soundEnabled ? "Sound on" : "Sound off";
+  }
 
+  function unlockAudio() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!audioCtx && AC) audioCtx = new AC();
+    if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+  }
 
-    let lastOrderId = Number(
-        "{% if recent_orders %}{{ recent_orders.0.id }}{% else %}0{% endif %}"
-    );
+  function playTone(freq, start, length) {
+    var osc = audioCtx.createOscillator(), gain = audioCtx.createGain(), t = audioCtx.currentTime + start;
+    osc.type = "sine";
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(0.25, t + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + length);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(t);
+    osc.stop(t + length);
+  }
 
-    let checkingOrders = false;
-    let currentOrderId = null;
+  function playOrderSound() {
+    if (!soundEnabled || !audioCtx || audioCtx.state !== "running") return;
+    playTone(880, 0, 0.18);
+    playTone(1175, 0.2, 0.28);
+  }
 
-    const notificationBox     = document.getElementById("newOrderNotification");
-    const notificationMessage = document.getElementById("notificationMessage");
-    const notificationOrder   = document.getElementById("notificationOrder");
-    const notificationClose   = document.getElementById("notificationClose");
-    const notificationProgress = document.getElementById("notificationProgress");
-    const acceptBtn           = document.getElementById("acceptOrderBtn");
-    const waitBtn             = document.getElementById("waitOrderBtn");
-    const soundToggle         = document.getElementById("soundToggle");
+  soundBtn.addEventListener("click", function () {
+    unlockAudio();
+    soundEnabled = !soundEnabled;
+    try { localStorage.setItem("orderSound", soundEnabled ? "on" : "off"); } catch (e) {}
+    paintSoundButton();
+    if (soundEnabled) playOrderSound();
+  });
+  document.addEventListener("pointerdown", unlockAudio, { once: true });
+  document.addEventListener("keydown", unlockAudio, { once: true });
+  paintSoundButton();
 
-    /* ---------- SOUND ---------- */
+  /* ---------- Popup ---------- */
+  function hidePopup() { box.classList.remove("show"); }
 
-    let soundEnabled = localStorage.getItem("orderSound") !== "off";
-    let audioCtx = null;
+  function showPopup(data) {
+    currentOrderId = data.order_id;
+    msgEl.textContent = "Table " + data.table_number + " has placed a new order.";
+    orderEl.textContent = "Order #" + data.order_id + " \u2013 \u20B9" + data.total_amount;
 
-    function updateSoundToggle() {
-        soundToggle.classList.toggle("off", !soundEnabled);
-        soundToggle.querySelector("i").className =
-            "bi " + (soundEnabled ? "bi-volume-up-fill" : "bi-volume-mute-fill");
-        soundToggle.querySelector("span").textContent =
-            soundEnabled ? "Sound On" : "Sound Off";
-    }
+    acceptBtn.disabled = false;
+    waitBtn.disabled = false;
+    acceptBtn.innerHTML = '<i class="bi bi-check-lg"></i>Accept';
 
-    function unlockAudio() {
-        // Browsers only allow audio after a user gesture
-        if (!audioCtx) {
-            const AC = window.AudioContext || window.webkitAudioContext;
-            if (AC) audioCtx = new AC();
-        }
-        if (audioCtx && audioCtx.state === "suspended") {
-            audioCtx.resume();
-        }
-    }
+    box.classList.remove("show");
+    void box.offsetWidth;            // restart the progress animation
+    box.classList.add("show");
+    playOrderSound();
+    refreshDashboard();
+  }
 
-    function playTone(freq, start, duration) {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
+  progress.addEventListener("animationend", hidePopup);
+  closeBtn.addEventListener("click", hidePopup);
+  waitBtn.addEventListener("click", hidePopup);     // order stays pending
 
-        osc.type = "sine";
-        osc.frequency.value = freq;
+  acceptBtn.addEventListener("click", function () {
+    if (!currentOrderId) return;
+    acceptBtn.disabled = true;
+    waitBtn.disabled = true;
+    acceptBtn.textContent = "Accepting...";
 
-        gain.gain.setValueAtTime(0.0001, audioCtx.currentTime + start);
-        gain.gain.exponentialRampToValueAtTime(0.25, audioCtx.currentTime + start + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + start + duration);
+    var body = new URLSearchParams();
+    body.append("order_id", currentOrderId);
 
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-
-        osc.start(audioCtx.currentTime + start);
-        osc.stop(audioCtx.currentTime + start + duration);
-    }
-
-    function playOrderSound() {
-        if (!soundEnabled || !audioCtx || audioCtx.state !== "running") return;
-        playTone(880, 0, 0.18);     // first tone
-        playTone(1175, 0.2, 0.28);  // second, higher tone
-    }
-
-    soundToggle.addEventListener("click", function () {
-        unlockAudio();
-        soundEnabled = !soundEnabled;
-        localStorage.setItem("orderSound", soundEnabled ? "on" : "off");
-        updateSoundToggle();
-        if (soundEnabled) playOrderSound(); // preview
-    });
-
-    document.addEventListener("pointerdown", unlockAudio, { once: true });
-    document.addEventListener("keydown", unlockAudio, { once: true });
-
-    updateSoundToggle();
-
-    /* ---------- NOTIFICATION ---------- */
-
-    function hideNotification() {
-        notificationBox.classList.remove("show");
-    }
-
-    function showNewOrderNotification(data) {
-        currentOrderId = data.order_id;
-
-        notificationMessage.textContent =
-            "Table " + data.table_number + " has placed a new order.";
-
-        notificationOrder.textContent =
-            "Order #" + data.order_id + " — ₹" + data.total_amount;
-
+    fetch(ACCEPT_URL, {
+      method: "POST",
+      credentials: "same-origin",
+      headers: {
+        "X-CSRFToken": CSRF,
+        "X-Requested-With": "XMLHttpRequest",
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      body: body
+    })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function () {
+        acceptBtn.innerHTML = '<i class="bi bi-check2-all"></i>Accepted';
+        setTimeout(hidePopup, 900);
+        refreshDashboard();
+      })
+      .catch(function () {
         acceptBtn.disabled = false;
         waitBtn.disabled = false;
-        acceptBtn.innerHTML = '<i class="bi bi-check-lg"></i> Accept';
+        acceptBtn.innerHTML = '<i class="bi bi-check-lg"></i>Retry';
+      });
+  });
 
-        // Restart the progress animation for every new order
-        notificationBox.classList.remove("show");
-        void notificationBox.offsetWidth;
-        notificationBox.classList.add("show");
+  /* ---------- Poll for new orders ---------- */
+  function checkForNewOrders() {
+    if (checkingOrders) return;
+    checkingOrders = true;
 
-        playOrderSound();
-    }
+    fetch(NEW_ORDERS_URL + "?last_order_id=" + encodeURIComponent(lastOrderId), {
+      credentials: "same-origin",
+      headers: { "X-Requested-With": "XMLHttpRequest" },
+      cache: "no-store"
+    })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (d) {
+        if (d.new_order) {
+          lastOrderId = Number(d.order_id);
+          showPopup(d);
+        }
+      })
+      .catch(function () {})
+      .then(function () { checkingOrders = false; });
+  }
 
-    // Close popup when the progress bar finishes
-    notificationProgress.addEventListener("animationend", hideNotification);
-
-    notificationClose.addEventListener("click", hideNotification);
-
-    // WAIT: close the popup, order stays pending
-    waitBtn.addEventListener("click", hideNotification);
-
-    // ACCEPT: mark the order as preparing
-    acceptBtn.addEventListener("click", function () {
-        if (!currentOrderId) return;
-
-        acceptBtn.disabled = true;
-        waitBtn.disabled = true;
-        acceptBtn.textContent = "Accepting...";
-
-        const body = new URLSearchParams();
-        body.append("order_id", currentOrderId);
-
-        fetch("{% url 'admin_accept_order' %}", {
-            method: "POST",
-            headers: {
-                "X-CSRFToken": "{{ csrf_token }}",
-                "X-Requested-With": "XMLHttpRequest",
-                "Content-Type": "application/x-www-form-urlencoded"
-            },
-            body: body
-        })
-        .then(function (response) {
-            if (!response.ok) throw new Error("Request failed");
-            return response.json();
-        })
-        .then(function () {
-            acceptBtn.innerHTML = '<i class="bi bi-check2-all"></i> Accepted';
-            setTimeout(hideNotification, 900);
-        })
-        .catch(function () {
-            acceptBtn.disabled = false;
-            waitBtn.disabled = false;
-            acceptBtn.innerHTML = '<i class="bi bi-check-lg"></i> Retry';
+  /* ---------- Keep the counters and recent orders fresh ---------- */
+  function refreshDashboard() {
+    fetch(location.href, { credentials: "same-origin", cache: "no-store" })
+      .then(function (r) { return r.text(); })
+      .then(function (html) {
+        var doc = new DOMParser().parseFromString(html, "text/html");
+        ["pipeline", "recentOrders"].forEach(function (id) {
+          var cur = document.getElementById(id), next = doc.getElementById(id);
+          if (cur && next) cur.innerHTML = next.innerHTML;
         });
-    });
+      })
+      .catch(function () {});
+  }
 
-    /* ---------- POLLING ---------- */
-
-    function checkForNewOrders() {
-        if (checkingOrders) return;
-        checkingOrders = true;
-
-        fetch(
-            "{% url 'admin_new_orders' %}?last_order_id=" +
-                encodeURIComponent(lastOrderId),
-            {
-                method: "GET",
-                headers: { "X-Requested-With": "XMLHttpRequest" },
-                cache: "no-store"
-            }
-        )
-        .then(function (response) {
-            if (!response.ok) throw new Error("Request failed");
-            return response.json();
-        })
-        .then(function (data) {
-            if (data.new_order) {
-                lastOrderId = Number(data.order_id);
-                showNewOrderNotification(data);
-            }
-        })
-        .catch(function () {})
-        .finally(function () {
-            checkingOrders = false;
-        });
-    }
-
-    setInterval(checkForNewOrders, 3000);
+  setInterval(checkForNewOrders, POLL_MS);
+  setInterval(refreshDashboard, REFRESH_MS);
+})();
 </script>
-
 </body>
-
 </html>
