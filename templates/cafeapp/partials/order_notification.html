@@ -1,526 +1,753 @@
+{% comment %}
+  templates/cafeapp/partials/order_notification.html
+  Glassmorphic Deep Navy / Electric Blue / Cyan Glow New Order Notification Bar
+{% endcomment %}
+
 <style>
     :root {
-        --notif-orange: #f97316;
-        --notif-orange-hi: #fb923c;
-        --notif-orange-dark: #ea580c;
-        --notif-ink: #14110f;
-        --notif-ink-soft: #26221f;
+        --nob-navy-deep: #060d1f;
+        --nob-navy-mid: #0c1a3a;
+        --nob-navy-light: #132754;
+        --nob-blue: #2563eb;
+        --nob-blue-hi: #3b82f6;
+        --nob-cyan: #22d3ee;
+        --nob-cyan-glow: rgba(34, 211, 238, 0.35);
+        --nob-white: #ffffff;
+        --nob-slate: #cbd5e1;
+        --nob-muted: #94a3b8;
     }
 
     /* =========================================
-       NOTIFICATION DOCK (TOP RIGHT)
+       FLOATING GLASSMORPHIC NOTIFICATION BAR
     ========================================= */
     .new-order-notification {
         position: fixed;
-        top: 18px;
-        right: 20px;
-        width: 380px;
+        top: 20px;
+        right: 22px;
+        width: 440px;
         max-width: calc(100vw - 24px);
-        background: #ffffff;
-        border: 1px solid #e5e0da;
-        border-top: 4px solid var(--notif-orange);
-        border-radius: 14px;
-        box-shadow: 0 18px 42px rgba(20, 17, 15, 0.22);
         z-index: 9999;
+
+        background: linear-gradient(
+            145deg,
+            rgba(12, 26, 58, 0.92) 0%,
+            rgba(6, 13, 31, 0.96) 100%
+        );
+        backdrop-filter: blur(20px) saturate(165%);
+        -webkit-backdrop-filter: blur(20px) saturate(165%);
+
+        border: 1px solid rgba(59, 130, 246, 0.35);
+        border-radius: 16px;
+        box-shadow:
+            0 24px 54px rgba(2, 6, 23, 0.55),
+            0 0 32px rgba(34, 211, 238, 0.14),
+            inset 0 1px 0 rgba(255, 255, 255, 0.14);
+
+        color: var(--nob-white);
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
         overflow: hidden;
+
         opacity: 0;
         visibility: hidden;
-        transform: translateY(-16px) scale(0.98);
-        transition: opacity 0.22s ease, visibility 0.22s ease, transform 0.22s ease;
-        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+        pointer-events: none;
+        transform: translate3d(28px, -16px, 0) scale(0.96);
+        transition:
+            opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+            transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+            visibility 0.32s ease;
     }
 
     .new-order-notification.show {
         opacity: 1;
         visibility: visible;
-        transform: translateY(0) scale(1);
+        pointer-events: auto;
+        transform: translate3d(0, 0, 0) scale(1);
     }
 
-    /* Header */
-    .notif-head {
-        background: var(--notif-ink);
-        color: #ffffff;
-        padding: 12px 14px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-    }
-
-    .notif-head-left {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        min-width: 0;
-    }
-
-    .notif-pulse-icon {
-        position: relative;
-        width: 34px;
-        height: 34px;
-        border-radius: 9px;
-        background: var(--notif-orange);
-        color: var(--notif-ink);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 16px;
-        flex-shrink: 0;
-    }
-
-    .new-order-notification.show .notif-pulse-icon::after {
+    /* Subtle top cyber-glow accent edge */
+    .new-order-notification::before {
         content: "";
         position: absolute;
-        inset: -3px;
-        border-radius: 11px;
-        border: 2px solid var(--notif-orange);
-        animation: notifRing 1.5s ease-out infinite;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, var(--nob-blue-hi), var(--nob-cyan), transparent);
     }
 
-    @keyframes notifRing {
-        0%   { transform: scale(0.95); opacity: 0.9; }
-        100% { transform: scale(1.28); opacity: 0; }
-    }
-
-    .notif-head-title {
-        margin: 0;
-        font-size: 13px;
-        font-weight: 700;
-        color: #ffffff;
-        display: flex;
-        align-items: center;
-        gap: 7px;
-    }
-
-    .notif-queue-badge {
-        display: inline-flex;
-        align-items: center;
-        padding: 2px 7px;
-        border-radius: 999px;
-        background: rgba(249, 115, 22, 0.22);
-        border: 1px solid rgba(249, 115, 22, 0.45);
-        color: var(--notif-orange-hi);
-        font-size: 10px;
-        font-weight: 700;
-    }
-
-    .notif-head-sub {
-        margin: 2px 0 0;
-        font-size: 11px;
-        color: #a8a29e;
-    }
-
-    .notif-head-actions {
-        display: flex;
-        align-items: center;
-        gap: 4px;
-    }
-
-    .notif-icon-btn {
-        width: 28px;
-        height: 28px;
-        border: none;
-        border-radius: 7px;
-        background: rgba(255, 255, 255, 0.08);
-        color: #d6d3d1;
-        cursor: pointer;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 13px;
-        transition: background 0.15s ease, color 0.15s ease;
-    }
-
-    .notif-icon-btn:hover {
-        background: rgba(255, 255, 255, 0.16);
-        color: #ffffff;
-    }
-
-    /* Queue list */
-    .notif-queue-list {
-        max-height: 280px;
-        overflow-y: auto;
-        padding: 10px 12px;
+    .nob-body {
+        padding: 16px 18px 18px;
         display: flex;
         flex-direction: column;
-        gap: 9px;
-        background: #faf9f7;
-    }
-
-    .notif-item {
-        background: #ffffff;
-        border: 1px solid #e7e2dc;
-        border-left: 3px solid var(--notif-orange);
-        border-radius: 10px;
-        padding: 11px 12px;
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-        box-shadow: 0 2px 6px rgba(20, 17, 15, 0.04);
-    }
-
-    .notif-item-top {
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 10px;
-    }
-
-    .notif-item-title {
-        font-size: 13px;
-        font-weight: 700;
-        color: var(--notif-ink);
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        flex-wrap: wrap;
-    }
-
-    .notif-table-tag {
-        padding: 2px 7px;
-        border-radius: 6px;
-        background: #fff7ed;
-        border: 1px solid #fed7aa;
-        color: #c2410c;
-        font-size: 11px;
-        font-weight: 700;
-    }
-
-    .notif-item-meta {
-        margin-top: 3px;
-        font-size: 11px;
-        color: #78716c;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-    }
-
-    .notif-amount {
-        font-size: 14px;
-        font-weight: 800;
-        color: var(--notif-ink);
-        white-space: nowrap;
-        font-variant-numeric: tabular-nums;
-    }
-
-    .notif-item-actions {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-    }
-
-    .notif-btn {
-        flex: 1;
-        height: 32px;
-        border: none;
-        border-radius: 7px;
-        padding: 0 10px;
-        font-family: inherit;
-        font-size: 11px;
-        font-weight: 700;
-        cursor: pointer;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 5px;
-        text-decoration: none;
-        transition: all 0.15s ease;
-    }
-
-    .notif-btn:disabled {
-        opacity: 0.6;
-        cursor: not-allowed;
-    }
-
-    .notif-btn-accept {
-        background: var(--notif-orange);
-        color: var(--notif-ink);
-    }
-
-    .notif-btn-accept:hover:not(:disabled) {
-        background: var(--notif-orange-hi);
-    }
-
-    .notif-btn-accept.is-done {
-        background: #16a34a;
-        color: #ffffff;
-    }
-
-    .notif-btn-view {
-        flex: 0 0 auto;
-        background: var(--notif-ink);
-        color: #ffffff;
-    }
-
-    .notif-btn-view:hover {
-        background: var(--notif-ink-soft);
-    }
-
-    .notif-btn-dismiss {
-        flex: 0 0 auto;
-        background: #f1ede8;
-        color: #57534e;
-        padding: 0 9px;
-    }
-
-    .notif-btn-dismiss:hover {
-        background: #e7e2dc;
-        color: var(--notif-ink);
-    }
-
-    /* Footer */
-    .notif-foot {
-        padding: 9px 12px;
-        background: #ffffff;
-        border-top: 1px solid #ede8e2;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-    }
-
-    .notif-foot-btn {
-        border: none;
-        border-radius: 7px;
-        padding: 7px 11px;
-        font-family: inherit;
-        font-size: 11px;
-        font-weight: 700;
-        cursor: pointer;
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-        transition: background 0.15s ease;
-    }
-
-    .notif-accept-all {
-        background: var(--notif-ink);
-        color: #ffffff;
-    }
-
-    .notif-accept-all:hover:not(:disabled) {
-        background: var(--notif-ink-soft);
-    }
-
-    .notif-snooze-btn {
-        background: #f3f0ec;
-        color: #44403c;
-    }
-
-    .notif-snooze-btn:hover {
-        background: #e7e2dc;
+        gap: 14px;
     }
 
     /* =========================================
-       BOTTOM-RIGHT FLOATING CONTROLS
+       HEADER ROW
     ========================================= */
-    .notif-dock-controls {
-        position: fixed;
-        right: 16px;
-        bottom: 16px;
-        z-index: 9998;
+    .nob-header {
         display: flex;
         align-items: center;
-        gap: 8px;
-        flex-wrap: wrap;
-        justify-content: flex-end;
+        justify-content: space-between;
+        gap: 12px;
     }
 
-    .dock-pill {
+    .nob-header-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+    }
+
+    .nob-icon-wrap {
+        position: relative;
+        width: 42px;
+        height: 42px;
+        flex-shrink: 0;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--nob-blue) 0%, #0ea5e9 100%);
+        color: var(--nob-white);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        box-shadow:
+            0 6px 18px rgba(37, 99, 235, 0.45),
+            inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .new-order-notification.show .nob-icon-wrap::after {
+        content: "";
+        position: absolute;
+        inset: -4px;
+        border-radius: 15px;
+        border: 2px solid var(--nob-cyan);
+        opacity: 0;
+        animation: nobRadar 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+
+    @keyframes nobRadar {
+        0%   { transform: scale(0.92); opacity: 0.85; }
+        100% { transform: scale(1.32); opacity: 0; }
+    }
+
+    .nob-title-block {
+        min-width: 0;
+    }
+
+    .nob-kicker {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        margin: 0 0 2px;
+    }
+
+    .nob-live-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--nob-cyan);
+        box-shadow: 0 0 10px var(--nob-cyan);
+        animation: nobPulseDot 1.3s ease-in-out infinite;
+    }
+
+    @keyframes nobPulseDot {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50%      { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    .nob-heading {
+        margin: 0;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--nob-white);
+        text-shadow: 0 0 14px rgba(34, 211, 238, 0.35);
+    }
+
+    .nob-subtitle {
+        margin: 0;
+        font-size: 12px;
+        color: var(--nob-slate);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .notification-close {
+        width: 30px;
+        height: 30px;
+        flex-shrink: 0;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--nob-slate);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        transition: all 0.18s ease;
+    }
+
+    .notification-close:hover {
+        background: rgba(255, 255, 255, 0.15);
+        border-color: rgba(34, 211, 238, 0.45);
+        color: var(--nob-white);
+        transform: rotate(90deg);
+    }
+
+    /* =========================================
+       ORDER DETAILS GRID (3D GLASS TILES)
+    ========================================= */
+    .nob-details-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .nob-stat {
+        padding: 10px 11px;
+        border-radius: 11px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        min-width: 0;
+    }
+
+    .nob-stat-highlight {
+        background: linear-gradient(145deg, rgba(37, 99, 235, 0.2), rgba(34, 211, 238, 0.08));
+        border-color: rgba(34, 211, 238, 0.32);
+    }
+
+    .nob-stat-label {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 10px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--nob-muted);
+        margin-bottom: 4px;
+    }
+
+    .nob-stat-label i {
+        color: var(--nob-cyan);
+        font-size: 11px;
+    }
+
+    .nob-stat-value {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--nob-white);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .nob-stat-highlight .nob-stat-value {
+        color: var(--nob-cyan);
+        font-size: 15px;
+        font-weight: 800;
+    }
+
+    .nob-meta-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 8px 12px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 11px;
+    }
+
+    .nob-time {
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        height: 36px;
-        padding: 0 13px;
+        color: var(--nob-slate);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .nob-time i {
+        color: var(--nob-cyan);
+    }
+
+    .nob-status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 3px 10px;
         border-radius: 999px;
-        border: 1px solid #e2ddd6;
-        background: #ffffff;
-        color: var(--notif-ink);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        background: rgba(245, 158, 11, 0.16);
+        border: 1px solid rgba(245, 158, 11, 0.4);
+        color: #fcd34d;
+        transition: all 0.2s ease;
+    }
+
+    .nob-status-pill::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #fbbf24;
+    }
+
+    .nob-status-pill.is-accepted {
+        background: rgba(34, 211, 238, 0.16);
+        border-color: rgba(34, 211, 238, 0.48);
+        color: var(--nob-cyan);
+    }
+
+    .nob-status-pill.is-accepted::before {
+        background: var(--nob-cyan);
+    }
+
+    /* Inline API Error Banner */
+    .nob-error {
+        display: none;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 11px;
+        border-radius: 8px;
+        background: rgba(239, 68, 68, 0.16);
+        border: 1px solid rgba(239, 68, 68, 0.42);
+        color: #fecaca;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .nob-error.show {
+        display: flex;
+    }
+
+    /* =========================================
+       ANIMATED ACTION BUTTONS
+    ========================================= */
+    .nob-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .nob-btn {
+        position: relative;
+        height: 38px;
+        border: none;
+        border-radius: 10px;
+        padding: 0 13px;
         font-family: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        text-decoration: none;
+        overflow: hidden;
+        transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+        white-space: nowrap;
+    }
+
+    .nob-btn:active:not(:disabled) {
+        transform: translateY(1px) scale(0.98);
+    }
+
+    .nob-btn:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+    }
+
+    /* Accept Order (3D glowing Electric Blue -> Cyan) */
+    .nob-btn-accept {
+        flex: 1.3;
+        background: linear-gradient(135deg, var(--nob-blue) 0%, #0284c7 100%);
+        color: var(--nob-white);
+        box-shadow:
+            0 6px 18px rgba(37, 99, 235, 0.42),
+            inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    .nob-btn-accept::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -120%;
+        width: 70%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.26), transparent);
+        transform: skewX(-22deg);
+        transition: left 0.55s ease;
+    }
+
+    .nob-btn-accept:hover:not(:disabled) {
+        transform: translateY(-1px);
+        box-shadow:
+            0 8px 24px rgba(34, 211, 238, 0.35),
+            inset 0 1px 0 rgba(255, 255, 255, 0.36);
+    }
+
+    .nob-btn-accept:hover:not(:disabled)::after {
+        left: 140%;
+    }
+
+    .nob-btn-accept.is-done {
+        background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+        box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
+    }
+
+    /* View Details */
+    .nob-btn-view {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(59, 130, 246, 0.38);
+        color: var(--nob-white);
+    }
+
+    .nob-btn-view:hover {
+        background: rgba(59, 130, 246, 0.2);
+        border-color: var(--nob-cyan);
+        color: var(--nob-cyan);
+        transform: translateY(-1px);
+    }
+
+    /* Wait / Dismiss */
+    .nob-btn-wait {
+        flex: 0 0 auto;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: var(--nob-slate);
+    }
+
+    .nob-btn-wait:hover:not(:disabled) {
+        background: rgba(255, 255, 255, 0.12);
+        color: var(--nob-white);
+    }
+
+    /* =========================================
+       GLOWING PROGRESS BAR
+    ========================================= */
+    .nob-progress-track {
+        height: 4px;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.07);
+        overflow: hidden;
+    }
+
+    .notification-progress {
+        height: 100%;
+        width: 100%;
+        background: linear-gradient(90deg, var(--nob-blue), var(--nob-cyan));
+        box-shadow: 0 0 12px var(--nob-cyan);
+        transform-origin: left;
+        transform: scaleX(0);
+    }
+
+    .new-order-notification.show .notification-progress {
+        animation: nobProgress 8s linear forwards;
+    }
+
+    .new-order-notification:hover .notification-progress {
+        animation-play-state: paused;
+    }
+
+    @keyframes nobProgress {
+        from { transform: scaleX(1); }
+        to   { transform: scaleX(0); }
+    }
+
+    /* =========================================
+       FLOATING SOUND TOGGLE (GLASS PILL)
+    ========================================= */
+    .sound-toggle {
+        position: fixed;
+        right: 20px;
+        bottom: 18px;
+        z-index: 9998;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        height: 36px;
+        padding: 0 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(59, 130, 246, 0.35);
+        background: rgba(10, 22, 48, 0.9);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        color: var(--nob-white);
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
         font-size: 11px;
         font-weight: 700;
         cursor: pointer;
-        box-shadow: 0 4px 14px rgba(20, 17, 15, 0.12);
-        transition: all 0.16s ease;
+        box-shadow:
+            0 8px 22px rgba(2, 6, 23, 0.32),
+            0 0 16px rgba(34, 211, 238, 0.12);
+        transition: all 0.2s ease;
     }
 
-    .dock-pill:hover {
-        transform: translateY(-1px);
-        border-color: var(--notif-orange);
+    .sound-toggle i {
+        color: var(--nob-cyan);
+        font-size: 13px;
     }
 
-    .dock-pill.is-off {
-        color: #b91c1c;
-        border-color: #fecaca;
-        background: #fef2f2;
+    .sound-toggle:hover {
+        transform: translateY(-2px);
+        border-color: var(--nob-cyan);
+        box-shadow: 0 10px 24px rgba(34, 211, 238, 0.22);
     }
 
-    .dock-pill.is-active {
-        background: var(--notif-ink);
-        border-color: var(--notif-ink);
-        color: #ffffff;
+    .sound-toggle.off {
+        border-color: rgba(248, 113, 113, 0.45);
+        background: rgba(30, 14, 24, 0.92);
+        color: #fecaca;
     }
 
-    .dock-pill.is-active i {
-        color: var(--notif-orange);
+    .sound-toggle.off i {
+        color: #f87171;
     }
 
-    .dock-queue-pill {
-        display: none;
-        background: var(--notif-orange);
-        border-color: var(--notif-orange);
-        color: var(--notif-ink);
+    /* =========================================
+       RESPONSIVE BREAKPOINTS
+    ========================================= */
+    @media (max-width: 768px) {
+        .new-order-notification {
+            top: 14px;
+            right: 14px;
+            width: 400px;
+        }
     }
 
-    .dock-queue-pill.show {
-        display: inline-flex;
-    }
-
-    @media (max-width: 650px) {
+    @media (max-width: 560px) {
         .new-order-notification {
             top: 10px;
+            left: 10px;
             right: 10px;
-            width: calc(100vw - 20px);
+            width: auto;
+            max-width: none;
         }
 
-        .notif-dock-controls {
+        .nob-body {
+            padding: 14px;
+            gap: 11px;
+        }
+
+        .nob-details-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .nob-stat-highlight {
+            grid-column: span 2;
+        }
+
+        .nob-actions {
+            flex-wrap: wrap;
+        }
+
+        .nob-btn-accept {
+            flex: 1 1 100%;
+            height: 40px;
+        }
+
+        .nob-btn-view,
+        .nob-btn-wait {
+            flex: 1 1 calc(50% - 4px);
+            height: 38px;
+        }
+
+        .sound-toggle {
             right: 12px;
             bottom: 14px;
         }
     }
 
+    @media (prefers-reduced-motion: reduce) {
+        .new-order-notification,
+        .nob-icon-wrap::after,
+        .nob-live-dot,
+        .notification-progress,
+        .nob-btn {
+            animation: none !important;
+            transition: none !important;
+        }
+    }
+
     @media print {
         #newOrderNotification,
-        #notifDockControls {
+        #soundToggle {
             display: none !important;
         }
     }
 </style>
 
-<!-- NOTIFICATION PANEL -->
+<!-- NEW ORDER NOTIFICATION BAR -->
 <div
     id="newOrderNotification"
     class="new-order-notification"
-    role="region"
-    aria-live="polite"
-    aria-label="New order alerts"
+    role="alert"
+    aria-live="assertive"
+    aria-atomic="true"
 >
-    <div class="notif-head">
-        <div class="notif-head-left">
-            <div class="notif-pulse-icon">
-                <i class="bi bi-bell-fill"></i>
+    <div class="nob-body">
+        <!-- Header -->
+        <div class="nob-header">
+            <div class="nob-header-left">
+                <div class="nob-icon-wrap">
+                    <i class="bi bi-bell-fill"></i>
+                </div>
+                <div class="nob-title-block">
+                    <div class="nob-kicker">
+                        <span class="nob-live-dot"></span>
+                        <h4 class="nob-heading">NEW ORDER RECEIVED</h4>
+                    </div>
+                    <p id="notificationMessage" class="nob-subtitle">
+                        Incoming table order ready for confirmation
+                    </p>
+                </div>
             </div>
-            <div>
-                <p class="notif-head-title">
-                    <span>Incoming Orders</span>
-                    <span id="notifQueueBadge" class="notif-queue-badge">0</span>
-                </p>
-                <p class="notif-head-sub" id="notifHeadSub">Waiting for kitchen action</p>
-            </div>
-        </div>
 
-        <div class="notif-head-actions">
             <button
                 type="button"
-                class="notif-icon-btn"
-                id="notifMinimizeBtn"
-                title="Minimize to dock"
-                aria-label="Minimize notification"
-            >
-                <i class="bi bi-dash-lg"></i>
-            </button>
-            <button
-                type="button"
-                class="notif-icon-btn"
-                id="notifClearBtn"
-                title="Dismiss all"
-                aria-label="Dismiss all notifications"
+                class="notification-close"
+                id="notificationClose"
+                aria-label="Close notification"
+                title="Close"
             >
                 <i class="bi bi-x-lg"></i>
             </button>
         </div>
+
+        <!-- Order Summary Tiles -->
+        <div class="nob-details-grid">
+            <div class="nob-stat">
+                <div class="nob-stat-label">
+                    <i class="bi bi-hash"></i> Order ID
+                </div>
+                <div id="notifOrderId" class="nob-stat-value">#0</div>
+            </div>
+
+            <div class="nob-stat">
+                <div class="nob-stat-label">
+                    <i class="bi bi-grid-1x2-fill"></i> Table
+                </div>
+                <div id="notifTableNumber" class="nob-stat-value">Table -</div>
+            </div>
+
+            <div class="nob-stat nob-stat-highlight">
+                <div class="nob-stat-label">
+                    <i class="bi bi-currency-rupee"></i> Total
+                </div>
+                <div id="notifTotalAmount" class="nob-stat-value">₹0.00</div>
+            </div>
+        </div>
+
+        <!-- Time & Status Row -->
+        <div class="nob-meta-bar">
+            <span class="nob-time">
+                <i class="bi bi-clock-fill"></i>
+                <span id="notifOrderTime">--:--</span>
+            </span>
+
+            <span id="notifOrderStatus" class="nob-status-pill">
+                Pending
+            </span>
+        </div>
+
+        <!-- API Error Notice -->
+        <div id="notifErrorBox" class="nob-error" role="status">
+            <i class="bi bi-exclamation-triangle-fill"></i>
+            <span id="notifErrorText">Unable to update order. Please retry.</span>
+        </div>
+
+        <!-- Actions -->
+        <div class="nob-actions">
+            <button type="button" id="acceptOrderBtn" class="nob-btn nob-btn-accept">
+                <i class="bi bi-check2-circle"></i>
+                <span>Accept Order</span>
+            </button>
+
+            <a id="viewOrderBtn" href="{% url 'admin_orders' %}" class="nob-btn nob-btn-view">
+                <i class="bi bi-box-arrow-up-right"></i>
+                <span>View Details</span>
+            </a>
+
+            <button type="button" id="waitOrderBtn" class="nob-btn nob-btn-wait">
+                <i class="bi bi-hourglass-split"></i>
+                <span>Wait</span>
+            </button>
+        </div>
     </div>
 
-    <div class="notif-queue-list" id="notifQueueList"></div>
-
-    <div class="notif-foot">
-        <button type="button" id="notifWaitAllBtn" class="notif-foot-btn notif-snooze-btn">
-            <i class="bi bi-hourglass-split"></i> Wait
-        </button>
-        <button type="button" id="notifAcceptAllBtn" class="notif-foot-btn notif-accept-all">
-            <i class="bi bi-check2-all"></i> Accept All
-        </button>
+    <!-- Glowing Progress Bar -->
+    <div class="nob-progress-track">
+        <div class="notification-progress" id="notificationProgress"></div>
     </div>
 </div>
 
-<!-- FLOATING DOCK CONTROLS -->
-<div class="notif-dock-controls" id="notifDockControls">
-    <button type="button" id="dockQueuePill" class="dock-pill dock-queue-pill">
-        <i class="bi bi-bell-fill"></i>
-        <span id="dockQueueText">0 Orders</span>
-    </button>
-
-    <button type="button" id="desktopNotifBtn" class="dock-pill" title="Browser desktop popups">
-        <i class="bi bi-app-indicator"></i>
-        <span id="desktopNotifText">Desktop Alerts</span>
-    </button>
-
-    <button type="button" id="repeatAlertBtn" class="dock-pill" title="Repeat chime until accepted">
-        <i class="bi bi-arrow-repeat"></i>
-        <span id="repeatAlertText">Repeat: Off</span>
-    </button>
-
-    <button type="button" id="soundToggle" class="dock-pill">
-        <i class="bi bi-volume-up-fill"></i>
-        <span>Sound On</span>
-    </button>
-</div>
+<!-- FLOATING SOUND TOGGLE -->
+<button type="button" id="soundToggle" class="sound-toggle" aria-label="Toggle notification sound">
+    <i class="bi bi-volume-up-fill"></i>
+    <span>Sound On</span>
+</button>
 
 <script>
 (function () {
-    const ACCEPT_URL = "{% url 'admin_accept_order' %}";
     const POLL_URL = "{% url 'admin_new_orders' %}";
+    const ACCEPT_URL = "{% url 'admin_accept_order' %}";
     const ORDERS_BASE_URL = "{% url 'admin_orders' %}";
-    const ORIGINAL_TITLE = document.title;
 
     let lastOrderId = Number("{{ latest_order_id|default:0 }}") || 0;
     let checkingOrders = false;
-    let isMinimized = false;
-    let titleFlashTimer = null;
-    let titleToggle = false;
-    let repeatChimeTimer = null;
-    let ageTimer = null;
+    let currentOrderId = null;
 
-    // Queue of unaccepted incoming orders: [{order_id, table_number, total_amount, receivedAt, accepting}]
-    const orderQueue = [];
+    // Track shown order IDs to strictly prevent duplicate alerts
+    const seenOrderIds = new Set();
+    if (lastOrderId > 0) {
+        seenOrderIds.add(lastOrderId);
+    }
 
     const box = document.getElementById("newOrderNotification");
-    const queueList = document.getElementById("notifQueueList");
-    const queueBadge = document.getElementById("notifQueueBadge");
-    const headSub = document.getElementById("notifHeadSub");
-    const minimizeBtn = document.getElementById("notifMinimizeBtn");
-    const clearBtn = document.getElementById("notifClearBtn");
-    const waitAllBtn = document.getElementById("notifWaitAllBtn");
-    const acceptAllBtn = document.getElementById("notifAcceptAllBtn");
+    const messageEl = document.getElementById("notificationMessage");
+    const orderIdEl = document.getElementById("notifOrderId");
+    const tableEl = document.getElementById("notifTableNumber");
+    const totalEl = document.getElementById("notifTotalAmount");
+    const timeEl = document.getElementById("notifOrderTime");
+    const statusEl = document.getElementById("notifOrderStatus");
+    const errorBox = document.getElementById("notifErrorBox");
+    const errorText = document.getElementById("notifErrorText");
 
-    const dockQueuePill = document.getElementById("dockQueuePill");
-    const dockQueueText = document.getElementById("dockQueueText");
-    const desktopNotifBtn = document.getElementById("desktopNotifBtn");
-    const desktopNotifText = document.getElementById("desktopNotifText");
-    const repeatAlertBtn = document.getElementById("repeatAlertBtn");
-    const repeatAlertText = document.getElementById("repeatAlertText");
+    const closeBtn = document.getElementById("notificationClose");
+    const progressEl = document.getElementById("notificationProgress");
+    const acceptBtn = document.getElementById("acceptOrderBtn");
+    const viewBtn = document.getElementById("viewOrderBtn");
+    const waitBtn = document.getElementById("waitOrderBtn");
     const soundToggle = document.getElementById("soundToggle");
 
-    /* ---------- CSRF HELPER ---------- */
+    /* ---------- CSRF TOKEN ---------- */
     function getCsrfToken() {
         const match = document.cookie.match(/(?:^|;\s*)csrftoken=([^;]+)/);
         return match ? decodeURIComponent(match[1]) : "{{ csrf_token }}";
     }
 
-    /* ---------- SOUND ENGINE (WEB AUDIO API) ---------- */
+    /* ---------- SOUND ENGINE ---------- */
     let soundEnabled = localStorage.getItem("orderSound") !== "off";
-    let repeatAlert = localStorage.getItem("orderRepeatAlert") === "on";
     let audioCtx = null;
+
+    function updateSoundToggle() {
+        soundToggle.classList.toggle("off", !soundEnabled);
+        soundToggle.querySelector("i").className =
+            "bi " + (soundEnabled ? "bi-volume-up-fill" : "bi-volume-mute-fill");
+        soundToggle.querySelector("span").textContent =
+            soundEnabled ? "Sound On" : "Sound Off";
+    }
 
     function unlockAudio() {
         if (!audioCtx) {
@@ -532,16 +759,16 @@
         }
     }
 
-    function playTone(freq, start, duration, gainPeak) {
+    function playTone(freq, start, duration) {
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         const t = audioCtx.currentTime + start;
 
-        osc.type = "triangle";
+        osc.type = "sine";
         osc.frequency.value = freq;
 
         gain.gain.setValueAtTime(0.0001, t);
-        gain.gain.exponentialRampToValueAtTime(gainPeak || 0.24, t + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.24, t + 0.02);
         gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
 
         osc.connect(gain);
@@ -554,157 +781,107 @@
         if (!soundEnabled) return;
         unlockAudio();
         if (!audioCtx || audioCtx.state !== "running") return;
-        // Pleasant 3-note cafe bell chime (A5 -> C#6 -> E6)
-        playTone(880, 0.00, 0.16, 0.22);
-        playTone(1108.73, 0.14, 0.18, 0.24);
-        playTone(1318.51, 0.28, 0.34, 0.26);
-    }
-
-    function updateSoundUI() {
-        soundToggle.classList.toggle("is-off", !soundEnabled);
-        soundToggle.querySelector("i").className =
-            "bi " + (soundEnabled ? "bi-volume-up-fill" : "bi-volume-mute-fill");
-        soundToggle.querySelector("span").textContent =
-            soundEnabled ? "Sound On" : "Sound Off";
-
-        repeatAlertBtn.classList.toggle("is-active", repeatAlert);
-        repeatAlertText.textContent = repeatAlert ? "Repeat: On" : "Repeat: Off";
+        playTone(880, 0.0, 0.16);
+        playTone(1174.66, 0.16, 0.28);
     }
 
     soundToggle.addEventListener("click", function () {
         unlockAudio();
         soundEnabled = !soundEnabled;
         localStorage.setItem("orderSound", soundEnabled ? "on" : "off");
-        updateSoundUI();
+        updateSoundToggle();
         if (soundEnabled) playOrderSound();
-        syncRepeatChime();
-    });
-
-    repeatAlertBtn.addEventListener("click", function () {
-        unlockAudio();
-        repeatAlert = !repeatAlert;
-        localStorage.setItem("orderRepeatAlert", repeatAlert ? "on" : "off");
-        updateSoundUI();
-        syncRepeatChime();
     });
 
     document.addEventListener("pointerdown", unlockAudio, { once: true });
     document.addEventListener("keydown", unlockAudio, { once: true });
-    updateSoundUI();
+    updateSoundToggle();
 
-    /* ---------- DESKTOP BROWSER NOTIFICATIONS ---------- */
-    function updateDesktopNotifUI() {
-        if (!("Notification" in window)) {
-            desktopNotifBtn.style.display = "none";
-            return;
-        }
-        const perm = Notification.permission;
-        if (perm === "granted") {
-            desktopNotifBtn.classList.add("is-active");
-            desktopNotifBtn.classList.remove("is-off");
-            desktopNotifText.textContent = "Desktop On";
-        } else if (perm === "denied") {
-            desktopNotifBtn.classList.remove("is-active");
-            desktopNotifBtn.classList.add("is-off");
-            desktopNotifText.textContent = "Blocked";
-        } else {
-            desktopNotifBtn.classList.remove("is-active", "is-off");
-            desktopNotifText.textContent = "Desktop Alerts";
-        }
-    }
-
-    desktopNotifBtn.addEventListener("click", function () {
-        if (!("Notification" in window)) return;
-        if (Notification.permission === "default") {
-            Notification.requestPermission().then(updateDesktopNotifUI);
-        }
-    });
-
-    function fireDesktopNotification(order) {
-        if (!("Notification" in window) || Notification.permission !== "granted") return;
-        if (!document.hidden) return;
+    /* ---------- TIME & STATUS HELPERS ---------- */
+    function formatOrderTime(rawTime) {
+        const dt = rawTime ? new Date(rawTime) : new Date();
+        if (isNaN(dt.getTime())) return "Just now";
         try {
-            const n = new Notification("New Order #" + order.order_id, {
-                body: "Table " + order.table_number + " — ₹" + order.total_amount,
-                tag: "cafe-order-" + order.order_id,
-                requireInteraction: true
-            });
-            n.onclick = function () {
-                window.focus();
-                n.close();
-            };
-        } catch (e) {}
-    }
-
-    updateDesktopNotifUI();
-
-    /* ---------- TAB TITLE FLASH & REPEAT ALARM ---------- */
-    function syncTitleFlash() {
-        if (orderQueue.length > 0) {
-            if (!titleFlashTimer) {
-                titleFlashTimer = setInterval(function () {
-                    titleToggle = !titleToggle;
-                    document.title = titleToggle
-                        ? "🔔 (" + orderQueue.length + ") New Order! | Cafe Admin"
-                        : ORIGINAL_TITLE;
-                }, 1000);
-            }
-        } else {
-            if (titleFlashTimer) {
-                clearInterval(titleFlashTimer);
-                titleFlashTimer = null;
-            }
-            document.title = ORIGINAL_TITLE;
+            return new Intl.DateTimeFormat("en-IN", {
+                timeZone: "Asia/Kolkata",
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+                hour12: true
+            }).format(dt);
+        } catch (e) {
+            return dt.toLocaleTimeString();
         }
     }
 
-    function syncRepeatChime() {
-        if (repeatAlert && soundEnabled && orderQueue.length > 0) {
-            if (!repeatChimeTimer) {
-                repeatChimeTimer = setInterval(function () {
-                    if (orderQueue.length > 0 && soundEnabled) {
-                        playOrderSound();
-                    }
-                }, 10000);
-            }
-        } else if (repeatChimeTimer) {
-            clearInterval(repeatChimeTimer);
-            repeatChimeTimer = null;
-        }
+    function formatStatusLabel(status) {
+        const s = String(status || "pending").trim();
+        return s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
     }
 
-    /* ---------- QUEUE RENDERING (XSS-SAFE DOM) ---------- */
-    function formatElapsed(ts) {
-        const sec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
-        if (sec < 5) return "Just now";
-        if (sec < 60) return sec + "s ago";
-        const min = Math.floor(sec / 60);
-        return min + "m " + (sec % 60) + "s ago";
+    /* ---------- NOTIFICATION CONTROLS ---------- */
+    function hideNotification() {
+        box.classList.remove("show");
     }
 
-    function shouldReloadPage() {
-        const path = window.location.pathname;
-        return (
-            path.indexOf("/admin-dashboard") === 0 ||
-            path === "/admin-orders/" ||
-            path.indexOf("/admin-table-map") === 0
-        );
+    function showError(msg) {
+        errorText.textContent = msg;
+        errorBox.classList.add("show");
     }
 
-    function acceptSingleOrder(orderId, btnEl) {
-        const item = orderQueue.find(function (o) { return o.order_id === orderId; });
-        if (!item || item.accepting) return Promise.resolve(false);
+    function clearError() {
+        errorBox.classList.remove("show");
+    }
 
-        item.accepting = true;
-        if (btnEl) {
-            btnEl.disabled = true;
-            btnEl.textContent = "Accepting...";
-        }
+    function showNewOrderNotification(data) {
+        const orderId = Number(data.order_id);
+        if (!orderId || seenOrderIds.has(orderId)) return;
+        seenOrderIds.add(orderId);
+
+        currentOrderId = orderId;
+        clearError();
+
+        messageEl.textContent = "Table " + data.table_number + " placed a new order.";
+        orderIdEl.textContent = "#" + orderId;
+        tableEl.textContent = "Table " + data.table_number;
+        totalEl.textContent = "₹" + data.total_amount;
+        timeEl.textContent = formatOrderTime(data.order_time);
+
+        statusEl.textContent = formatStatusLabel(data.status || "pending");
+        statusEl.classList.remove("is-accepted");
+
+        viewBtn.href = ORDERS_BASE_URL + encodeURIComponent(orderId) + "/";
+
+        acceptBtn.disabled = false;
+        waitBtn.disabled = false;
+        acceptBtn.classList.remove("is-done");
+        acceptBtn.innerHTML = '<i class="bi bi-check2-circle"></i><span>Accept Order</span>';
+
+        // Restart progress bar and entrance transition cleanly
+        box.classList.remove("show");
+        void box.offsetWidth;
+        box.classList.add("show");
+
+        playOrderSound();
+    }
+
+    progressEl.addEventListener("animationend", hideNotification);
+    closeBtn.addEventListener("click", hideNotification);
+    waitBtn.addEventListener("click", hideNotification);
+
+    /* ---------- ACCEPT ORDER ---------- */
+    acceptBtn.addEventListener("click", function () {
+        if (!currentOrderId) return;
+
+        clearError();
+        acceptBtn.disabled = true;
+        waitBtn.disabled = true;
+        acceptBtn.innerHTML = '<i class="bi bi-hourglass-top"></i><span>Accepting...</span>';
 
         const body = new URLSearchParams();
-        body.append("order_id", String(orderId));
+        body.append("order_id", String(currentOrderId));
 
-        return fetch(ACCEPT_URL, {
+        fetch(ACCEPT_URL, {
             method: "POST",
             headers: {
                 "X-CSRFToken": getCsrfToken(),
@@ -714,217 +891,45 @@
             body: body
         })
         .then(function (r) {
-            if (!r.ok) throw new Error("Accept failed");
+            if (!r.ok) {
+                throw new Error("Server returned status " + r.status);
+            }
             return r.json();
         })
-        .then(function () {
-            if (btnEl) {
-                btnEl.classList.add("is-done");
-                btnEl.innerHTML = '<i class="bi bi-check2-all"></i> Accepted';
+        .then(function (res) {
+            if (res && res.success === false) {
+                throw new Error(res.error || "Unable to accept order.");
             }
+
+            const updatedStatus = formatStatusLabel((res && res.status) || "preparing");
+            statusEl.textContent = updatedStatus;
+            statusEl.classList.add("is-accepted");
+
+            acceptBtn.classList.add("is-done");
+            acceptBtn.innerHTML = '<i class="bi bi-check2-all"></i><span>Accepted</span>';
+
+            const path = window.location.pathname;
+            const shouldRefresh =
+                path.indexOf("/admin-dashboard") === 0 ||
+                path === "/admin-orders/";
+
             setTimeout(function () {
-                removeFromQueue(orderId);
-                if (orderQueue.length === 0 && shouldReloadPage()) {
+                if (shouldRefresh) {
                     window.location.reload();
+                } else {
+                    hideNotification();
                 }
-            }, 650);
-            return true;
+            }, 900);
         })
         .catch(function () {
-            item.accepting = false;
-            if (btnEl) {
-                btnEl.disabled = false;
-                btnEl.innerHTML = '<i class="bi bi-arrow-clockwise"></i> Retry';
-            }
-            return false;
-        });
-    }
-
-    function removeFromQueue(orderId) {
-        const idx = orderQueue.findIndex(function (o) { return o.order_id === orderId; });
-        if (idx !== -1) {
-            orderQueue.splice(idx, 1);
-            renderQueue();
-        }
-    }
-
-    function renderQueue() {
-        const count = orderQueue.length;
-        queueBadge.textContent = String(count);
-        dockQueueText.textContent = count + (count === 1 ? " Order Waiting" : " Orders Waiting");
-
-        if (count === 0) {
-            box.classList.remove("show");
-            dockQueuePill.classList.remove("show");
-            queueList.innerHTML = "";
-            if (ageTimer) {
-                clearInterval(ageTimer);
-                ageTimer = null;
-            }
-            syncTitleFlash();
-            syncRepeatChime();
-            return;
-        }
-
-        headSub.textContent = count === 1
-            ? "1 new order waiting"
-            : count + " orders waiting in queue";
-
-        acceptAllBtn.style.display = count > 1 ? "inline-flex" : "none";
-        acceptAllBtn.disabled = false;
-        acceptAllBtn.innerHTML = '<i class="bi bi-check2-all"></i> Accept All (' + count + ')';
-
-        queueList.innerHTML = "";
-
-        orderQueue.forEach(function (item) {
-            const card = document.createElement("div");
-            card.className = "notif-item";
-
-            const top = document.createElement("div");
-            top.className = "notif-item-top";
-
-            const info = document.createElement("div");
-            const title = document.createElement("div");
-            title.className = "notif-item-title";
-
-            const idSpan = document.createElement("span");
-            idSpan.textContent = "Order #" + item.order_id;
-            const tableSpan = document.createElement("span");
-            tableSpan.className = "notif-table-tag";
-            tableSpan.textContent = "Table " + item.table_number;
-
-            title.appendChild(idSpan);
-            title.appendChild(tableSpan);
-
-            const meta = document.createElement("div");
-            meta.className = "notif-item-meta";
-            const ageSpan = document.createElement("span");
-            ageSpan.className = "notif-age";
-            ageSpan.dataset.ts = String(item.receivedAt);
-            ageSpan.textContent = formatElapsed(item.receivedAt);
-            meta.appendChild(ageSpan);
-
-            info.appendChild(title);
-            info.appendChild(meta);
-
-            const amt = document.createElement("div");
-            amt.className = "notif-amount";
-            amt.textContent = "₹" + item.total_amount;
-
-            top.appendChild(info);
-            top.appendChild(amt);
-
-            const actions = document.createElement("div");
-            actions.className = "notif-item-actions";
-
-            const acceptBtn = document.createElement("button");
-            acceptBtn.type = "button";
-            acceptBtn.className = "notif-btn notif-btn-accept";
-            acceptBtn.innerHTML = '<i class="bi bi-check-lg"></i> Accept';
-            acceptBtn.disabled = !!item.accepting;
-            acceptBtn.addEventListener("click", function () {
-                acceptSingleOrder(item.order_id, acceptBtn);
-            });
-
-            const viewLink = document.createElement("a");
-            viewLink.className = "notif-btn notif-btn-view";
-            viewLink.href = ORDERS_BASE_URL + encodeURIComponent(item.order_id) + "/";
-            viewLink.innerHTML = '<i class="bi bi-eye"></i> View';
-
-            const dismissBtn = document.createElement("button");
-            dismissBtn.type = "button";
-            dismissBtn.className = "notif-btn notif-btn-dismiss";
-            dismissBtn.title = "Dismiss";
-            dismissBtn.innerHTML = '<i class="bi bi-x"></i>';
-            dismissBtn.addEventListener("click", function () {
-                removeFromQueue(item.order_id);
-            });
-
-            actions.appendChild(acceptBtn);
-            actions.appendChild(viewLink);
-            actions.appendChild(dismissBtn);
-
-            card.appendChild(top);
-            card.appendChild(actions);
-            queueList.appendChild(card);
-        });
-
-        if (isMinimized) {
-            box.classList.remove("show");
-            dockQueuePill.classList.add("show");
-        } else {
-            box.classList.add("show");
-            dockQueuePill.classList.remove("show");
-        }
-
-        if (!ageTimer) {
-            ageTimer = setInterval(function () {
-                document.querySelectorAll("#notifQueueList .notif-age").forEach(function (el) {
-                    el.textContent = formatElapsed(Number(el.dataset.ts));
-                });
-            }, 1000);
-        }
-
-        syncTitleFlash();
-        syncRepeatChime();
-    }
-
-    function enqueueOrder(data) {
-        const id = Number(data.order_id);
-        const alreadyExists = orderQueue.some(function (o) { return o.order_id === id; });
-        if (alreadyExists) return;
-
-        orderQueue.unshift({
-            order_id: id,
-            table_number: data.table_number,
-            total_amount: data.total_amount,
-            receivedAt: Date.now(),
-            accepting: false
-        });
-
-        isMinimized = false;
-        renderQueue();
-        playOrderSound();
-        fireDesktopNotification(data);
-    }
-
-    /* ---------- PANEL CONTROLS ---------- */
-    minimizeBtn.addEventListener("click", function () {
-        isMinimized = true;
-        renderQueue();
-    });
-
-    waitAllBtn.addEventListener("click", function () {
-        isMinimized = true;
-        renderQueue();
-    });
-
-    dockQueuePill.addEventListener("click", function () {
-        isMinimized = false;
-        renderQueue();
-    });
-
-    clearBtn.addEventListener("click", function () {
-        orderQueue.length = 0;
-        renderQueue();
-    });
-
-    acceptAllBtn.addEventListener("click", function () {
-        if (!orderQueue.length) return;
-        acceptAllBtn.disabled = true;
-        acceptAllBtn.textContent = "Accepting...";
-
-        const ids = orderQueue.map(function (o) { return o.order_id; });
-        Promise.all(ids.map(function (id) {
-            return acceptSingleOrder(id, null);
-        })).then(function () {
-            if (shouldReloadPage()) {
-                window.location.reload();
-            }
+            acceptBtn.disabled = false;
+            waitBtn.disabled = false;
+            acceptBtn.innerHTML = '<i class="bi bi-arrow-clockwise"></i><span>Retry Accept</span>';
+            showError("Could not accept order. Check connection and try again.");
         });
     });
 
-    /* ---------- POLLING WITH BURST DRAIN ---------- */
+    /* ---------- AJAX POLLING ---------- */
     function checkForNewOrders() {
         if (checkingOrders) return;
         checkingOrders = true;
@@ -935,30 +940,25 @@
             cache: "no-store"
         })
         .then(function (r) {
-            if (!r.ok) throw new Error("Request failed");
+            if (!r.ok) throw new Error("Polling error " + r.status);
             return r.json();
         })
         .then(function (data) {
-            if (data && data.new_order) {
-                lastOrderId = Number(data.order_id);
-                enqueueOrder(data);
-                // Immediately check if another order arrived in the same burst
-                checkingOrders = false;
-                setTimeout(checkForNewOrders, 350);
-                return;
+            if (data && data.new_order && data.order_id) {
+                const incomingId = Number(data.order_id);
+                if (incomingId > lastOrderId) {
+                    lastOrderId = incomingId;
+                }
+                showNewOrderNotification(data);
             }
         })
-        .catch(function () {})
+        .catch(function () {
+            // Silently ignore transient polling failures and retry on next tick
+        })
         .finally(function () {
             checkingOrders = false;
         });
     }
-
-    document.addEventListener("visibilitychange", function () {
-        if (!document.hidden) {
-            checkForNewOrders();
-        }
-    });
 
     setInterval(checkForNewOrders, 3000);
 })();
