@@ -1480,3 +1480,682 @@ def admin_analytics(request):
     }
 
     return render(request, "cafeapp/admin_analytics.html", context)
+
+import calendar
+import csv
+from collections import defaultdict
+from datetime import date, datetime, time, timedelta
+from decimal import Decimal
+from zoneinfo import ZoneInfo
+
+from django.contrib.auth.decorators import user_passes_test
+from django.db.models import Count, DecimalField, ExpressionWrapper, F, Sum
+from django.http import HttpResponse
+from django.shortcuts import render
+from django.utils import timezone
+
+IST = ZoneInfo("Asia/Kolkata")
+
+ORDER_STATUSES = [
+    ("pending", "Pending"),
+    ("preparing", "Preparing"),
+    ("ready", "Ready"),
+    ("completed", "Completed"),
+    ("cancelled", "Cancelled"),
+]
+
+# Money for one order line = (base price + customization extra) x quantity.
+LINE_TOTAL = ExpressionWrapper(
+    F("quantity") * (F("price") + F("customization_price")),
+    output_field=DecimalField(max_digits=14, decimal_places=2),
+)
+
+CUSTOM_TOTAL = ExpressionWrapper(
+    F("quantity") * F("customization_price"),
+    output_field=DecimalField(max_digits=14, decimal_places=2),
+)
+
+
+def _parse_date(value):
+    try:
+        return datetime.strptime(value, "%Y-%m-%d").date()
+    except (TypeError, ValueError):
+        return None
+
+
+def _resolve_period(request):
+    """Returns (period_key, start_date, end_date, label) in Asia/Kolkata."""
+    today = timezone.localdate(timezone=IST)
+    period = request.GET.get("period", "month")
+
+    start, end, label = today.replace(day=1), today, "This Month"
+
+    if period == "today":
+        start = end = today
+        label = "Today"
+
+    elif period == "yesterday":
+        start = end = today - timedelta(days=1)
+        label = "Yesterday"
+
+    elif period == "7days":
+        start = today - timedelta(days=6)
+        label = "Last 7 Days"
+
+    elif period == "30days":
+        start = today - timedelta(days=29)
+        label = "Last 30 Days"
+
+    elif period == "lastmonth":
+        end = today.replace(day=1) - timedelta(days=1)
+        start = end.replace(day=1)
+        label = end.strftime("%B %Y")
+
+    elif period == "year":
+        start = date(today.year, 1, 1)
+        label = f"This Year ({today.year})"
+
+    elif period == "pickmonth":
+        try:
+            y, m = [int(p) for p in request.GET.get("month", "").split("-")]
+            start = date(y, m, 1)
+            end = date(y, m, calendar.monthrange(y, m)[1])
+            label = start.strftime("%B %Y")
+        except (ValueError, TypeError):
+            period = "month"
+
+    elif period == "pickyear":
+        try:
+            y = int(request.GET.get("year", ""))
+            start, end = date(y, 1, 1), date(y, 12, 31)
+            label = f"Year {y}"
+        except (ValueError, TypeError):
+            period = "month"
+
+    elif period == "custom":
+        s = _parse_date(request.GET.get("from"))
+        e = _parse_date(request.GET.get("to"))
+        if s and e:
+            if s > e:
+                s, e = e, s
+            start, end = s, e
+            label = f"{s.strftime('%d %b %Y')} to {e.strftime('%d %b %Y')}"
+        else:
+            period = "month"
+
+    elif period != "month":
+        period = "month"
+
+    return period, start, end, label
+
+
+def _day_bounds(start, end):
+    """Aware start (inclusive) and end (exclusive) datetimes in Asia/Kolkata."""
+    s = timezone.make_aware(datetime.combine(start, time.min), IST)
+    e = timezone.make_aware(datetime.combine(end + timedelta(days=1), time.min), IST)
+    return s, e
+
+
+def _pct_change(current, previous):
+    if previous is None or previous == 0:
+        return None
+    return round(float((Decimal(current) - Decimal(previous)) / Decimal(previous) * 100), 1)
+
+
+def _period_kpis(start_dt, end_dt):
+    """Computes headline metrics from ORM aggregates for a datetime window."""
+    orders_qs = Order.objects.filter(order_time__gte=start_dt, order_time__lt=end_dt)
+    completed_qs = orders_qs.filter(status="completed")
+    items_qs = OrderItem.objects.filter(
+        order__status="completed",
+        order__order_time__gte=start_dt,
+        order__order_time__lt=end_dt,
+    )
+
+    completed_agg = completed_qs.aggregate(
+        income=Sum("total_amount"),
+        count=Count("id"),
+    )
+    items_agg = items_qs.aggregate(
+        line_income=Sum(LINE_TOTAL),
+        qty=Sum("quantity"),
+    )
+
+    income = items_agg["line_income"] or completed_agg["income"] or Decimal("0.00")
+    completed_count = completed_agg["count"] or 0
+    cancelled_count = orders_qs.filter(status="cancelled").count()
+    items_sold = items_agg["qty"] or 0
+    avg_order = (income / completed_count) if completed_count else Decimal("0.00")
+
+    return {
+        "orders_qs": orders_qs,
+        "completed_qs": completed_qs,
+        "items_qs": items_qs,
+        "total_orders": orders_qs.count(),
+        "income": income,
+        "completed_count": completed_count,
+        "cancelled_count": cancelled_count,
+        "avg_order": avg_order,
+        "items_sold": items_sold,
+    }
+
+
+def _build_customization_stats(items_qs):
+    """
+    Aggregates most chosen customization options and extra income from
+    completed OrderItems, supporting both admin-defined option_details
+    and legacy hard-coded customization rules.
+    """
+    stats = {}  # key -> {"label": str, "group": str, "count": int, "qty": int, "extra_income": Decimal}
+
+    def add_stat(group_name, option_name, qty, unit_extra):
+        key = f"{group_name}::{option_name}".lower()
+        row = stats.setdefault(
+            key,
+            {
+                "group": group_name,
+                "name": option_name,
+                "count": 0,
+                "qty": 0,
+                "extra_income": Decimal("0.00"),
+            },
+        )
+        row["count"] += 1
+        row["qty"] += qty
+        row["extra_income"] += Decimal(unit_extra) * qty
+
+    for item in items_qs.select_related("menu_item", "menu_item__category"):
+        custom = item.customization or {}
+        if not isinstance(custom, dict) or not custom:
+            continue
+
+        qty = item.quantity or 0
+        if qty <= 0:
+            continue
+
+        option_details = custom.get("option_details")
+        if isinstance(option_details, list) and option_details:
+            for opt in option_details:
+                if not isinstance(opt, dict):
+                    continue
+                name = str(opt.get("name", "")).strip()
+                group = str(opt.get("group", "Option")).strip() or "Option"
+                try:
+                    price = Decimal(str(opt.get("price", "0") or "0"))
+                except Exception:
+                    price = Decimal("0.00")
+                if name:
+                    add_stat(group, name, qty, price)
+            continue
+
+        # Legacy customization format fallback
+        config = get_customization_config(item.menu_item)
+        ctype = config.get("type")
+
+        if ctype == "pizza":
+            size = custom.get("size", "Regular")
+            if size in config["sizes"]:
+                add_stat("Size", size, qty, config["sizes"][size])
+            if custom.get("extra_cheese"):
+                add_stat("Add-on", "Extra Cheese", qty, config["cheese_price"])
+            toppings = custom.get("toppings") or []
+            if toppings:
+                add_stat("Toppings", ", ".join(str(t) for t in toppings), qty, config["toppings_price"])
+            if custom.get("spicy"):
+                add_stat("Spice", str(custom["spicy"]), qty, Decimal("0.00"))
+
+        elif ctype == "burger":
+            if custom.get("extra_cheese"):
+                add_stat("Add-on", "Extra Cheese", qty, config["cheese_price"])
+            if custom.get("spicy"):
+                add_stat("Spice", str(custom["spicy"]), qty, Decimal("0.00"))
+
+        elif ctype == "drink":
+            size = custom.get("size", "Regular")
+            if size in ("Regular", "Large"):
+                unit_extra = config["large_price"] if size == "Large" else Decimal("0.00")
+                add_stat("Size", size, qty, unit_extra)
+            if custom.get("extra_milk"):
+                add_stat("Add-on", "Extra Milk", qty, config["extra_milk_price"])
+            if custom.get("sugar"):
+                add_stat("Sugar", str(custom["sugar"]), qty, Decimal("0.00"))
+
+    ranked = sorted(
+        stats.values(),
+        key=lambda r: (-r["qty"], -r["extra_income"], r["name"]),
+    )
+    return ranked
+
+
+def _csv_safe(val):
+    if isinstance(val, str) and val.startswith(("=", "+", "-", "@", "\t", "\r")):
+        return "'" + val
+    return val
+
+
+def _export_analytics_csv(ctx):
+    filename = f"cafe_analytics_{ctx['start'].isoformat()}_to_{ctx['end'].isoformat()}.csv"
+    response = HttpResponse(content_type="text/csv; charset=utf-8")
+    response["Content-Disposition"] = f'attachment; filename="{filename}"'
+    response.write("\ufeff")  # UTF-8 BOM for clean Excel rendering
+
+    writer = csv.writer(response)
+    writer.writerow(["Cafe Analytics Report", ctx["label"]])
+    writer.writerow(["Date Range (IST)", f"{ctx['start']} to {ctx['end']}"])
+    writer.writerow([])
+
+    writer.writerow(["SUMMARY METRICS (Completed Orders Only for Income & Items)"])
+    writer.writerow(["Metric", "Current Period", "Previous Period", "Change (%)"])
+    for row in ctx["summary_cards"]:
+        pct = f"{row['pct']}%" if row["pct"] is not None else "N/A"
+        writer.writerow([row["title"], row["display"], row["prev_display"], pct])
+    writer.writerow([])
+
+    writer.writerow(["ORDER STATUS BREAKDOWN"])
+    writer.writerow(["Status", "Orders", "Share (%)"])
+    for s in ctx["status_rows"]:
+        writer.writerow([s["label"], s["count"], f"{s['pct']}%"])
+    writer.writerow([])
+
+    writer.writerow(["INCOME BY DAY"])
+    writer.writerow(["Date", "Completed Orders", "Income (INR)"])
+    for lbl, inc, ord_c in zip(
+        ctx["charts"]["day"]["labels"],
+        ctx["charts"]["day"]["income"],
+        ctx["charts"]["day"]["orders"],
+    ):
+        writer.writerow([lbl, ord_c, f"{inc:.2f}"])
+    writer.writerow([])
+
+    writer.writerow(["INCOME BY MONTH"])
+    writer.writerow(["Month", "Completed Orders", "Income (INR)"])
+    for lbl, inc, ord_c in zip(
+        ctx["charts"]["month"]["labels"],
+        ctx["charts"]["month"]["income"],
+        ctx["charts"]["month"]["orders"],
+    ):
+        writer.writerow([lbl, ord_c, f"{inc:.2f}"])
+    writer.writerow([])
+
+    writer.writerow(["INCOME BY YEAR"])
+    writer.writerow(["Year", "Completed Orders", "Income (INR)"])
+    for lbl, inc, ord_c in zip(
+        ctx["charts"]["year"]["labels"],
+        ctx["charts"]["year"]["income"],
+        ctx["charts"]["year"]["orders"],
+    ):
+        writer.writerow([lbl, ord_c, f"{inc:.2f}"])
+    writer.writerow([])
+
+    writer.writerow(["TOP 10 MOST SOLD PRODUCTS"])
+    writer.writerow(["Product", "Category", "Quantity Sold", "Income (INR)"])
+    for p in ctx["top_products"]:
+        writer.writerow([
+            _csv_safe(p["menu_item__name"]),
+            _csv_safe(p["menu_item__category__name"] or "Uncategorized"),
+            p["qty"],
+            f"{p['revenue']:.2f}",
+        ])
+    writer.writerow([])
+
+    writer.writerow(["LEAST SOLD PRODUCTS"])
+    writer.writerow(["Product", "Category", "Quantity Sold", "Income (INR)"])
+    for p in ctx["slow_products"]:
+        writer.writerow([
+            _csv_safe(p["menu_item__name"]),
+            _csv_safe(p["menu_item__category__name"] or "Uncategorized"),
+            p["qty"],
+            f"{p['revenue']:.2f}",
+        ])
+    writer.writerow([])
+
+    writer.writerow(["PRODUCTS WITH NO SALES"])
+    writer.writerow(["Product", "Category", "Price (INR)", "Available"])
+    for p in ctx["unsold_products"]:
+        writer.writerow([
+            _csv_safe(p.name),
+            _csv_safe(p.category.name if p.category else "Uncategorized"),
+            f"{p.price:.2f}",
+            "Yes" if p.is_available else "No",
+        ])
+    writer.writerow([])
+
+    writer.writerow(["CATEGORY PERFORMANCE"])
+    writer.writerow(["Category", "Quantity Sold", "Income (INR)", "Share (%)"])
+    for c in ctx["category_sales"]:
+        writer.writerow([
+            _csv_safe(c["menu_item__category__name"] or "Uncategorized"),
+            c["qty"],
+            f"{c['revenue']:.2f}",
+            f"{c['pct']}%",
+        ])
+    writer.writerow([])
+
+    writer.writerow(["PEAK HOURS (Asia/Kolkata)"])
+    writer.writerow(["Hour", "Completed Orders", "Income (INR)"])
+    for h in ctx["hourly_rows"]:
+        writer.writerow([h["label"], h["orders"], f"{h['income']:.2f}"])
+    writer.writerow([])
+
+    writer.writerow(["PEAK DAYS OF WEEK (Asia/Kolkata)"])
+    writer.writerow(["Day", "Completed Orders", "Income (INR)"])
+    for d in ctx["weekday_rows"]:
+        writer.writerow([d["label"], d["orders"], f"{d['income']:.2f}"])
+    writer.writerow([])
+
+    writer.writerow(["TABLE PERFORMANCE"])
+    writer.writerow(["Table", "Completed Orders", "Income (INR)", "Share (%)"])
+    for t in ctx["table_sales"]:
+        writer.writerow([
+            f"Table {t['table__table_number']}",
+            t["orders"],
+            f"{t['revenue']:.2f}",
+            f"{t['pct']}%",
+        ])
+    writer.writerow([])
+
+    writer.writerow(["CUSTOMIZATIONS"])
+    writer.writerow(["Group", "Option", "Times Ordered", "Total Units", "Extra Income (INR)"])
+    for c in ctx["custom_options"]:
+        writer.writerow([
+            _csv_safe(c["group"]),
+            _csv_safe(c["name"]),
+            c["count"],
+            c["qty"],
+            f"{c['extra_income']:.2f}",
+        ])
+
+    return response
+
+
+@user_passes_test(is_admin_user, login_url="/admin-login/")
+def admin_analytics(request):
+    today = timezone.localdate(timezone=IST)
+    period, start, end, label = _resolve_period(request)
+    start_dt, end_dt = _day_bounds(start, end)
+
+    curr = _period_kpis(start_dt, end_dt)
+
+    # Equal-length previous period comparison
+    span = (end - start).days + 1
+    prev_end = start - timedelta(days=1)
+    prev_start = prev_end - timedelta(days=span - 1)
+    prev_start_dt, prev_end_dt = _day_bounds(prev_start, prev_end)
+    prev = _period_kpis(prev_start_dt, prev_end_dt)
+
+    summary_cards = [
+        {
+            "key": "income",
+            "title": "Total Income",
+            "icon": "bi-currency-rupee",
+            "display": f"₹{curr['income']:,.2f}",
+            "prev_display": f"₹{prev['income']:,.2f}",
+            "pct": _pct_change(curr["income"], prev["income"]),
+            "inverse": False,
+        },
+        {
+            "key": "completed",
+            "title": "Completed Orders",
+            "icon": "bi-check-circle-fill",
+            "display": f"{curr['completed_count']:,}",
+            "prev_display": f"{prev['completed_count']:,}",
+            "pct": _pct_change(curr["completed_count"], prev["completed_count"]),
+            "inverse": False,
+        },
+        {
+            "key": "cancelled",
+            "title": "Cancelled Orders",
+            "icon": "bi-x-circle-fill",
+            "display": f"{curr['cancelled_count']:,}",
+            "prev_display": f"{prev['cancelled_count']:,}",
+            "pct": _pct_change(curr["cancelled_count"], prev["cancelled_count"]),
+            "inverse": True,
+        },
+        {
+            "key": "avg",
+            "title": "Avg Order Value",
+            "icon": "bi-receipt-cutoff",
+            "display": f"₹{curr['avg_order']:,.2f}",
+            "prev_display": f"₹{prev['avg_order']:,.2f}",
+            "pct": _pct_change(curr["avg_order"], prev["avg_order"]),
+            "inverse": False,
+        },
+        {
+            "key": "items",
+            "title": "Total Items Sold",
+            "icon": "bi-cup-hot-fill",
+            "display": f"{curr['items_sold']:,}",
+            "prev_display": f"{prev['items_sold']:,}",
+            "pct": _pct_change(curr["items_sold"], prev["items_sold"]),
+            "inverse": False,
+        },
+    ]
+
+    # ---------- Time-series & peak time buckets in Asia/Kolkata ----------
+    # Using localtime() in Python ensures identical behavior on MySQL and PostgreSQL.
+    by_day = defaultdict(lambda: {"income": Decimal("0.00"), "orders": 0})
+    by_month = defaultdict(lambda: {"income": Decimal("0.00"), "orders": 0})
+    by_year = defaultdict(lambda: {"income": Decimal("0.00"), "orders": 0})
+    by_hour = defaultdict(lambda: {"income": Decimal("0.00"), "orders": 0})
+    by_weekday = defaultdict(lambda: {"income": Decimal("0.00"), "orders": 0})
+
+    # Compute order-level revenue from OrderItem (base + extras) * qty to stay 100% consistent
+    order_line_totals = dict(
+        curr["items_qs"]
+        .values("order_id")
+        .annotate(t=Sum(LINE_TOTAL))
+        .values_list("order_id", "t")
+    )
+
+    for oid, ot, total_amt in curr["completed_qs"].values_list("id", "order_time", "total_amount"):
+        local_dt = timezone.localtime(ot, IST)
+        amt = order_line_totals.get(oid)
+        if amt is None:
+            amt = total_amt or Decimal("0.00")
+
+        d_key = local_dt.date()
+        m_key = (local_dt.year, local_dt.month)
+        y_key = local_dt.year
+
+        by_day[d_key]["income"] += amt
+        by_day[d_key]["orders"] += 1
+
+        by_month[m_key]["income"] += amt
+        by_month[m_key]["orders"] += 1
+
+        by_year[y_key]["income"] += amt
+        by_year[y_key]["orders"] += 1
+
+        by_hour[local_dt.hour]["income"] += amt
+        by_hour[local_dt.hour]["orders"] += 1
+
+        by_weekday[local_dt.weekday()]["income"] += amt
+        by_weekday[local_dt.weekday()]["orders"] += 1
+
+    # Day series
+    day_labels, day_income, day_orders = [], [], []
+    day_fmt = "%d %b" if start.year == end.year else "%d %b %y"
+    for i in range(span):
+        d = start + timedelta(days=i)
+        b = by_day[d]
+        day_labels.append(d.strftime(day_fmt))
+        day_income.append(float(b["income"]))
+        day_orders.append(b["orders"])
+
+    # Month series
+    month_labels, month_income, month_orders = [], [], []
+    y_cur, m_cur = start.year, start.month
+    while (y_cur, m_cur) <= (end.year, end.month):
+        b = by_month[(y_cur, m_cur)]
+        month_labels.append(date(y_cur, m_cur, 1).strftime("%b %Y"))
+        month_income.append(float(b["income"]))
+        month_orders.append(b["orders"])
+        m_cur += 1
+        if m_cur > 12:
+            y_cur += 1
+            m_cur = 1
+
+    # Year series
+    year_labels, year_income, year_orders = [], [], []
+    for yr in range(start.year, end.year + 1):
+        b = by_year[yr]
+        year_labels.append(str(yr))
+        year_income.append(float(b["income"]))
+        year_orders.append(b["orders"])
+
+    charts = {
+        "day": {"labels": day_labels, "income": day_income, "orders": day_orders},
+        "month": {"labels": month_labels, "income": month_income, "orders": month_orders},
+        "year": {"labels": year_labels, "income": year_income, "orders": year_orders},
+        "default_granularity": "day" if span <= 62 else "month",
+    }
+
+    # ---------- Peak hours & days ----------
+    hourly_rows = []
+    for hr in range(24):
+        b = by_hour[hr]
+        hr_label = datetime(2000, 1, 1, hr).strftime("%I %p").lstrip("0")
+        hourly_rows.append({
+            "hour": hr,
+            "label": hr_label,
+            "orders": b["orders"],
+            "income": float(b["income"]),
+        })
+
+    weekday_names = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+    weekday_rows = []
+    for wd in range(7):
+        b = by_weekday[wd]
+        weekday_rows.append({
+            "weekday": wd,
+            "label": weekday_names[wd],
+            "orders": b["orders"],
+            "income": float(b["income"]),
+        })
+
+    peak_hour = max(hourly_rows, key=lambda r: (r["orders"], r["income"])) if curr["completed_count"] else None
+    peak_day = max(weekday_rows, key=lambda r: (r["orders"], r["income"])) if curr["completed_count"] else None
+
+    charts["hours"] = {
+        "labels": [r["label"] for r in hourly_rows],
+        "orders": [r["orders"] for r in hourly_rows],
+        "income": [r["income"] for r in hourly_rows],
+    }
+    charts["weekdays"] = {
+        "labels": [r["label"] for r in weekday_rows],
+        "orders": [r["orders"] for r in weekday_rows],
+        "income": [r["income"] for r in weekday_rows],
+    }
+
+    # ---------- Order status counts ----------
+    total_orders = curr["total_orders"]
+    status_counts = {
+        r["status"]: r["c"]
+        for r in curr["orders_qs"].values("status").annotate(c=Count("id"))
+    }
+    status_rows = [
+        {
+            "key": key,
+            "label": text,
+            "count": status_counts.get(key, 0),
+            "pct": round(status_counts.get(key, 0) * 100 / total_orders, 1) if total_orders else 0,
+        }
+        for key, text in ORDER_STATUSES
+    ]
+    charts["status"] = {
+        "labels": [s["label"] for s in status_rows],
+        "counts": [s["count"] for s in status_rows],
+    }
+
+    # ---------- Products (completed orders only) ----------
+    product_stats = (
+        curr["items_qs"]
+        .values("menu_item_id", "menu_item__name", "menu_item__category__name")
+        .annotate(qty=Sum("quantity"), revenue=Sum(LINE_TOTAL))
+    )
+
+    top_products = list(product_stats.order_by("-qty", "-revenue")[:10])
+    top_max = top_products[0]["qty"] if top_products else 0
+    for p in top_products:
+        p["pct"] = round(p["qty"] * 100 / top_max) if top_max else 0
+
+    slow_products = list(product_stats.order_by("qty", "revenue")[:10])
+
+    sold_ids = set(curr["items_qs"].values_list("menu_item_id", flat=True))
+    unsold_products = list(
+        MenuItem.objects.select_related("category")
+        .exclude(id__in=sold_ids)
+        .order_by("category__name", "name")
+    )
+
+    # ---------- Categories (completed orders only) ----------
+    category_sales = list(
+        curr["items_qs"]
+        .values("menu_item__category__name")
+        .annotate(qty=Sum("quantity"), revenue=Sum(LINE_TOTAL))
+        .order_by("-revenue", "-qty")
+    )
+    total_cat_rev = sum((c["revenue"] or Decimal("0.00")) for c in category_sales)
+    for c in category_sales:
+        rev = c["revenue"] or Decimal("0.00")
+        c["pct"] = round(float(rev / total_cat_rev * 100), 1) if total_cat_rev else 0
+
+    charts["categories"] = {
+        "labels": [c["menu_item__category__name"] or "Uncategorized" for c in category_sales],
+        "income": [float(c["revenue"] or 0) for c in category_sales],
+        "qty": [c["qty"] or 0 for c in category_sales],
+    }
+
+    # ---------- Tables (completed orders only) ----------
+    table_sales = list(
+        curr["completed_qs"]
+        .values("table__table_number")
+        .annotate(orders=Count("id"), revenue=Sum("total_amount"))
+        .order_by("-revenue", "table__table_number")
+    )
+    total_table_rev = sum((t["revenue"] or Decimal("0.00")) for t in table_sales)
+    for t in table_sales:
+        rev = t["revenue"] or Decimal("0.00")
+        t["pct"] = round(float(rev / total_table_rev * 100), 1) if total_table_rev else 0
+
+    # ---------- Customizations (completed orders only) ----------
+    custom_total_income = (
+        curr["items_qs"].aggregate(t=Sum(CUSTOM_TOTAL))["t"] or Decimal("0.00")
+    )
+    custom_options = _build_customization_stats(curr["items_qs"])
+    custom_max_qty = custom_options[0]["qty"] if custom_options else 0
+    for opt in custom_options:
+        opt["pct"] = round(opt["qty"] * 100 / custom_max_qty) if custom_max_qty else 0
+
+    context = {
+        "period": period,
+        "label": label,
+        "start": start,
+        "end": end,
+        "prev_start": prev_start,
+        "prev_end": prev_end,
+        "total_orders": total_orders,
+        "completed_count": curr["completed_count"],
+        "summary_cards": summary_cards,
+        "charts": charts,
+        "status_rows": status_rows,
+        "top_products": top_products,
+        "slow_products": slow_products,
+        "unsold_products": unsold_products,
+        "category_sales": category_sales,
+        "hourly_rows": hourly_rows,
+        "weekday_rows": weekday_rows,
+        "peak_hour": peak_hour,
+        "peak_day": peak_day,
+        "table_sales": table_sales,
+        "custom_total_income": custom_total_income,
+        "custom_options": custom_options,
+        "sel_from": request.GET.get("from") or start.isoformat(),
+        "sel_to": request.GET.get("to") or end.isoformat(),
+        "generated_at": timezone.localtime(timezone.now(), IST),
+    }
+
+    if request.GET.get("export") == "csv":
+        return _export_analytics_csv(context)
+
+    return render(request, "cafeapp/admin_analytics.html", context)

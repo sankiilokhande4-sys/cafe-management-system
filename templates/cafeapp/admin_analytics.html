@@ -1,415 +1,1618 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Analytics | Cafe Admin</title>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-<style>
-* { box-sizing: border-box; }
-body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; background: #f4f7f9; color: #27343b; }
-a { text-decoration: none; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics | Cafe Admin</title>
 
-/* ===== MAIN ===== */
-.main { width: calc(100% - 225px); margin-left: 225px; min-height: 100vh; padding: 0 26px 40px; transition: width .28s ease, margin-left .28s ease; }
-.top-header { height: 60px; margin: 0 -26px 22px; padding: 0 26px; background: #fff; border-bottom: 1px solid #e3e8eb; display: flex; align-items: center; justify-content: space-between; }
-.top-header h2 { margin: 0; font-size: 18px; font-weight: 600; color: #26343b; }
-.header-right { display: flex; align-items: center; gap: 7px; color: #7b878d; font-size: 10px; }
-.online-dot { width: 7px; height: 7px; border-radius: 50%; background: #35a66f; }
+    <!-- Fonts, Bootstrap Icons & Chart.js -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 
+    <style>
+        :root {
+            --brand-orange: #f97316;
+            --brand-orange-hi: #fb923c;
+            --brand-orange-dark: #ea580c;
+            --brand-orange-soft: #fff7ed;
 
-/* ===== PAGE ===== */
-.page-intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
-.page-intro h3 { margin: 0; font-size: 18px; font-weight: 600; }
-.page-intro p { margin: 4px 0 0; font-size: 12px; color: #89959a; }
-.btn { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 13px; border: 1px solid transparent; border-radius: 7px; background: #315b72; color: #fff; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit; }
-.btn:hover { background: #25495d; }
-.btn.light { background: #fff; color: #315b72; border-color: #d5dde0; }
-.btn.light:hover { background: #f1f5f7; }
+            --ink-black: #14110f;
+            --ink-dark: #1c1917;
+            --ink-charcoal: #292524;
 
-/* filter bar */
-.filter-bar { background: #fff; border: 1px solid #dfe5e8; border-radius: 8px; padding: 12px 14px; margin-bottom: 16px; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-.chip { padding: 6px 12px; border-radius: 999px; border: 1px solid #d5dde0; background: #fff; color: #5b6a72; font-size: 11px; font-weight: 600; }
-.chip:hover { border-color: #9aadb7; }
-.chip.active { background: #17384d; border-color: #17384d; color: #fff; }
-.filter-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; }
-.field { display: flex; flex-direction: column; gap: 4px; }
-.field label { font-size: 10px; font-weight: 600; color: #78868c; }
-.field select, .field input { height: 34px; padding: 0 9px; border: 1px solid #d5dde0; border-radius: 6px; background: #fff; color: #34454d; font-size: 12px; font-family: inherit; outline: none; }
-.field select:focus, .field input:focus { border-color: #315b72; }
-.hidden { display: none !important; }
-.range-note { margin-top: 10px; font-size: 11px; color: #78868c; }
-.range-note b { color: #26343b; }
+            --bg-page: #f6f4f2;
+            --bg-card: #ffffff;
+            --bg-subtle: #faf9f7;
 
-/* KPI cards */
-.kpis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 16px; }
-.kpi { background: #fff; border: 1px solid #e0e6e9; border-radius: 8px; padding: 14px; }
-.kpi.income { grid-column: span 2; background: #17384d; border-color: #17384d; color: #fff; }
-.kpi-label { display: flex; align-items: center; gap: 7px; font-size: 10px; font-weight: 600; color: #75838a; margin-bottom: 7px; }
-.kpi.income .kpi-label { color: #9eb5c2; }
-.kpi-value { font-size: 22px; font-weight: 700; color: #26343b; font-variant-numeric: tabular-nums; }
-.kpi.income .kpi-value { color: #fff; font-size: 28px; }
-.kpi-sub { margin-top: 6px; font-size: 10px; color: #8b979c; }
-.kpi.income .kpi-sub { color: #9eb5c2; }
-.delta { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 700; }
-.delta.up { background: #dcf3e6; color: #1b6e46; }
-.delta.down { background: #fde3e0; color: #a4372f; }
+            --border-color: #e7e2dc;
+            --border-subtle: #f1ede8;
 
-/* cards */
-.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
-.card { background: #fff; border: 1px solid #dfe5e8; border-radius: 8px; overflow: hidden; margin-bottom: 14px; }
-.grid-2 .card { margin-bottom: 0; }
-.card-head { min-height: 50px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid #e7ebed; }
-.card-head h4 { margin: 0; font-size: 13px; font-weight: 600; color: #34454d; display: flex; align-items: center; gap: 8px; }
-.card-head h4 i { color: #36576a; }
-.card-head small { font-size: 10px; color: #8b979c; }
-.card-body { padding: 14px 16px; }
-.chart-box { position: relative; height: 290px; }
+            --text-main: #14110f;
+            --text-secondary: #44403c;
+            --text-muted: #78716c;
 
-table { width: 100%; border-collapse: collapse; }
-th { background: #f8fafb; color: #78868c; font-size: 10px; font-weight: 600; text-align: left; padding: 10px 14px; border-bottom: 1px solid #e5eaec; }
-td { padding: 10px 14px; font-size: 11px; color: #58666d; border-bottom: 1px solid #edf0f1; vertical-align: middle; }
-tbody tr:last-child td { border-bottom: none; }
-tbody tr:hover { background: #fafcfd; }
-.num { text-align: right; font-variant-numeric: tabular-nums; }
-th.num { text-align: right; }
-.pname { font-weight: 600; color: #34454d; }
-.pcat { display: block; margin-top: 2px; font-size: 9px; color: #8b979c; }
-.rank { display: inline-flex; width: 22px; height: 22px; border-radius: 6px; background: #edf2f4; color: #36576a; font-size: 10px; font-weight: 700; align-items: center; justify-content: center; }
-.rank.top { background: #17384d; color: #fff; }
-.bar { height: 6px; border-radius: 99px; background: #edf2f4; overflow: hidden; min-width: 70px; }
-.bar i { display: block; height: 100%; background: #315b72; border-radius: 99px; }
-.bar.warn i { background: #d97706; }
+            --shadow-sm: 0 1px 3px rgba(20, 17, 15, 0.05);
+            --shadow-md: 0 6px 20px rgba(20, 17, 15, 0.06);
 
-/* status list */
-.srow { display: grid; grid-template-columns: 90px 1fr 38px; align-items: center; gap: 10px; padding: 7px 0; font-size: 11px; color: #58666d; }
-.srow .bar { min-width: 0; }
-.srow b { text-align: right; color: #26343b; }
-.s-pending i { background: #dc2626; } .s-preparing i { background: #d97706; }
-.s-ready i { background: #059669; } .s-completed i { background: #315b72; } .s-cancelled i { background: #94a3b8; }
+            --radius-sm: 9px;
+            --radius-md: 14px;
+        }
 
-.pay-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #edf0f1; font-size: 11px; }
-.pay-row:last-child { border-bottom: none; }
-.pay-row b { color: #26343b; }
+        * {
+            box-sizing: border-box;
+        }
 
-.tags { display: flex; flex-wrap: wrap; gap: 7px; padding: 14px 16px; }
-.tag { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 7px; background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412; font-size: 11px; font-weight: 600; }
-.tag small { font-weight: 500; color: #c2764a; }
-.tag.off { background: #f1f5f9; border-color: #e2e8f0; color: #64748b; }
-.empty { padding: 28px 16px; text-align: center; color: #8b9599; font-size: 11px; }
-.good { padding: 22px 16px; text-align: center; color: #1b6e46; font-size: 12px; font-weight: 600; }
+        body {
+            margin: 0;
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+            background: var(--bg-page);
+            color: var(--text-main);
+            -webkit-font-smoothing: antialiased;
+        }
 
-@media (max-width: 1100px) {
-  .kpis { grid-template-columns: repeat(3, 1fr); }
-  .kpi.income { grid-column: span 3; }
-}
-@media (max-width: 800px) {
-  .main, body.sidebar-collapsed .main { width: 100%; margin-left: 0; padding: 0 12px 24px; }
-  .top-header { height: 52px; margin: 0 -12px 16px; padding: 0 13px; }
-  .grid-2 { grid-template-columns: 1fr; }
-  .kpis { grid-template-columns: repeat(2, 1fr); }
-  .kpi.income { grid-column: span 2; }
-  .table-wrap { overflow-x: auto; }
-  table { min-width: 460px; }
-}
-@media print {
-  .filter-bar, .no-print { display: none !important; }
-  .main { width: 100%; margin: 0; padding: 0; }
-  body { background: #fff; }
-}
-</style>
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .tabular {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* =========================================
+           MAIN SHELL (sidebar.html controls .main offset)
+        ========================================= */
+        .main {
+            min-height: 100vh;
+            padding: 0 28px 64px;
+        }
+
+        .mobile-header {
+            display: none;
+        }
+
+        /* =========================================
+           TOP HEADER
+        ========================================= */
+        .top-header {
+            height: 64px;
+            margin: 0 -28px 24px;
+            padding: 0 28px;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .header-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: var(--ink-black);
+            color: var(--brand-orange);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+        }
+
+        .header-title h2 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .header-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            height: 38px;
+            padding: 0 14px;
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.16s ease;
+            white-space: nowrap;
+        }
+
+        .btn-dark {
+            background: var(--ink-black);
+            color: #ffffff;
+        }
+
+        .btn-dark:hover {
+            background: var(--ink-charcoal);
+        }
+
+        .btn-orange {
+            background: var(--brand-orange);
+            color: var(--ink-black);
+            box-shadow: 0 3px 10px rgba(249, 115, 22, 0.25);
+        }
+
+        .btn-orange:hover {
+            background: var(--brand-orange-hi);
+        }
+
+        .btn-outline {
+            background: var(--bg-card);
+            border-color: var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--ink-black);
+            color: var(--ink-black);
+        }
+
+        /* =========================================
+           CONTAINER & FILTER BAR
+        ========================================= */
+        .page-container {
+            max-width: 1320px;
+            margin: 0 auto;
+        }
+
+        .print-banner {
+            display: none;
+        }
+
+        .filter-card {
+            background: var(--ink-black);
+            color: #ffffff;
+            border-radius: var(--radius-md);
+            padding: 18px 20px;
+            margin-bottom: 22px;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .filter-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .filter-heading h1 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+        }
+
+        .filter-heading p {
+            margin: 4px 0 0;
+            font-size: 12px;
+            color: #a8a29e;
+        }
+
+        .period-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(249, 115, 22, 0.16);
+            border: 1px solid rgba(249, 115, 22, 0.35);
+            color: var(--brand-orange-hi);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .filter-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .preset-pills {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .preset-pill {
+            display: inline-flex;
+            align-items: center;
+            height: 34px;
+            padding: 0 13px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #d6d3d1;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.15s ease;
+        }
+
+        .preset-pill:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+        }
+
+        .preset-pill.active {
+            background: var(--brand-orange);
+            border-color: var(--brand-orange);
+            color: var(--ink-black);
+        }
+
+        .custom-range-form {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .date-field {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 8px;
+            padding: 0 10px;
+            height: 34px;
+        }
+
+        .date-field span {
+            font-size: 11px;
+            color: #a8a29e;
+            font-weight: 600;
+        }
+
+        .date-field input {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 12px;
+            outline: none;
+            color-scheme: dark;
+        }
+
+        .apply-btn {
+            height: 34px;
+            padding: 0 14px;
+            border-radius: 8px;
+            border: none;
+            background: var(--brand-orange);
+            color: var(--ink-black);
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .apply-btn:hover {
+            background: var(--brand-orange-hi);
+        }
+
+        /* =========================================
+           KPI SUMMARY CARDS
+        ========================================= */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .kpi-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 18px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .kpi-card::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--brand-orange);
+            opacity: 0.9;
+        }
+
+        .kpi-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .kpi-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .kpi-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: var(--brand-orange-soft);
+            color: var(--brand-orange-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+        }
+
+        .kpi-value {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--ink-black);
+        }
+
+        .kpi-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            font-size: 11px;
+            color: var(--text-muted);
+            flex-wrap: wrap;
+        }
+
+        .delta-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            padding: 2px 7px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 11px;
+        }
+
+        .delta-up { background: #dcfce7; color: #166534; }
+        .delta-down { background: #fee2e2; color: #991b1b; }
+        .delta-flat { background: #f3f4f6; color: #57534e; }
+
+        /* =========================================
+           CARDS & GRIDS
+        ========================================= */
+        .grid-2-1 {
+            display: grid;
+            grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr);
+            gap: 18px;
+            margin-bottom: 18px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 18px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .card-heading {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .card-heading i {
+            color: var(--brand-orange);
+            font-size: 16px;
+        }
+
+        .card-heading h3 {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--ink-black);
+        }
+
+        .card-body {
+            padding: 18px 20px;
+            flex: 1;
+        }
+
+        .seg-tabs {
+            display: inline-flex;
+            padding: 3px;
+            border-radius: 8px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            gap: 2px;
+        }
+
+        .seg-tab {
+            padding: 5px 11px;
+            border-radius: 6px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .seg-tab.active {
+            background: var(--ink-black);
+            color: #ffffff;
+        }
+
+        .chart-wrap {
+            position: relative;
+            height: 290px;
+            width: 100%;
+        }
+
+        .chart-wrap-sm {
+            position: relative;
+            height: 230px;
+            width: 100%;
+        }
+
+        /* =========================================
+           STATUS LIST & PROGRESS BARS
+        ========================================= */
+        .status-list {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            margin-top: 14px;
+        }
+
+        .status-row {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .status-row-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .bar-track {
+            height: 7px;
+            border-radius: 999px;
+            background: var(--border-subtle);
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: var(--brand-orange);
+        }
+
+        .bar-fill.pending { background: #f59e0b; }
+        .bar-fill.preparing { background: #fb923c; }
+        .bar-fill.ready { background: #14110f; }
+        .bar-fill.completed { background: #16a34a; }
+        .bar-fill.cancelled { background: #dc2626; }
+
+        /* =========================================
+           TABLES & LISTS
+        ========================================= */
+        .table-scroll {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table.data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        table.data-table th {
+            text-align: left;
+            padding: 10px 12px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+            background: var(--bg-subtle);
+            border-bottom: 1px solid var(--border-color);
+            white-space: nowrap;
+        }
+
+        table.data-table td {
+            padding: 11px 12px;
+            border-bottom: 1px solid var(--border-subtle);
+            color: var(--text-main);
+            vertical-align: middle;
+        }
+
+        table.data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        table.data-table th.num,
+        table.data-table td.num {
+            text-align: right;
+        }
+
+        .rank-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            background: var(--ink-black);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .rank-pill.top {
+            background: var(--brand-orange);
+            color: var(--ink-black);
+        }
+
+        .sub-cat {
+            display: block;
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .mini-bar {
+            width: 72px;
+            height: 6px;
+            border-radius: 999px;
+            background: var(--border-subtle);
+            overflow: hidden;
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 6px;
+        }
+
+        .mini-bar > span {
+            display: block;
+            height: 100%;
+            background: var(--brand-orange);
+            border-radius: 999px;
+        }
+
+        .tag-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 600;
+            background: var(--brand-orange-soft);
+            color: var(--brand-orange-dark);
+        }
+
+        .tag-dark {
+            background: #f3f4f6;
+            color: var(--ink-black);
+        }
+
+        .highlight-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: var(--brand-orange-soft);
+            border: 1px solid #fed7aa;
+            color: #9a3412;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        /* =========================================
+           NO DATA STATE
+        ========================================= */
+        .no-data {
+            padding: 38px 20px;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        .no-data i {
+            font-size: 28px;
+            color: var(--brand-orange);
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .no-data p {
+            margin: 0;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* =========================================
+           RESPONSIVE & PRINT
+        ========================================= */
+        @media (max-width: 1200px) {
+            .kpi-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 960px) {
+            .grid-2-1,
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 800px) {
+            .main {
+                padding: 0 14px 74px;
+            }
+
+            .mobile-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin: 0 -14px;
+                padding: 12px 14px;
+                background: var(--ink-black);
+                color: #ffffff;
+            }
+
+            .mobile-brand {
+                display: flex;
+                align-items: center;
+                gap: 9px;
+                font-size: 14px;
+                font-weight: 700;
+            }
+
+            .mobile-brand-icon {
+                width: 30px;
+                height: 30px;
+                border-radius: 8px;
+                background: var(--brand-orange);
+                color: var(--ink-black);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .top-header {
+                height: auto;
+                min-height: 56px;
+                margin: 0 -14px 16px;
+                padding: 10px 14px;
+                position: static;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .kpi-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 520px) {
+            .kpi-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header-actions {
+                width: 100%;
+            }
+
+            .header-actions .btn {
+                flex: 1;
+            }
+        }
+
+        @media print {
+            body {
+                background: #ffffff;
+                color: #000000;
+            }
+
+            .mobile-header,
+            .top-header,
+            .filter-card,
+            .seg-tabs,
+            #orderNotifPopup {
+                display: none !important;
+            }
+
+            .print-banner {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-end;
+                border-bottom: 2px solid #14110f;
+                padding-bottom: 12px;
+                margin-bottom: 18px;
+            }
+
+            .print-banner h1 {
+                margin: 0;
+                font-size: 20px;
+            }
+
+            .print-banner p {
+                margin: 4px 0 0;
+                font-size: 12px;
+                color: #555555;
+            }
+
+            .main {
+                padding: 0;
+            }
+
+            .kpi-grid {
+                grid-template-columns: repeat(5, 1fr);
+                gap: 10px;
+            }
+
+            .grid-2-1,
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .card,
+            .kpi-card {
+                box-shadow: none;
+                border: 1px solid #d4d4d4;
+                break-inside: avoid;
+            }
+
+            .tab-panel {
+                display: block !important;
+                margin-top: 14px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
 {% include "cafeapp/partials/sidebar.html" %}
-
 {% include "cafeapp/partials/order_notification.html" %}
 
 <main class="main">
-  <header class="top-header">
-    <h2>Analytics</h2>
-    <div class="header-right"><span class="online-dot"></span> Online <span>•</span> Cafe Admin</div>
-  </header>
 
-  <div class="page-intro">
-    <div>
-      <h3>Sales Analytics</h3>
-      <p>Income, completed orders and product performance for the period you choose.</p>
-    </div>
-    <button type="button" class="btn light no-print" onclick="window.print()"><i class="bi bi-printer"></i>Print report</button>
-  </div>
-
-  <!-- ===== PERIOD FILTER ===== -->
-  <section class="filter-bar">
-    <div class="chips">
-      <a class="chip {% if period == 'today' %}active{% endif %}" href="?period=today">Today</a>
-      <a class="chip {% if period == 'yesterday' %}active{% endif %}" href="?period=yesterday">Yesterday</a>
-      <a class="chip {% if period == '7days' %}active{% endif %}" href="?period=7days">Last 7 days</a>
-      <a class="chip {% if period == '30days' %}active{% endif %}" href="?period=30days">Last 30 days</a>
-      <a class="chip {% if period == 'month' %}active{% endif %}" href="?period=month">This month</a>
-      <a class="chip {% if period == 'lastmonth' %}active{% endif %}" href="?period=lastmonth">Last month</a>
-      <a class="chip {% if period == 'year' %}active{% endif %}" href="?period=year">This year</a>
+    <!-- MOBILE HEADER -->
+    <div class="mobile-header">
+        <div class="mobile-brand">
+            <div class="mobile-brand-icon"><i class="bi bi-bar-chart-line-fill"></i></div>
+            Cafe Analytics
+        </div>
+        <span class="period-badge">{{ label }}</span>
     </div>
 
-    <form method="get" class="filter-form" id="filterForm">
-      <div class="field">
-        <label for="periodSel">Choose period</label>
-        <select name="period" id="periodSel">
-          <option value="today" {% if period == 'today' %}selected{% endif %}>Today</option>
-          <option value="yesterday" {% if period == 'yesterday' %}selected{% endif %}>Yesterday</option>
-          <option value="7days" {% if period == '7days' %}selected{% endif %}>Last 7 days</option>
-          <option value="30days" {% if period == '30days' %}selected{% endif %}>Last 30 days</option>
-          <option value="month" {% if period == 'month' %}selected{% endif %}>This month</option>
-          <option value="lastmonth" {% if period == 'lastmonth' %}selected{% endif %}>Last month</option>
-          <option value="year" {% if period == 'year' %}selected{% endif %}>This year</option>
-          <option value="pickmonth" {% if period == 'pickmonth' %}selected{% endif %}>Pick a month…</option>
-          <option value="pickyear" {% if period == 'pickyear' %}selected{% endif %}>Pick a year…</option>
-          <option value="custom" {% if period == 'custom' %}selected{% endif %}>Custom range…</option>
-        </select>
-      </div>
+    <!-- TOP HEADER -->
+    <header class="top-header">
+        <div class="header-title">
+            <div class="header-icon"><i class="bi bi-bar-chart-line-fill"></i></div>
+            <div>
+                <h2>Sales &amp; Cafe Analytics</h2>
+                <div class="header-sub">Completed orders &middot; Asia/Kolkata (IST)</div>
+            </div>
+        </div>
 
-      <div class="field opt hidden" data-for="pickmonth">
-        <label for="monthIn">Month</label>
-        <input type="month" name="month" id="monthIn" value="{{ sel_month }}">
-      </div>
+        <div class="header-actions">
+            <a
+                href="?period={{ period }}&from={{ sel_from }}&to={{ sel_to }}&export=csv"
+                class="btn btn-dark"
+            >
+                <i class="bi bi-download"></i>
+                Export CSV
+            </a>
+            <button type="button" class="btn btn-orange" onclick="window.print()">
+                <i class="bi bi-printer-fill"></i>
+                Print Report
+            </button>
+        </div>
+    </header>
 
-      <div class="field opt hidden" data-for="pickyear">
-        <label for="yearSel">Year</label>
-        <select name="year" id="yearSel">
-          {% for y in years %}<option value="{{ y }}" {% if y|stringformat:"s" == sel_year %}selected{% endif %}>{{ y }}</option>{% endfor %}
-        </select>
-      </div>
+    <div class="page-container">
 
-      <div class="field opt hidden" data-for="custom">
-        <label for="fromIn">From</label>
-        <input type="date" name="from" id="fromIn" value="{{ sel_from }}">
-      </div>
-      <div class="field opt hidden" data-for="custom">
-        <label for="toIn">To</label>
-        <input type="date" name="to" id="toIn" value="{{ sel_to }}">
-      </div>
+        <!-- PRINT-ONLY HEADER -->
+        <div class="print-banner">
+            <div>
+                <h1>Cafe Admin &mdash; Analytics Report</h1>
+                <p>Period: <strong>{{ label }}</strong> ({{ start|date:"d M Y" }} &ndash; {{ end|date:"d M Y" }})</p>
+            </div>
+            <p>Generated: {{ generated_at|date:"d M Y, h:i A" }} IST</p>
+        </div>
 
-      <button type="submit" class="btn"><i class="bi bi-funnel"></i>Show report</button>
-    </form>
+        <!-- DATE FILTERS -->
+        <section class="filter-card">
+            <div class="filter-top">
+                <div class="filter-heading">
+                    <h1>Performance Overview</h1>
+                    <p class="tabular">
+                        {{ start|date:"d M Y" }} &ndash; {{ end|date:"d M Y" }}
+                        &middot; Compared with {{ prev_start|date:"d M Y" }} &ndash; {{ prev_end|date:"d M Y" }}
+                    </p>
+                </div>
+                <span class="period-badge">
+                    <i class="bi bi-calendar-range"></i>
+                    {{ label }}
+                </span>
+            </div>
 
-    <div class="range-note">Showing <b>{{ label }}</b> &nbsp;•&nbsp; {{ start|date:"d M Y" }} to {{ end|date:"d M Y" }}. Income counts <b>completed</b> orders only.</div>
-  </section>
+            <div class="filter-controls">
+                <div class="preset-pills">
+                    <a href="?period=today" class="preset-pill {% if period == 'today' %}active{% endif %}">Today</a>
+                    <a href="?period=yesterday" class="preset-pill {% if period == 'yesterday' %}active{% endif %}">Yesterday</a>
+                    <a href="?period=7days" class="preset-pill {% if period == '7days' %}active{% endif %}">Last 7 Days</a>
+                    <a href="?period=month" class="preset-pill {% if period == 'month' %}active{% endif %}">This Month</a>
+                    <a href="?period=year" class="preset-pill {% if period == 'year' %}active{% endif %}">This Year</a>
+                </div>
 
-  <!-- ===== KPI CARDS ===== -->
-  <section class="kpis">
-    <div class="kpi income">
-      <div class="kpi-label"><i class="bi bi-currency-rupee"></i>TOTAL INCOME</div>
-      <div class="kpi-value">₹{{ income|floatformat:2 }}</div>
-      <div class="kpi-sub">
-        {% if change_pct is not None %}
-          <span class="delta {% if change_pct >= 0 %}up{% else %}down{% endif %}">{% if change_pct >= 0 %}▲{% else %}▼{% endif %} {{ change_pct }}%</span>
-          vs previous period (₹{{ prev_income|floatformat:2 }})
-        {% else %}
-          Previous period: ₹{{ prev_income|floatformat:2 }}
-        {% endif %}
-      </div>
-    </div>
-    <div class="kpi">
-      <div class="kpi-label"><i class="bi bi-check2-all"></i>COMPLETED ORDERS</div>
-      <div class="kpi-value">{{ completed_count }}</div>
-      <div class="kpi-sub">Paid and finished</div>
-    </div>
-    <div class="kpi">
-      <div class="kpi-label"><i class="bi bi-receipt"></i>ALL ORDERS</div>
-      <div class="kpi-value">{{ total_orders }}</div>
-      <div class="kpi-sub">{{ in_progress }} in progress</div>
-    </div>
-    <div class="kpi">
-      <div class="kpi-label"><i class="bi bi-graph-up"></i>AVG ORDER VALUE</div>
-      <div class="kpi-value">₹{{ avg_order|floatformat:0 }}</div>
-      <div class="kpi-sub">Per completed order</div>
-    </div>
-    <div class="kpi">
-      <div class="kpi-label"><i class="bi bi-x-circle"></i>CANCELLED</div>
-      <div class="kpi-value">{{ cancelled_count }}</div>
-      <div class="kpi-sub">Not counted in income</div>
-    </div>
-  </section>
+                <form method="GET" class="custom-range-form">
+                    <input type="hidden" name="period" value="custom">
+                    <label class="date-field">
+                        <span>From</span>
+                        <input type="date" name="from" value="{{ sel_from }}" required>
+                    </label>
+                    <label class="date-field">
+                        <span>To</span>
+                        <input type="date" name="to" value="{{ sel_to }}" required>
+                    </label>
+                    <button type="submit" class="apply-btn">Apply</button>
+                </form>
+            </div>
+        </section>
 
-  <!-- ===== INCOME TREND ===== -->
-  <section class="card">
-    <div class="card-head">
-      <h4><i class="bi bi-bar-chart-line"></i>Income &amp; completed orders</h4>
-      <small>Bars = income (₹) • Line = completed orders</small>
-    </div>
-    <div class="card-body"><div class="chart-box"><canvas id="trendChart"></canvas></div></div>
-  </section>
-
-  <!-- ===== STATUS + PAYMENT ===== -->
-  <section class="grid-2">
-    <div class="card">
-      <div class="card-head"><h4><i class="bi bi-list-check"></i>Orders by status</h4></div>
-      <div class="card-body">
-        {% for s in status_rows %}
-          <div class="srow s-{{ s.key }}">
-            <span>{{ s.label }}</span>
-            <div class="bar"><i style="width: {{ s.pct }}%"></i></div>
-            <b>{{ s.count }}</b>
-          </div>
-        {% endfor %}
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-head"><h4><i class="bi bi-wallet2"></i>Income by payment method</h4><small>Completed orders</small></div>
-      <div class="card-body">
-        {% for p in payment_rows %}
-          <div class="pay-row">
-            <span>{{ p.payment_method|upper|default:"—" }} &nbsp;<small style="color:#8b979c">{{ p.n }} order{{ p.n|pluralize }}</small></span>
-            <b>₹{{ p.total|floatformat:2 }}</b>
-          </div>
-        {% empty %}
-          <div class="empty">No completed orders in this period.</div>
-        {% endfor %}
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== TOP PRODUCTS ===== -->
-  <section class="card">
-    <div class="card-head">
-      <h4><i class="bi bi-trophy"></i>Most sold products</h4>
-      <small>Top 10 by quantity</small>
-    </div>
-    {% if top_products %}
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th style="width:44px">#</th><th>Product</th><th class="num">Qty sold</th><th style="width:22%">Share of top</th><th class="num">Revenue</th></tr>
-          </thead>
-          <tbody>
-            {% for p in top_products %}
-              <tr>
-                <td><span class="rank {% if forloop.counter <= 3 %}top{% endif %}">{{ forloop.counter }}</span></td>
-                <td><span class="pname">{{ p.menu_item__name }}</span><span class="pcat">{{ p.menu_item__category__name|default:"—" }}</span></td>
-                <td class="num"><b>{{ p.qty }}</b></td>
-                <td><div class="bar"><i style="width: {{ p.pct }}%"></i></div></td>
-                <td class="num">₹{{ p.revenue|floatformat:2 }}</td>
-              </tr>
+        <!-- SUMMARY CARDS -->
+        <section class="kpi-grid">
+            {% for card in summary_cards %}
+                <div class="kpi-card">
+                    <div class="kpi-top">
+                        <span class="kpi-title">{{ card.title }}</span>
+                        <span class="kpi-icon"><i class="bi {{ card.icon }}"></i></span>
+                    </div>
+                    <div class="kpi-value tabular">{{ card.display }}</div>
+                    <div class="kpi-foot tabular">
+                        <span>Prev: {{ card.prev_display }}</span>
+                        {% if card.pct is not None %}
+                            {% if card.pct > 0 %}
+                                <span class="delta-badge {% if card.inverse %}delta-down{% else %}delta-up{% endif %}">
+                                    <i class="bi bi-arrow-up-short"></i>{{ card.pct }}%
+                                </span>
+                            {% elif card.pct < 0 %}
+                                <span class="delta-badge {% if card.inverse %}delta-up{% else %}delta-down{% endif %}">
+                                    <i class="bi bi-arrow-down-short"></i>{{ card.pct }}%
+                                </span>
+                            {% else %}
+                                <span class="delta-badge delta-flat">0%</span>
+                            {% endif %}
+                        {% else %}
+                            <span class="delta-badge delta-flat">No prev</span>
+                        {% endif %}
+                    </div>
+                </div>
             {% endfor %}
-          </tbody>
-        </table>
-      </div>
-    {% else %}
-      <div class="empty">No completed sales in this period.</div>
-    {% endif %}
-  </section>
+        </section>
 
-  <!-- ===== SLOW + CATEGORY ===== -->
-  <section class="grid-2">
-    <div class="card">
-      <div class="card-head"><h4><i class="bi bi-hourglass-split"></i>Slow sellers</h4><small>Sold, but least</small></div>
-      {% if slow_products %}
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Product</th><th class="num">Qty</th><th class="num">Revenue</th></tr></thead>
-            <tbody>
-              {% for p in slow_products %}
-                <tr>
-                  <td><span class="pname">{{ p.menu_item__name }}</span><span class="pcat">{{ p.menu_item__category__name|default:"—" }}</span></td>
-                  <td class="num"><b>{{ p.qty }}</b></td>
-                  <td class="num">₹{{ p.revenue|floatformat:2 }}</td>
-                </tr>
-              {% endfor %}
-            </tbody>
-          </table>
-        </div>
-      {% else %}
-        <div class="empty">No sales in this period.</div>
-      {% endif %}
-    </div>
+        <!-- INCOME TREND & ORDER STATUS -->
+        <section class="grid-2-1">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-heading">
+                        <i class="bi bi-graph-up-arrow"></i>
+                        <h3>Income Trend</h3>
+                    </div>
 
-    <div class="card">
-      <div class="card-head"><h4><i class="bi bi-folder2-open"></i>Sales by category</h4></div>
-      {% if category_sales %}
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Category</th><th class="num">Qty</th><th class="num">Revenue</th></tr></thead>
-            <tbody>
-              {% for c in category_sales %}
-                <tr>
-                  <td class="pname">{{ c.menu_item__category__name|default:"—" }}</td>
-                  <td class="num">{{ c.qty }}</td>
-                  <td class="num">₹{{ c.revenue|floatformat:2 }}</td>
-                </tr>
-              {% endfor %}
-            </tbody>
-          </table>
-        </div>
-      {% else %}
-        <div class="empty">No sales in this period.</div>
-      {% endif %}
-    </div>
-  </section>
+                    <div class="seg-tabs" id="incomeGranularityTabs">
+                        <button type="button" class="seg-tab {% if charts.default_granularity == 'day' %}active{% endif %}" data-granularity="day">By Day</button>
+                        <button type="button" class="seg-tab {% if charts.default_granularity == 'month' %}active{% endif %}" data-granularity="month">By Month</button>
+                        <button type="button" class="seg-tab" data-granularity="year">By Year</button>
+                    </div>
+                </div>
 
-  <!-- ===== NOT SOLD ===== -->
-  <section class="card">
-    <div class="card-head">
-      <h4><i class="bi bi-box-seam"></i>Not sold in this period</h4>
-      <small>{{ unsold_products|length }} item{{ unsold_products|length|pluralize }} with zero sales</small>
+                <div class="card-body">
+                    {% if completed_count %}
+                        <div class="chart-wrap">
+                            <canvas id="incomeChart"></canvas>
+                        </div>
+                    {% else %}
+                        <div class="no-data">
+                            <i class="bi bi-inbox"></i>
+                            <p>No data &mdash; no completed orders in this period.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-heading">
+                        <i class="bi bi-pie-chart-fill"></i>
+                        <h3>Order Status</h3>
+                    </div>
+                    <span class="tag-pill tag-dark tabular">{{ total_orders }} total</span>
+                </div>
+
+                <div class="card-body">
+                    {% if total_orders %}
+                        <div class="chart-wrap-sm">
+                            <canvas id="statusChart"></canvas>
+                        </div>
+                        <div class="status-list">
+                            {% for s in status_rows %}
+                                <div class="status-row">
+                                    <div class="status-row-top tabular">
+                                        <span>{{ s.label }}</span>
+                                        <span>{{ s.count }} ({{ s.pct }}%)</span>
+                                    </div>
+                                    <div class="bar-track">
+                                        <div class="bar-fill {{ s.key }}" style="width: {{ s.pct }}%;"></div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="no-data">
+                            <i class="bi bi-inbox"></i>
+                            <p>No data &mdash; no orders placed in this period.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </section>
+
+        <!-- PEAK TIMES: HOURS & WEEKDAYS -->
+        <section class="grid-2">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-heading">
+                        <i class="bi bi-clock-history"></i>
+                        <h3>Busiest Hours</h3>
+                    </div>
+                    {% if peak_hour and peak_hour.orders %}
+                        <span class="highlight-pill tabular">
+                            <i class="bi bi-fire"></i>
+                            Peak: {{ peak_hour.label }} ({{ peak_hour.orders }} orders)
+                        </span>
+                    {% endif %}
+                </div>
+                <div class="card-body">
+                    {% if completed_count %}
+                        <div class="chart-wrap-sm">
+                            <canvas id="hoursChart"></canvas>
+                        </div>
+                    {% else %}
+                        <div class="no-data">
+                            <i class="bi bi-clock"></i>
+                            <p>No data &mdash; no completed orders to calculate peak hours.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-heading">
+                        <i class="bi bi-calendar-week"></i>
+                        <h3>Busiest Days of Week</h3>
+                    </div>
+                    {% if peak_day and peak_day.orders %}
+                        <span class="highlight-pill tabular">
+                            <i class="bi bi-fire"></i>
+                            Peak: {{ peak_day.label }} ({{ peak_day.orders }} orders)
+                        </span>
+                    {% endif %}
+                </div>
+                <div class="card-body">
+                    {% if completed_count %}
+                        <div class="chart-wrap-sm">
+                            <canvas id="weekdaysChart"></canvas>
+                        </div>
+                    {% else %}
+                        <div class="no-data">
+                            <i class="bi bi-calendar-x"></i>
+                            <p>No data &mdash; no completed orders to calculate busiest days.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </section>
+
+        <!-- PRODUCTS (TOP 10, LEAST SOLD, NO SALES) -->
+        <section class="card" style="margin-bottom: 18px;">
+            <div class="card-header">
+                <div class="card-heading">
+                    <i class="bi bi-award-fill"></i>
+                    <h3>Product Performance</h3>
+                </div>
+
+                <div class="seg-tabs" id="productTabs">
+                    <button type="button" class="seg-tab active" data-tab="top">Top 10 Sold</button>
+                    <button type="button" class="seg-tab" data-tab="slow">Least Sold</button>
+                    <button type="button" class="seg-tab" data-tab="unsold">No Sales ({{ unsold_products|length }})</button>
+                </div>
+            </div>
+
+            <div class="card-body">
+                <!-- TOP 10 -->
+                <div class="tab-panel active" id="tab-top">
+                    {% if top_products %}
+                        <div class="table-scroll">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Product</th>
+                                        <th class="num">Qty Sold</th>
+                                        <th class="num">Income</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for p in top_products %}
+                                        <tr>
+                                            <td><span class="rank-pill {% if forloop.counter <= 3 %}top{% endif %}">{{ forloop.counter }}</span></td>
+                                            <td>
+                                                <strong>{{ p.menu_item__name }}</strong>
+                                                <span class="sub-cat">{{ p.menu_item__category__name|default:"Uncategorized" }}</span>
+                                            </td>
+                                            <td class="num tabular">
+                                                <span class="mini-bar"><span style="width: {{ p.pct }}%;"></span></span>
+                                                <strong>{{ p.qty }}</strong>
+                                            </td>
+                                            <td class="num tabular"><strong>₹{{ p.revenue|floatformat:2 }}</strong></td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="no-data">
+                            <i class="bi bi-cup"></i>
+                            <p>No data &mdash; no products sold in this period.</p>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <!-- LEAST SOLD -->
+                <div class="tab-panel" id="tab-slow">
+                    {% if slow_products %}
+                        <div class="table-scroll">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Product</th>
+                                        <th class="num">Qty Sold</th>
+                                        <th class="num">Income</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for p in slow_products %}
+                                        <tr>
+                                            <td><span class="rank-pill">{{ forloop.counter }}</span></td>
+                                            <td>
+                                                <strong>{{ p.menu_item__name }}</strong>
+                                                <span class="sub-cat">{{ p.menu_item__category__name|default:"Uncategorized" }}</span>
+                                            </td>
+                                            <td class="num tabular">{{ p.qty }}</td>
+                                            <td class="num tabular">₹{{ p.revenue|floatformat:2 }}</td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="no-data">
+                            <i class="bi bi-cup"></i>
+                            <p>No data &mdash; no products sold in this period.</p>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <!-- NO SALES -->
+                <div class="tab-panel" id="tab-unsold">
+                    {% if unsold_products %}
+                        <div class="table-scroll">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th>Category</th>
+                                        <th class="num">Base Price</th>
+                                        <th class="num">Menu Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for p in unsold_products %}
+                                        <tr>
+                                            <td><strong>{{ p.name }}</strong></td>
+                                            <td>{{ p.category.name|default:"Uncategorized" }}</td>
+                                            <td class="num tabular">₹{{ p.price|floatformat:2 }}</td>
+                                            <td class="num">
+                                                {% if p.is_available %}
+                                                    <span class="tag-pill">Available</span>
+                                                {% else %}
+                                                    <span class="tag-pill tag-dark">Unavailable</span>
+                                                {% endif %}
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="no-data">
+                            <i class="bi bi-check2-circle"></i>
+                            <p>Every menu item had at least one sale in this period.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </section>
+
+        <!-- CATEGORIES & TABLES -->
+        <section class="grid-2">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-heading">
+                        <i class="bi bi-folder2-open"></i>
+                        <h3>Category Sales</h3>
+                    </div>
+                </div>
+                <div class="card-body">
+                    {% if category_sales %}
+                        <div class="chart-wrap-sm" style="margin-bottom: 16px;">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                        <div class="table-scroll">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Category</th>
+                                        <th class="num">Qty Sold</th>
+                                        <th class="num">Share</th>
+                                        <th class="num">Income</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for c in category_sales %}
+                                        <tr>
+                                            <td><strong>{{ c.menu_item__category__name|default:"Uncategorized" }}</strong></td>
+                                            <td class="num tabular">{{ c.qty }}</td>
+                                            <td class="num tabular">{{ c.pct }}%</td>
+                                            <td class="num tabular"><strong>₹{{ c.revenue|floatformat:2 }}</strong></td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="no-data">
+                            <i class="bi bi-folder-x"></i>
+                            <p>No data &mdash; no category sales in this period.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-heading">
+                        <i class="bi bi-grid-3x3-gap-fill"></i>
+                        <h3>Table Performance</h3>
+                    </div>
+                </div>
+                <div class="card-body">
+                    {% if table_sales %}
+                        <div class="table-scroll">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Table</th>
+                                        <th class="num">Completed Orders</th>
+                                        <th class="num">Share</th>
+                                        <th class="num">Income</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for t in table_sales %}
+                                        <tr>
+                                            <td><span class="tag-pill tag-dark tabular">Table {{ t.table__table_number }}</span></td>
+                                            <td class="num tabular">{{ t.orders }}</td>
+                                            <td class="num tabular">
+                                                <span class="mini-bar"><span style="width: {{ t.pct }}%;"></span></span>
+                                                {{ t.pct }}%
+                                            </td>
+                                            <td class="num tabular"><strong>₹{{ t.revenue|floatformat:2 }}</strong></td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="no-data">
+                            <i class="bi bi-grid-3x3"></i>
+                            <p>No data &mdash; no completed table orders in this period.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </section>
+
+        <!-- CUSTOMIZATIONS -->
+        <section class="card">
+            <div class="card-header">
+                <div class="card-heading">
+                    <i class="bi bi-sliders"></i>
+                    <h3>Customizations &amp; Extra Income</h3>
+                </div>
+                <span class="highlight-pill tabular">
+                    Total Extra Income: ₹{{ custom_total_income|floatformat:2 }}
+                </span>
+            </div>
+
+            <div class="card-body">
+                {% if custom_options %}
+                    <div class="table-scroll">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Option</th>
+                                    <th>Group</th>
+                                    <th class="num">Orders</th>
+                                    <th class="num">Units Chosen</th>
+                                    <th class="num">Extra Income</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for opt in custom_options %}
+                                    <tr>
+                                        <td><span class="rank-pill {% if forloop.counter <= 3 %}top{% endif %}">{{ forloop.counter }}</span></td>
+                                        <td><strong>{{ opt.name }}</strong></td>
+                                        <td><span class="tag-pill tag-dark">{{ opt.group }}</span></td>
+                                        <td class="num tabular">{{ opt.count }}</td>
+                                        <td class="num tabular">
+                                            <span class="mini-bar"><span style="width: {{ opt.pct }}%;"></span></span>
+                                            <strong>{{ opt.qty }}</strong>
+                                        </td>
+                                        <td class="num tabular"><strong>₹{{ opt.extra_income|floatformat:2 }}</strong></td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="no-data">
+                        <i class="bi bi-sliders"></i>
+                        <p>No data &mdash; no customized items in completed orders for this period.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </section>
+
     </div>
-    {% if unsold_products %}
-      <div class="tags">
-        {% for m in unsold_products %}
-          <span class="tag {% if not m.is_available %}off{% endif %}">
-            {{ m.name }}
-            <small>{{ m.category.name|default:"" }}{% if not m.is_available %} • unavailable{% endif %}</small>
-          </span>
-        {% endfor %}
-      </div>
-    {% else %}
-      <div class="good"><i class="bi bi-emoji-smile"></i> Every menu item sold at least once in this period.</div>
-    {% endif %}
-  </section>
 </main>
 
-{{ chart|json_script:"chartData" }}
+{{ charts|json_script:"analyticsChartsData" }}
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script>
 (function () {
-  /* ---------- show the inputs that match the chosen period ---------- */
-  var sel = document.getElementById("periodSel");
-  function syncFields() {
-    document.querySelectorAll(".opt").forEach(function (el) {
-      el.classList.toggle("hidden", el.getAttribute("data-for") !== sel.value);
-    });
-  }
-  sel.addEventListener("change", syncFields);
-  syncFields();
+    const rawEl = document.getElementById("analyticsChartsData");
+    if (!rawEl) return;
+    const data = JSON.parse(rawEl.textContent);
 
-  /* ---------- income trend chart ---------- */
-  var data = JSON.parse(document.getElementById("chartData").textContent);
-  var canvas = document.getElementById("trendChart");
-  if (window.Chart && canvas) {
-    new Chart(canvas, {
-      data: {
-        labels: data.labels,
-        datasets: [
-          { type: "bar", label: "Income (₹)", data: data.income, backgroundColor: "#315b72", borderRadius: 5, yAxisID: "y", order: 2 },
-          { type: "line", label: "Completed orders", data: data.orders, borderColor: "#d97706", backgroundColor: "#d97706", tension: .3, pointRadius: 3, yAxisID: "y1", order: 1 }
-        ]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        interaction: { mode: "index", intersect: false },
-        plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } } },
-        scales: {
-          x: { grid: { display: false }, ticks: { maxRotation: 0, autoSkip: true, font: { size: 10 } } },
-          y: { beginAtZero: true, ticks: { font: { size: 10 } }, title: { display: true, text: "Income (₹)", font: { size: 10 } } },
-          y1: { beginAtZero: true, position: "right", grid: { drawOnChartArea: false }, ticks: { precision: 0, font: { size: 10 } }, title: { display: true, text: "Orders", font: { size: 10 } } }
+    const ORANGE = "#f97316";
+    const ORANGE_SOFT = "rgba(249, 115, 22, 0.16)";
+    const BLACK = "#14110f";
+    const GRID = "#efeae4";
+    const TICK = "#78716c";
+
+    Chart.defaults.font.family = '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    Chart.defaults.color = TICK;
+
+    // 1. Income Trend Chart (Day / Month / Year switchable)
+    const incomeCanvas = document.getElementById("incomeChart");
+    let incomeChart = null;
+
+    function renderIncomeChart(granularity) {
+        if (!incomeCanvas || !data[granularity]) return;
+        const series = data[granularity];
+
+        if (incomeChart) {
+            incomeChart.destroy();
         }
-      }
+
+        incomeChart = new Chart(incomeCanvas, {
+            type: "line",
+            data: {
+                labels: series.labels,
+                datasets: [
+                    {
+                        label: "Income (₹)",
+                        data: series.income,
+                        borderColor: ORANGE,
+                        backgroundColor: ORANGE_SOFT,
+                        borderWidth: 2.5,
+                        pointBackgroundColor: BLACK,
+                        pointBorderColor: ORANGE,
+                        pointRadius: series.labels.length > 35 ? 2 : 4,
+                        pointHoverRadius: 6,
+                        fill: true,
+                        tension: 0.3,
+                    },
+                ],
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { mode: "index", intersect: false },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: BLACK,
+                        padding: 10,
+                        callbacks: {
+                            label: (ctx) => {
+                                const ord = series.orders[ctx.dataIndex] || 0;
+                                return ` ₹${ctx.parsed.y.toLocaleString("en-IN", { minimumFractionDigits: 2 })} (${ord} orders)`;
+                            },
+                        },
+                    },
+                },
+                scales: {
+                    x: { grid: { display: false }, ticks: { maxTicksLimit: 12 } },
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: GRID },
+                        ticks: { callback: (v) => "₹" + v.toLocaleString("en-IN") },
+                    },
+                },
+            },
+        });
+    }
+
+    renderIncomeChart(data.default_granularity || "day");
+
+    document.querySelectorAll("#incomeGranularityTabs .seg-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            document.querySelectorAll("#incomeGranularityTabs .seg-tab").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            renderIncomeChart(btn.dataset.granularity);
+        });
     });
-  }
+
+    // 2. Order Status Doughnut
+    const statusCanvas = document.getElementById("statusChart");
+    if (statusCanvas && data.status) {
+        new Chart(statusCanvas, {
+            type: "doughnut",
+            data: {
+                labels: data.status.labels,
+                datasets: [
+                    {
+                        data: data.status.counts,
+                        backgroundColor: ["#f59e0b", "#fb923c", "#14110f", "#16a34a", "#dc2626"],
+                        borderWidth: 2,
+                        borderColor: "#ffffff",
+                    },
+                ],
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: "66%",
+                plugins: {
+                    legend: { position: "bottom", labels: { boxWidth: 10, padding: 12, font: { size: 11 } } },
+                },
+            },
+        });
+    }
+
+    // 3. Peak Hours Bar Chart
+    const hoursCanvas = document.getElementById("hoursChart");
+    if (hoursCanvas && data.hours) {
+        new Chart(hoursCanvas, {
+            type: "bar",
+            data: {
+                labels: data.hours.labels,
+                datasets: [
+                    {
+                        label: "Completed Orders",
+                        data: data.hours.orders,
+                        backgroundColor: ORANGE,
+                        borderRadius: 5,
+                    },
+                ],
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: BLACK,
+                        callbacks: {
+                            label: (ctx) => {
+                                const inc = data.hours.income[ctx.dataIndex] || 0;
+                                return ` ${ctx.parsed.y} orders · ₹${inc.toLocaleString("en-IN", { minimumFractionDigits: 2 })}`;
+                            },
+                        },
+                    },
+                },
+                scales: {
+                    x: { grid: { display: false }, ticks: { maxTicksLimit: 12, font: { size: 10 } } },
+                    y: { beginAtZero: true, grid: { color: GRID }, ticks: { precision: 0 } },
+                },
+            },
+        });
+    }
+
+    // 4. Busiest Days of Week Chart
+    const weekdaysCanvas = document.getElementById("weekdaysChart");
+    if (weekdaysCanvas && data.weekdays) {
+        new Chart(weekdaysCanvas, {
+            type: "bar",
+            data: {
+                labels: data.weekdays.labels,
+                datasets: [
+                    {
+                        label: "Completed Orders",
+                        data: data.weekdays.orders,
+                        backgroundColor: BLACK,
+                        hoverBackgroundColor: ORANGE,
+                        borderRadius: 6,
+                    },
+                ],
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: BLACK,
+                        callbacks: {
+                            label: (ctx) => {
+                                const inc = data.weekdays.income[ctx.dataIndex] || 0;
+                                return ` ${ctx.parsed.y} orders · ₹${inc.toLocaleString("en-IN", { minimumFractionDigits: 2 })}`;
+                            },
+                        },
+                    },
+                },
+                scales: {
+                    x: { grid: { display: false } },
+                    y: { beginAtZero: true, grid: { color: GRID }, ticks: { precision: 0 } },
+                },
+            },
+        });
+    }
+
+    // 5. Category Sales Chart
+    const catCanvas = document.getElementById("categoryChart");
+    if (catCanvas && data.categories && data.categories.labels.length) {
+        new Chart(catCanvas, {
+            type: "bar",
+            data: {
+                labels: data.categories.labels,
+                datasets: [
+                    {
+                        label: "Income (₹)",
+                        data: data.categories.income,
+                        backgroundColor: ORANGE,
+                        borderRadius: 6,
+                    },
+                ],
+            },
+            options: {
+                indexAxis: "y",
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: BLACK,
+                        callbacks: {
+                            label: (ctx) => {
+                                const qty = data.categories.qty[ctx.dataIndex] || 0;
+                                return ` ₹${ctx.parsed.x.toLocaleString("en-IN", { minimumFractionDigits: 2 })} (${qty} sold)`;
+                            },
+                        },
+                    },
+                },
+                scales: {
+                    x: { beginAtZero: true, grid: { color: GRID }, ticks: { callback: (v) => "₹" + v } },
+                    y: { grid: { display: false } },
+                },
+            },
+        });
+    }
+
+    // 6. Product Performance Tabs
+    document.querySelectorAll("#productTabs .seg-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            document.querySelectorAll("#productTabs .seg-tab").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            document.querySelectorAll(".tab-panel").forEach((panel) => panel.classList.remove("active"));
+            const target = document.getElementById("tab-" + btn.dataset.tab);
+            if (target) target.classList.add("active");
+        });
+    });
 })();
 </script>
+
 </body>
 </html>

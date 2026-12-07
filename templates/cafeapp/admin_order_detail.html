@@ -2,23 +2,41 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Order #{{ order.id }} | Cafe Admin</title>
 
-    <!-- Bootstrap Icons -->
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
-        rel="stylesheet"
-    >
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
     <style>
+        :root {
+            --brand-dark: #17384d;
+            --brand-primary: #315b72;
+            --brand-primary-hover: #24475a;
+            --brand-soft: #eef4f7;
+
+            --bg-page: #f3f6f9;
+            --bg-card: #ffffff;
+            --bg-subtle: #f8fafc;
+
+            --border-color: #e2e8f0;
+            --border-subtle: #edf2f7;
+
+            --text-main: #1e293b;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+
+            --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+            --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.05);
+
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+        }
 
         * {
             box-sizing: border-box;
@@ -26,678 +44,768 @@
 
         body {
             margin: 0;
-            font-family:
-                -apple-system,
-                BlinkMacSystemFont,
-                "Segoe UI",
-                Arial,
-                sans-serif;
-            background: #f4f7f9;
-            color: #27343b;
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+            background: var(--bg-page);
+            color: var(--text-main);
+            -webkit-font-smoothing: antialiased;
         }
 
         a {
             text-decoration: none;
+            color: inherit;
+        }
+
+        .tabular {
+            font-variant-numeric: tabular-nums;
         }
 
         /* =========================================
-           SIDEBAR
+           MAIN LAYOUT
         ========================================= */
-
-        .sidebar {
-            position: fixed;
-            left: 0;
-            top: 0;
-            bottom: 0;
-            width: 225px;
-            background: #17384d;
-            padding: 18px 13px;
-            overflow-y: auto;
-            z-index: 100;
-        }
-
-        .brand {
-            padding:
-                5px 10px 20px;
-            border-bottom:
-                1px solid
-                rgba(255,255,255,0.12);
-            margin-bottom: 17px;
-        }
-
-        .brand-content {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .brand-icon {
-            width: 38px;
-            height: 38px;
-            border-radius: 8px;
-            background: #ffffff;
-            color: #17384d;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-        }
-
-        .brand-text h1 {
-            margin: 0;
-            color: #ffffff;
-            font-size: 16px;
-            font-weight: 600;
-        }
-
-        .brand-text p {
-            margin: 3px 0 0;
-            color: #9eb5c2;
-            font-size: 9px;
-        }
-
-        .nav-title {
-            padding:
-                8px 10px;
-            color: #7894a4;
-            font-size: 9px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-        }
-
-        .nav-link {
-            display: flex;
-            align-items: center;
-            gap: 11px;
-            padding:
-                10px 11px;
-            margin-bottom: 3px;
-            border-radius: 6px;
-            color: #d0dce2;
-            font-size: 12px;
-            transition:
-                background 0.2s ease,
-                color 0.2s ease;
-        }
-
-        .nav-link:hover {
-            background:
-                rgba(255,255,255,0.08);
-            color: #ffffff;
-        }
-
-        .nav-link.active {
-            background: #ffffff;
-            color: #17384d;
-            font-weight: 600;
-        }
-
-        .nav-icon {
-            width: 18px;
-            text-align: center;
-            font-size: 14px;
-        }
-
-        .logout {
-            margin-top: 20px;
-            padding-top: 13px;
-            border-top:
-                1px solid
-                rgba(255,255,255,0.12);
-        }
-
-        .logout .nav-link {
-            color: #ffb5af;
-        }
-
-        .logout .nav-link:hover {
-            color: #ffffff;
-            background:
-                rgba(255,255,255,0.08);
-        }
-
-        /* =========================================
-           MAIN
-        ========================================= */
-
         .main {
-            width:
-                calc(100% - 225px);
+            width: calc(100% - 225px);
             margin-left: 225px;
             min-height: 100vh;
-            padding:
-                0 26px 40px;
+            padding: 0 28px 48px;
         }
-
-        /* =========================================
-           MOBILE HEADER
-        ========================================= */
 
         .mobile-header {
             display: none;
         }
 
         /* =========================================
-           TOP HEADER
+           TOP BAR
         ========================================= */
-
         .top-header {
-            height: 60px;
-            margin:
-                0 -26px 22px;
-            padding:
-                0 26px;
-            background: #ffffff;
-            border-bottom:
-                1px solid #e3e8eb;
+            height: 64px;
+            margin: 0 -28px 26px;
+            padding: 0 28px;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-color);
             display: flex;
             align-items: center;
             justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 20;
         }
 
         .header-title {
             display: flex;
             align-items: center;
-            gap: 9px;
+            gap: 10px;
         }
 
         .header-icon {
-            width: 32px;
-            height: 32px;
-            border-radius: 7px;
-            background: #eef4f7;
-            color: #315b72;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: var(--brand-soft);
+            color: var(--brand-primary);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 14px;
+            font-size: 16px;
         }
 
         .header-title h2 {
             margin: 0;
-            font-size: 17px;
+            font-size: 16px;
             font-weight: 600;
-            color: #26343b;
+            color: var(--text-main);
         }
 
         .header-right {
             display: flex;
             align-items: center;
-            gap: 7px;
-            color: #7b878d;
-            font-size: 10px;
+            gap: 8px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 500;
         }
 
         .online-dot {
-            width: 7px;
-            height: 7px;
+            width: 8px;
+            height: 8px;
             border-radius: 50%;
-            background: #35a66f;
+            background: #22c55e;
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18);
         }
 
         /* =========================================
-           PAGE
+           PAGE HEADER
         ========================================= */
-
         .page-container {
-            max-width: 900px;
+            max-width: 1080px;
             margin: 0 auto;
         }
 
         .page-header {
             display: flex;
-            align-items: center;
+            align-items: flex-end;
             justify-content: space-between;
-            gap: 15px;
-            margin-bottom: 18px;
+            gap: 16px;
+            margin-bottom: 22px;
+            flex-wrap: wrap;
         }
 
-        .page-header {
-            flex-direction: column;
-            align-items: flex-start;
+        .breadcrumb {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
         }
 
-        .page-title h3 {
+        .breadcrumb a:hover {
+            color: var(--brand-primary);
+        }
+
+        .page-title-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .page-title h1 {
             margin: 0;
-            font-size: 20px;
-            font-weight: 600;
-            color: #26343b;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
         }
 
         .page-title p {
             margin: 5px 0 0;
-            color: #89959a;
-            font-size: 11px;
-        }
-
-        .back-button {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            min-height: 35px;
-            padding:
-                0 12px;
-            border:
-                1px solid #d7e0e4;
-            border-radius: 6px;
-            background: #ffffff;
-            color: #53656e;
-            font-size: 10px;
-            font-weight: 600;
+            color: var(--text-muted);
+            font-size: 13px;
         }
 
         .header-actions {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
             flex-wrap: wrap;
         }
 
-        .bill-button {
+        .btn {
             display: inline-flex;
             align-items: center;
-            gap: 7px;
-            min-height: 35px;
-            padding: 0 14px;
-            border-radius: 6px;
-            background: #315b72;
-            color: #ffffff;
-            font-size: 10px;
-            font-weight: 600;
-            transition: background 0.2s ease;
-        }
-
-        .bill-button:hover {
-            background: #25495d;
-        }
-
-        .back-button:hover {
-            background: #f5f8f9;
-            color: #315b72;
-        }
-
-        /* =========================================
-           ORDER CARD
-        ========================================= */
-
-        .order-card {
-            background: #ffffff;
-            border:
-                1px solid #dfe5e8;
-            border-radius: 9px;
-            overflow: hidden;
-            box-shadow:
-                0 2px 5px
-                rgba(28,48,58,0.03);
-        }
-
-        /* =========================================
-           ORDER HEADER
-        ========================================= */
-
-        .order-header {
-            padding: 22px;
-            border-bottom:
-                1px solid #e9edef;
-        }
-
-        .order-title-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 15px;
-        }
-
-        .order-number {
-            display: flex;
-            align-items: center;
-            gap: 9px;
-        }
-
-        .order-icon {
-            width: 35px;
-            height: 35px;
-            border-radius: 7px;
-            background: #eef4f7;
-            color: #315b72;
-            display: flex;
-            align-items: center;
             justify-content: center;
-            font-size: 15px;
-        }
-
-        .order-header h2 {
-            margin: 0;
-            color: #26343b;
-            font-size: 19px;
+            gap: 8px;
+            height: 40px;
+            padding: 0 16px;
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 13px;
             font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            border: 1px solid transparent;
         }
 
-        .order-info {
-            margin-top: 16px;
-            display: grid;
-            grid-template-columns:
-                repeat(3, 1fr);
-            gap: 10px;
+        .btn-secondary {
+            background: var(--bg-card);
+            border-color: var(--border-color);
+            color: var(--text-secondary);
+            box-shadow: var(--shadow-sm);
         }
 
-        .info-box {
-            padding:
-                11px 12px;
-            background: #f8fafb;
-            border:
-                1px solid #e5eaed;
-            border-radius: 6px;
+        .btn-secondary:hover {
+            background: var(--bg-subtle);
+            border-color: #cbd5e1;
+            color: var(--brand-primary);
         }
 
-        .info-label {
-            margin-bottom: 4px;
-            color: #89959a;
-            font-size: 9px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.3px;
+        .btn-primary {
+            background: var(--brand-primary);
+            color: #ffffff;
+            box-shadow: 0 2px 6px rgba(49, 91, 114, 0.22);
         }
 
-        .info-value {
-            color: #43545d;
-            font-size: 11px;
-            font-weight: 500;
-        }
-
-        .info-value strong {
-            color: #315b72;
-            font-weight: 600;
+        .btn-primary:hover {
+            background: var(--brand-primary-hover);
+            transform: translateY(-1px);
         }
 
         /* =========================================
-           STATUS BADGE
+           STATUS BADGES
         ========================================= */
-
         .status-badge {
             display: inline-flex;
             align-items: center;
-            gap: 5px;
-            padding:
-                5px 9px;
-            border-radius: 20px;
-            font-size: 9px;
+            gap: 7px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 12px;
             font-weight: 600;
+            letter-spacing: 0.01em;
         }
 
         .status-badge::before {
             content: "";
-            width: 5px;
-            height: 5px;
+            width: 7px;
+            height: 7px;
             border-radius: 50%;
         }
 
         .status-pending {
-            background: #fff4df;
-            color: #a36b13;
+            background: #fef3c7;
+            color: #92400e;
         }
-
-        .status-pending::before {
-            background: #d99524;
-        }
+        .status-pending::before { background: #f59e0b; }
 
         .status-preparing {
-            background: #eaf2fb;
-            color: #38698e;
+            background: #e0f2fe;
+            color: #075985;
         }
-
-        .status-preparing::before {
-            background: #4d87b2;
-        }
+        .status-preparing::before { background: #0284c7; }
 
         .status-ready {
-            background: #e8f6ee;
-            color: #28754a;
+            background: #dcfce7;
+            color: #166534;
         }
-
-        .status-ready::before {
-            background: #35a66f;
-        }
+        .status-ready::before { background: #22c55e; }
 
         .status-completed {
-            background: #e8f6ee;
-            color: #28754a;
+            background: #d1fae5;
+            color: #065f46;
         }
-
-        .status-completed::before {
-            background: #35a66f;
-        }
+        .status-completed::before { background: #10b981; }
 
         .status-cancelled {
-            background: #fceaea;
-            color: #a33b3b;
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        .status-cancelled::before { background: #ef4444; }
+
+        /* =========================================
+           PROGRESS TRACKER CARD
+        ========================================= */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
         }
 
-        .status-cancelled::before {
-            background: #c85454;
+        .progress-card {
+            padding: 18px 22px;
+            margin-bottom: 20px;
+        }
+
+        .stepper {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            position: relative;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .step-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        .step.is-done {
+            background: #f0fdf4;
+            border-color: #bbf7d0;
+            color: #166534;
+        }
+
+        .step.is-done .step-icon {
+            background: #22c55e;
+            color: #ffffff;
+        }
+
+        .step.is-active {
+            background: var(--brand-soft);
+            border-color: #bfd6e2;
+            color: var(--brand-dark);
+            font-weight: 600;
+        }
+
+        .step.is-active .step-icon {
+            background: var(--brand-primary);
+            color: #ffffff;
+            box-shadow: 0 0 0 4px rgba(49, 91, 114, 0.14);
+        }
+
+        .cancelled-banner {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .cancelled-banner i {
+            font-size: 18px;
+            color: #dc2626;
         }
 
         /* =========================================
-           ITEMS
+           TWO-COLUMN WORKSPACE GRID
         ========================================= */
-
-        .items {
-            padding: 22px;
+        .order-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr);
+            gap: 20px;
+            align-items: start;
         }
 
-        .section-heading {
+        .card-header {
+            padding: 18px 22px;
+            border-bottom: 1px solid var(--border-subtle);
             display: flex;
             align-items: center;
-            gap: 8px;
-            margin-bottom: 12px;
+            justify-content: space-between;
+            gap: 12px;
         }
 
-        .section-heading-icon {
-            color: #315b72;
-            font-size: 14px;
+        .card-heading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
-        .items h3 {
+        .card-heading i {
+            font-size: 16px;
+            color: var(--brand-primary);
+        }
+
+        .card-heading h3 {
             margin: 0;
-            font-size: 14px;
+            font-size: 15px;
             font-weight: 600;
-            color: #34454d;
+            color: var(--text-main);
+        }
+
+        .count-pill {
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* =========================================
+           ORDER ITEMS
+        ========================================= */
+        .items-list {
+            padding: 6px 22px;
         }
 
         .item {
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             justify-content: space-between;
-            gap: 15px;
-            padding:
-                13px 0;
-            border-bottom:
-                1px solid #edf0f1;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border-subtle);
         }
 
-        .item:last-of-type {
+        .item:last-child {
             border-bottom: none;
         }
 
-        /* Item left side with image */
-
         .item-left {
             display: flex;
-            align-items: center;
-            gap: 12px;
+            align-items: flex-start;
+            gap: 14px;
             min-width: 0;
+            flex: 1;
+        }
+
+        .item-image,
+        .item-no-image {
+            width: 64px;
+            height: 64px;
+            flex-shrink: 0;
+            border-radius: 10px;
         }
 
         .item-image {
-            width: 58px;
-            height: 58px;
-            flex-shrink: 0;
-            border-radius: 8px;
             object-fit: cover;
             object-position: center;
-            border: 1px solid #e1e7ea;
-            background: #f5f7f8;
+            border: 1px solid var(--border-color);
+            background: var(--bg-subtle);
         }
 
         .item-no-image {
-            width: 58px;
-            height: 58px;
-            flex-shrink: 0;
-            border-radius: 8px;
-            background: #eef4f7;
-            color: #315b72;
+            background: var(--brand-soft);
+            color: var(--brand-primary);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 20px;
+            font-size: 22px;
+            border: 1px solid #d9e6ed;
+        }
+
+        .item-details {
+            min-width: 0;
+            flex: 1;
         }
 
         .item-name {
-            color: #3b4b53;
+            color: var(--text-main);
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.35;
+        }
+
+        .item-meta {
+            margin-top: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .qty-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 8px;
+            border-radius: 6px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .item-custom {
+            margin-top: 9px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .custom-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            color: #9a3412;
             font-size: 11px;
             font-weight: 600;
         }
 
-        .item-quantity {
+        .custom-note {
+            width: 100%;
             margin-top: 4px;
-            color: #8a969b;
-            font-size: 9px;
+            padding: 8px 10px;
+            border-left: 3px solid #f59e0b;
+            border-radius: 6px;
+            background: #fffbeb;
+            color: #78350f;
+            font-size: 12px;
+            line-height: 1.4;
+            display: flex;
+            align-items: flex-start;
+            gap: 7px;
+        }
+
+        .custom-note i {
+            margin-top: 2px;
+            color: #d97706;
+            flex-shrink: 0;
         }
 
         .item-price {
-            color: #315b72;
-            font-size: 11px;
-            font-weight: 600;
+            color: var(--text-main);
+            font-size: 15px;
+            font-weight: 700;
             white-space: nowrap;
+            padding-top: 2px;
         }
-        .item-custom {
-        margin-top: 6px;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 5px;
-    }
 
-    .custom-tag {
-        padding: 3px 8px;
-        border-radius: 12px;
-        background: #fff4df;
-        color: #a36b13;
-        font-size: 10px;
-        font-weight: 600;
-    }
-
-    .custom-note {
-        width: 100%;
-        margin-top: 3px;
-        padding: 6px 8px;
-        border-left: 3px solid #d99524;
-        border-radius: 4px;
-        background: #fffaf0;
-        color: #6b5a3a;
-        font-size: 10px;
-    }
+        .empty-items {
+            padding: 32px 16px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
 
         /* =========================================
-           TOTAL
+           TOTAL FOOTER
         ========================================= */
-
-        .total {
+        .order-total-bar {
+            padding: 18px 22px;
+            background: var(--bg-subtle);
+            border-top: 1px solid var(--border-color);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-top: 12px;
-            padding-top: 16px;
-            border-top:
-                1px solid #dfe5e8;
-            color: #34454d;
-            font-size: 13px;
+        }
+
+        .total-label {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .total-label span:first-child {
+            font-size: 14px;
             font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .total-label span:last-child {
+            font-size: 12px;
+            color: var(--text-muted);
         }
 
         .total-amount {
-            color: #315b72;
-            font-size: 16px;
+            color: var(--brand-dark);
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
         }
 
         /* =========================================
-           STATUS SECTION
+           RIGHT SIDEBAR CARDS
         ========================================= */
-
-        .status-section {
-            margin:
-                0 22px 22px;
-            padding: 18px;
-            background: #f8fafb;
-            border:
-                1px solid #e2e8eb;
-            border-radius: 8px;
+        .side-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            position: sticky;
+            top: 86px;
         }
 
-        .status-section h3 {
-            margin: 0 0 13px;
-            color: #34454d;
+        .info-list {
+            padding: 16px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 11px 13px;
+            border-radius: var(--radius-sm);
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .info-row-left {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .info-row-left i {
+            color: var(--brand-primary);
+            font-size: 14px;
+        }
+
+        .info-row-value {
+            color: var(--text-main);
             font-size: 13px;
             font-weight: 600;
+            text-align: right;
         }
 
-        .status-section select {
-            width: 100%;
-            height: 40px;
-            padding:
-                0 11px;
-            border:
-                1px solid #d4dee2;
+        .table-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 10px;
             border-radius: 6px;
-            background: #ffffff;
-            color: #45555d;
-            font-family: inherit;
-            font-size: 10px;
-            outline: none;
+            background: var(--brand-soft);
+            color: var(--brand-dark);
+            font-weight: 700;
         }
 
-        .status-section select:focus {
-            border-color: #315b72;
-            box-shadow:
-                0 0 0 3px
-                rgba(49,91,114,0.08);
+        /* =========================================
+           STATUS UPDATE FORM
+        ========================================= */
+        .status-form-body {
+            padding: 18px 20px 20px;
+        }
+
+        .quick-status-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .quick-chip {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 11px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            text-align: left;
+        }
+
+        .quick-chip:hover {
+            border-color: var(--brand-primary);
+            background: var(--bg-subtle);
+        }
+
+        .quick-chip.is-selected {
+            border-color: var(--brand-primary);
+            background: var(--brand-soft);
+            color: var(--brand-dark);
+            box-shadow: 0 0 0 2px rgba(49, 91, 114, 0.12);
+        }
+
+        .quick-chip[data-value="cancelled"].is-selected {
+            border-color: #dc2626;
+            background: #fef2f2;
+            color: #991b1b;
+            box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.12);
+        }
+
+        .quick-chip-full {
+            grid-column: span 2;
+        }
+
+        .select-label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .select-wrap {
+            position: relative;
+        }
+
+        .status-select {
+            width: 100%;
+            height: 42px;
+            padding: 0 36px 0 12px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            background: var(--bg-card);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 500;
+            appearance: none;
+            outline: none;
+            cursor: pointer;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .status-select:focus {
+            border-color: var(--brand-primary);
+            box-shadow: 0 0 0 3px rgba(49, 91, 114, 0.12);
+        }
+
+        .select-chevron {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+            font-size: 13px;
         }
 
         .update-button {
-            margin-top: 12px;
+            margin-top: 14px;
             width: 100%;
-            height: 39px;
-            padding: 0;
+            height: 42px;
             border: none;
-            border-radius: 6px;
-            background: #315b72;
+            border-radius: var(--radius-sm);
+            background: var(--brand-primary);
             color: #ffffff;
             font-family: inherit;
-            font-size: 10px;
+            font-size: 13px;
             font-weight: 600;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 7px;
-            transition:
-                background 0.2s ease;
+            gap: 8px;
+            transition: background 0.18s ease, transform 0.15s ease;
         }
 
         .update-button:hover {
-            background: #25495d;
+            background: var(--brand-primary-hover);
+            transform: translateY(-1px);
         }
 
-        .update-button i {
-            font-size: 12px;
+        .update-button:active {
+            transform: translateY(0);
         }
 
         /* =========================================
-           MOBILE
+           RESPONSIVE
         ========================================= */
+        @media (max-width: 1024px) {
+            .order-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .side-stack {
+                position: static;
+            }
+
+            .stepper {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
 
         @media (max-width: 800px) {
-
             .sidebar {
                 display: none;
             }
@@ -705,114 +813,77 @@
             .main {
                 width: 100%;
                 margin-left: 0;
-                padding:
-                    0 12px 25px;
+                padding: 0 14px 32px;
             }
 
             .mobile-header {
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
-                margin:
-                    0 -12px;
-                padding:
-                    10px 13px;
-                background: #17384d;
+                margin: 0 -14px;
+                padding: 12px 14px;
+                background: var(--brand-dark);
                 color: #ffffff;
             }
 
             .mobile-brand {
                 display: flex;
                 align-items: center;
-                gap: 8px;
-                font-size: 13px;
+                gap: 9px;
+                font-size: 14px;
                 font-weight: 600;
             }
 
             .mobile-brand-icon {
-                width: 29px;
-                height: 29px;
-                border-radius: 6px;
+                width: 30px;
+                height: 30px;
+                border-radius: 7px;
                 background: #ffffff;
-                color: #17384d;
+                color: var(--brand-dark);
                 display: flex;
                 align-items: center;
                 justify-content: center;
             }
 
             .mobile-back {
-                color: #ffffff;
-                font-size: 10px;
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                color: #e2e8f0;
+                font-size: 12px;
+                font-weight: 500;
             }
 
             .top-header {
-                height: 52px;
-                margin:
-                    0 -12px 18px;
-                padding:
-                    0 13px;
+                height: 54px;
+                margin: 0 -14px 18px;
+                padding: 0 14px;
+                position: static;
             }
 
-            .header-title h2 {
-                font-size: 15px;
+            .page-title h1 {
+                font-size: 20px;
             }
 
-            .header-right {
-                font-size: 9px;
+            .items-list,
+            .card-header,
+            .order-total-bar {
+                padding-left: 16px;
+                padding-right: 16px;
             }
-
-            .page-header {
-                align-items: flex-start;
-            }
-
-            .page-title h3 {
-                font-size: 18px;
-            }
-
-            .order-header {
-                padding: 18px 16px;
-            }
-
-            .order-title-row {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-
-            .order-info {
-                grid-template-columns: 1fr;
-            }
-
-            .items {
-                padding: 18px 16px;
-            }
-
-            .status-section {
-                margin:
-                    0 16px 16px;
-                padding: 16px;
-            }
-
         }
 
         @media (max-width: 480px) {
-
-            .back-button {
-                min-height: 33px;
-                padding:
-                    0 9px;
-                font-size: 9px;
+            .stepper {
+                grid-template-columns: 1fr;
             }
 
-            .order-header h2 {
-                font-size: 17px;
+            .header-actions {
+                width: 100%;
             }
 
-            .item {
-                align-items: flex-start;
-            }
-
-            .item-price {
-                padding-top: 2px;
+            .header-actions .btn {
+                flex: 1;
             }
 
             .item-image,
@@ -820,631 +891,365 @@
                 width: 52px;
                 height: 52px;
             }
-
-            .item-left {
-                gap: 9px;
-            }
-
         }
 
+        @media print {
+            .sidebar,
+            .mobile-header,
+            .top-header,
+            .header-actions,
+            .status-card {
+                display: none !important;
+            }
+
+            .main {
+                width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+
+            .card {
+                box-shadow: none;
+            }
+        }
     </style>
-
 </head>
-
 
 <body>
 
-
-<!-- =========================================
-     SIDEBAR
-========================================= -->
-
-<aside class="sidebar">
-
-    <div class="brand">
-
-        <div class="brand-content">
-
-            <div class="brand-icon">
-                <i class="bi bi-cup-hot-fill"></i>
-            </div>
-
-            <div class="brand-text">
-
-                <h1>
-                    Cafe Admin
-                </h1>
-
-                <p>
-                    Administration Panel
-                </p>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <div class="nav-title">
-        Main
-    </div>
-
-
-    <a
-        href="{% url 'admin_dashboard' %}"
-        class="nav-link"
-    >
-
-        <span class="nav-icon">
-            <i class="bi bi-grid-1x2-fill"></i>
-        </span>
-
-        Dashboard
-
-    </a>
-
-
-    <a
-        href="{% url 'admin_orders' %}"
-        class="nav-link active"
-    >
-
-        <span class="nav-icon">
-            <i class="bi bi-receipt"></i>
-        </span>
-
-        Orders
-
-    </a>
-
-
-    <div class="nav-title">
-        Management
-    </div>
-
-
-    <a
-        href="{% url 'admin_menu' %}"
-        class="nav-link"
-    >
-
-        <span class="nav-icon">
-            <i class="bi bi-menu-button-wide"></i>
-        </span>
-
-        Menu
-
-    </a>
-
-
-    <a
-        href="{% url 'admin_categories' %}"
-        class="nav-link"
-    >
-
-        <span class="nav-icon">
-            <i class="bi bi-folder2-open"></i>
-        </span>
-
-        Categories
-
-    </a>
-
-
-    <a
-        href="{% url 'admin_tables' %}"
-        class="nav-link"
-    >
-
-        <span class="nav-icon">
-            <i class="bi bi-grid-3x3-gap"></i>
-        </span>
-
-        Tables
-
-    </a>
-
-
-    <a
-        href="{% url 'admin_qr_codes' %}"
-        class="nav-link"
-    >
-
-        <span class="nav-icon">
-            <i class="bi bi-qr-code"></i>
-        </span>
-
-        QR Codes
-
-    </a>
-
-
-    <div class="logout">
-
-        <a
-            href="{% url 'admin_logout' %}"
-            class="nav-link"
-        >
-
-            <span class="nav-icon">
-                <i class="bi bi-box-arrow-right"></i>
-            </span>
-
-            Logout
-
-        </a>
-
-    </div>
-
-</aside>
-
-
-<!-- =========================================
-     MAIN
-========================================= -->
+{% include "cafeapp/partials/sidebar.html" %}
 
 <main class="main">
 
-
     <!-- MOBILE HEADER -->
-
     <div class="mobile-header">
-
         <div class="mobile-brand">
-
             <div class="mobile-brand-icon">
                 <i class="bi bi-cup-hot-fill"></i>
             </div>
-
             Cafe Admin
-
         </div>
-
-
-        <a
-            href="{% url 'admin_orders' %}"
-            class="mobile-back"
-        >
-
+        <a href="{% url 'admin_orders' %}" class="mobile-back">
             <i class="bi bi-arrow-left"></i>
             Orders
-
         </a>
-
     </div>
 
-
     <!-- TOP HEADER -->
-
     <header class="top-header">
-
         <div class="header-title">
-
             <div class="header-icon">
                 <i class="bi bi-receipt"></i>
             </div>
-
-            <h2>
-                Order Details
-            </h2>
-
+            <h2>Order Management</h2>
         </div>
-
 
         <div class="header-right">
-
             <span class="online-dot"></span>
-
-            Online
-
-            <span>
-                •
-            </span>
-
-            Cafe Admin
-
+            <span>Online</span>
+            <span>&bull;</span>
+            <span>Cafe Admin</span>
         </div>
-
     </header>
 
-
     <!-- PAGE CONTENT -->
-
     <div class="page-container">
 
-
         <!-- PAGE HEADER -->
-
         <div class="page-header">
-
             <div class="page-title">
-                <h3>Order #{{ order.id }}</h3>
-                <p>View order information and update its status.</p>
+                <div class="breadcrumb">
+                    <a href="{% url 'admin_orders' %}">Orders</a>
+                    <i class="bi bi-chevron-right"></i>
+                    <span>Order #{{ order.id }}</span>
+                </div>
+
+                <div class="page-title-row">
+                    <h1 class="tabular">Order #{{ order.id }}</h1>
+
+                    {% if order.status == "pending" %}
+                        <span class="status-badge status-pending">Pending</span>
+                    {% elif order.status == "preparing" %}
+                        <span class="status-badge status-preparing">Preparing</span>
+                    {% elif order.status == "ready" %}
+                        <span class="status-badge status-ready">Ready</span>
+                    {% elif order.status == "completed" %}
+                        <span class="status-badge status-completed">Completed</span>
+                    {% elif order.status == "cancelled" %}
+                        <span class="status-badge status-cancelled">Cancelled</span>
+                    {% endif %}
+                </div>
+
+                <p class="tabular">Placed on {{ order.order_time|date:"d M Y, h:i A" }} &middot; Table {{ order.table.table_number }}</p>
             </div>
 
             <div class="header-actions">
-
-                {% if order.status != "cancelled" %}
-                <a
-                    href="{% url 'admin_order_bill' order.id %}"
-                    target="_blank"
-                    class="bill-button"
-                >
-                    <i class="bi bi-printer"></i>
-                    Generate Bill
-                </a>
-                {% endif %}
-
-                <a href="{% url 'admin_orders' %}" class="back-button">
+                <a href="{% url 'admin_orders' %}" class="btn btn-secondary">
                     <i class="bi bi-arrow-left"></i>
                     Back to Orders
                 </a>
 
+                {% if order.status != "cancelled" %}
+                <a href="{% url 'admin_order_bill' order.id %}" target="_blank" class="btn btn-primary">
+                    <i class="bi bi-printer"></i>
+                    Generate Bill
+                </a>
+                {% endif %}
             </div>
-
         </div>
 
-
-        <!-- ORDER CARD -->
-
-        <div class="order-card">
-
-
-            <!-- ORDER HEADER -->
-
-            <div class="order-header">
-
-                <div class="order-title-row">
-
-                    <div class="order-number">
-
-                        <div class="order-icon">
-                            <i class="bi bi-receipt-cutoff"></i>
+        <!-- ORDER PROGRESS -->
+        <div class="card progress-card">
+            {% if order.status == "cancelled" %}
+                <div class="cancelled-banner">
+                    <i class="bi bi-x-circle-fill"></i>
+                    <div>
+                        <strong>Order Cancelled</strong> &mdash; This order has been cancelled and billing is disabled.
+                    </div>
+                </div>
+            {% else %}
+                <div class="stepper">
+                    <div class="step {% if order.status == 'pending' %}is-active{% elif order.status == 'preparing' or order.status == 'ready' or order.status == 'completed' %}is-done{% endif %}">
+                        <div class="step-icon">
+                            <i class="bi bi-clock"></i>
                         </div>
-
-                        <h2>
-                            Order #{{ order.id }}
-                        </h2>
-
+                        <span>Pending</span>
                     </div>
 
+                    <div class="step {% if order.status == 'preparing' %}is-active{% elif order.status == 'ready' or order.status == 'completed' %}is-done{% endif %}">
+                        <div class="step-icon">
+                            <i class="bi bi-fire"></i>
+                        </div>
+                        <span>Preparing</span>
+                    </div>
 
-                    {% if order.status == "pending" %}
+                    <div class="step {% if order.status == 'ready' %}is-active{% elif order.status == 'completed' %}is-done{% endif %}">
+                        <div class="step-icon">
+                            <i class="bi bi-bell"></i>
+                        </div>
+                        <span>Ready</span>
+                    </div>
 
-                        <span class="status-badge status-pending">
-                            Pending
-                        </span>
+                    <div class="step {% if order.status == 'completed' %}is-done{% endif %}">
+                        <div class="step-icon">
+                            <i class="bi bi-check-lg"></i>
+                        </div>
+                        <span>Completed</span>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
 
-                    {% elif order.status == "preparing" %}
+        <!-- MAIN WORKSPACE GRID -->
+        <div class="order-grid">
 
-                        <span class="status-badge status-preparing">
-                            Preparing
-                        </span>
-
-                    {% elif order.status == "ready" %}
-
-                        <span class="status-badge status-ready">
-                            Ready
-                        </span>
-
-                    {% elif order.status == "completed" %}
-
-                        <span class="status-badge status-completed">
-                            Completed
-                        </span>
-
-                    {% elif order.status == "cancelled" %}
-
-                        <span class="status-badge status-cancelled">
-                            Cancelled
-                        </span>
-
-                    {% endif %}
-
+            <!-- LEFT: ITEMS CARD -->
+            <section class="card">
+                <div class="card-header">
+                    <div class="card-heading">
+                        <i class="bi bi-basket3"></i>
+                        <h3>Order Items</h3>
+                    </div>
+                    <span class="count-pill tabular">{{ order.items.all|length }} item{{ order.items.all|length|pluralize }}</span>
                 </div>
 
+                <div class="items-list">
+                    {% for item in order.items.all %}
+                        <div class="item">
+                            <div class="item-left">
+                                {% if item.menu_item.image %}
+                                    <img src="{{ item.menu_item.image.url }}" alt="{{ item.menu_item.name }}" class="item-image">
+                                {% else %}
+                                    <div class="item-no-image">
+                                        <i class="bi bi-cup-hot"></i>
+                                    </div>
+                                {% endif %}
 
-                <!-- ORDER INFORMATION -->
+                                <div class="item-details">
+                                    <div class="item-name">{{ item.menu_item.name }}</div>
 
-                <div class="order-info">
-
-
-                    <div class="info-box">
-
-                        <div class="info-label">
-                            Table
-                        </div>
-
-                        <div class="info-value">
-
-                            Table
-
-                            <strong>
-                                {{ order.table.table_number }}
-                            </strong>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="info-box">
-
-                        <div class="info-label">
-                            Order Time
-                        </div>
-
-                        <div class="info-value">
-
-                            {{ order.order_time|date:"d M Y, h:i A" }}
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="info-box">
-
-                        <div class="info-label">
-                            Current Status
-                        </div>
-
-                        <div class="info-value">
-
-                            {{ order.get_status_display }}
-
-                        </div>
-
-                    </div>
-
-
-                </div>
-
-            </div>
-
-
-            <!-- ORDER ITEMS -->
-
-            <div class="items">
-
-
-                <div class="section-heading">
-
-                    <i class="bi bi-basket3 section-heading-icon"></i>
-
-                    <h3>
-                        Order Items
-                    </h3>
-
-                </div>
-
-
-                {% for item in order.items.all %}
-
-                    <div class="item">
-
-
-                        <!-- ITEM IMAGE + DETAILS -->
-
-                        <div class="item-left">
-
-
-                            {% if item.menu_item.image %}
-
-                                <img
-                                    src="{{ item.menu_item.image.url }}"
-                                    alt="{{ item.menu_item.name }}"
-                                    class="item-image"
-                                >
-
-                            {% else %}
-
-                                <div class="item-no-image">
-
-                                    <i class="bi bi-image"></i>
-
-                                </div>
-
-                            {% endif %}
-
-
-                            <div>
-
-                                <div class="item-name">
-
-                                    {{ item.menu_item.name }}
-
-                                </div>
-
-
-                                <div class="item-quantity">
-
-                                    Quantity:
-                                    {{ item.quantity }}
-
-                                </div>
-                                <div class="item-quantity">
-                                        Quantity: {{ item.quantity }}
+                                    <div class="item-meta">
+                                        <span class="qty-pill tabular">Qty: {{ item.quantity }}</span>
                                     </div>
 
                                     {% if item.customization %}
-                                    <div class="item-custom">
-                                        {% if item.customization.size %}
-                                            <span class="custom-tag">Size: {{ item.customization.size }}</span>
-                                        {% endif %}
-                                        {% if item.customization.extra_cheese %}
-                                            <span class="custom-tag">Extra cheese</span>
-                                        {% endif %}
-                                        {% if item.customization.toppings %}
-                                            <span class="custom-tag">Toppings: {{ item.customization.toppings|join:", " }}</span>
-                                        {% endif %}
-                                        {% if item.customization.spicy %}
-                                            <span class="custom-tag">Spice: {{ item.customization.spicy }}</span>
-                                        {% endif %}
-                                        {% if item.customization.sugar %}
-                                            <span class="custom-tag">Sugar: {{ item.customization.sugar }}</span>
-                                        {% endif %}
-                                        {% if item.customization.extra_milk %}
-                                            <span class="custom-tag">Extra milk</span>
-                                        {% endif %}
-                                        {% if item.customization.notes %}
-                                            <div class="custom-note">
-                                                <i class="bi bi-chat-left-text"></i>
-                                                {{ item.customization.notes }}
-                                            </div>
-                                        {% endif %}
-                                    </div>
+                                        <div class="item-custom">
+                                            {% if item.customization.size %}
+                                                <span class="custom-tag">Size: {{ item.customization.size }}</span>
+                                            {% endif %}
+                                            {% if item.customization.extra_cheese %}
+                                                <span class="custom-tag">Extra cheese</span>
+                                            {% endif %}
+                                            {% if item.customization.toppings %}
+                                                <span class="custom-tag">Toppings: {{ item.customization.toppings|join:", " }}</span>
+                                            {% endif %}
+                                            {% if item.customization.spicy %}
+                                                <span class="custom-tag">Spice: {{ item.customization.spicy }}</span>
+                                            {% endif %}
+                                            {% if item.customization.sugar %}
+                                                <span class="custom-tag">Sugar: {{ item.customization.sugar }}</span>
+                                            {% endif %}
+                                            {% if item.customization.extra_milk %}
+                                                <span class="custom-tag">Extra milk</span>
+                                            {% endif %}
+                                            {% if item.customization.notes %}
+                                                <div class="custom-note">
+                                                    <i class="bi bi-chat-left-text"></i>
+                                                    <span>{{ item.customization.notes }}</span>
+                                                </div>
+                                            {% endif %}
+                                        </div>
                                     {% endif %}
-
+                                </div>
                             </div>
 
-
+                            <div class="item-price tabular">
+                                ₹{{ item.subtotal }}
+                            </div>
                         </div>
-
-
-                        <!-- ITEM SUBTOTAL -->
-
-                        <div class="item-price">
-
-                            ₹{{ item.subtotal }}
-
+                    {% empty %}
+                        <div class="empty-items">
+                            No items found in this order.
                         </div>
-
-
-                    </div>
-
-                {% endfor %}
-
-
-                <!-- TOTAL -->
-
-                <div class="total">
-
-                    <span>
-                        Total
-                    </span>
-
-                    <span class="total-amount">
-
-                        ₹{{ order.total_amount }}
-
-                    </span>
-
+                    {% endfor %}
                 </div>
 
+                <div class="order-total-bar">
+                    <div class="total-label">
+                        <span>Total Amount</span>
+                        <span>Inclusive of all order items</span>
+                    </div>
+                    <span class="total-amount tabular">₹{{ order.total_amount }}</span>
+                </div>
+            </section>
 
-            </div>
+            <!-- RIGHT: DETAILS & STATUS CONTROL -->
+            <aside class="side-stack">
 
+                <!-- ORDER INFO CARD -->
+                <section class="card">
+                    <div class="card-header">
+                        <div class="card-heading">
+                            <i class="bi bi-info-circle"></i>
+                            <h3>Order Information</h3>
+                        </div>
+                    </div>
 
-            <!-- STATUS UPDATE -->
+                    <div class="info-list">
+                        <div class="info-row">
+                            <div class="info-row-left">
+                                <i class="bi bi-grid-1x2"></i>
+                                <span>Table</span>
+                            </div>
+                            <div class="info-row-value">
+                                <span class="table-pill tabular">Table {{ order.table.table_number }}</span>
+                            </div>
+                        </div>
 
-            <div class="status-section">
+                        <div class="info-row">
+                            <div class="info-row-left">
+                                <i class="bi bi-calendar-event"></i>
+                                <span>Order Time</span>
+                            </div>
+                            <div class="info-row-value tabular">
+                                {{ order.order_time|date:"d M Y, h:i A" }}
+                            </div>
+                        </div>
 
+                        <div class="info-row">
+                            <div class="info-row-left">
+                                <i class="bi bi-activity"></i>
+                                <span>Current Status</span>
+                            </div>
+                            <div class="info-row-value">
+                                {{ order.get_status_display }}
+                            </div>
+                        </div>
+                    </div>
+                </section>
 
-                <h3>
-                    Update Order Status
-                </h3>
+                <!-- STATUS UPDATE CARD -->
+                <section class="card status-card">
+                    <div class="card-header">
+                        <div class="card-heading">
+                            <i class="bi bi-arrow-repeat"></i>
+                            <h3>Update Order Status</h3>
+                        </div>
+                    </div>
 
+                    <div class="status-form-body">
+                        <form method="POST">
+                            {% csrf_token %}
 
-                <form method="POST">
+                            <div class="quick-status-grid" id="quickStatusGrid">
+                                <button type="button" class="quick-chip {% if order.status == 'pending' %}is-selected{% endif %}" data-value="pending">
+                                    <i class="bi bi-clock"></i> Pending
+                                </button>
+                                <button type="button" class="quick-chip {% if order.status == 'preparing' %}is-selected{% endif %}" data-value="preparing">
+                                    <i class="bi bi-fire"></i> Preparing
+                                </button>
+                                <button type="button" class="quick-chip {% if order.status == 'ready' %}is-selected{% endif %}" data-value="ready">
+                                    <i class="bi bi-bell"></i> Ready
+                                </button>
+                                <button type="button" class="quick-chip {% if order.status == 'completed' %}is-selected{% endif %}" data-value="completed">
+                                    <i class="bi bi-check-circle"></i> Completed
+                                </button>
+                                <button type="button" class="quick-chip quick-chip-full {% if order.status == 'cancelled' %}is-selected{% endif %}" data-value="cancelled">
+                                    <i class="bi bi-x-circle"></i> Cancelled
+                                </button>
+                            </div>
 
-                    {% csrf_token %}
+                            <label for="statusSelect" class="select-label">Selected Status</label>
+                            <div class="select-wrap">
+                                <select name="status" id="statusSelect" class="status-select">
+                                    <option value="pending" {% if order.status == "pending" %}selected{% endif %}>Pending</option>
+                                    <option value="preparing" {% if order.status == "preparing" %}selected{% endif %}>Preparing</option>
+                                    <option value="ready" {% if order.status == "ready" %}selected{% endif %}>Ready</option>
+                                    <option value="completed" {% if order.status == "completed" %}selected{% endif %}>Completed</option>
+                                    <option value="cancelled" {% if order.status == "cancelled" %}selected{% endif %}>Cancelled</option>
+                                </select>
+                                <i class="bi bi-chevron-down select-chevron"></i>
+                            </div>
 
+                            <button type="submit" class="update-button">
+                                <i class="bi bi-check-lg"></i>
+                                Update Status
+                            </button>
+                        </form>
+                    </div>
+                </section>
 
-                    <select name="status">
-
-
-                        <option
-                            value="pending"
-                            {% if order.status == "pending" %}
-                                selected
-                            {% endif %}
-                        >
-
-                            Pending
-
-                        </option>
-
-
-                        <option
-                            value="preparing"
-                            {% if order.status == "preparing" %}
-                                selected
-                            {% endif %}
-                        >
-
-                            Preparing
-
-                        </option>
-
-
-                        <option
-                            value="ready"
-                            {% if order.status == "ready" %}
-                                selected
-                            {% endif %}
-                        >
-
-                            Ready
-
-                        </option>
-
-
-                        <option
-                            value="completed"
-                            {% if order.status == "completed" %}
-                                selected
-                            {% endif %}
-                        >
-
-                            Completed
-
-                        </option>
-
-
-                        <option
-                            value="cancelled"
-                            {% if order.status == "cancelled" %}
-                                selected
-                            {% endif %}
-                        >
-
-                            Cancelled
-
-                        </option>
-
-
-                    </select>
-
-
-                    <button
-                        type="submit"
-                        class="update-button"
-                    >
-
-                        <i class="bi bi-check-lg"></i>
-
-                        Update Status
-
-                    </button>
-
-
-                </form>
-
-
-            </div>
-
+            </aside>
 
         </div>
-
-
     </div>
-
 
 </main>
 
+<script>
+    (function () {
+        const select = document.getElementById("statusSelect");
+        const chips = document.querySelectorAll("#quickStatusGrid .quick-chip");
+        if (!select || !chips.length) return;
+
+        function syncChips(value) {
+            chips.forEach((chip) => {
+                chip.classList.toggle("is-selected", chip.dataset.value === value);
+            });
+        }
+
+        chips.forEach((chip) => {
+            chip.addEventListener("click", () => {
+                select.value = chip.dataset.value;
+                syncChips(select.value);
+            });
+        });
+
+        select.addEventListener("change", () => {
+            syncChips(select.value);
+        });
+    })();
+</script>
 
 </body>
-
 </html>
