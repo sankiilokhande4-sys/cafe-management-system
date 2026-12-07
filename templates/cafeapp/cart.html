@@ -1,1335 +1,1474 @@
 {% load static %}
 {% load l10n %}
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#4fc3ee">
-<title>Your Cart | Creamy Creations</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#F4F6F5">
+    <title>Your Cart | One &amp; Only Food Mall</title>
 
-<style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{
-    --cream:#faf2e7;
-    --brown:#8b451b;
-    --dark:#49301f;
-    --muted:#98765d;
-    --border:#ead0b3;
-    --white:#fff;
-    --soft:#f2dfc7;
-    --green:#2e7d4f;
-    --red:#b63c26;
-}
-html,body{
-    margin:0;
-    width:100%;
-    min-height:100%;
-    overflow-x:clip;
-    font-family:Arial,Helvetica,sans-serif;
-    -webkit-font-smoothing:antialiased;
-}
-html{
-    background:#9acddc;
-    scroll-behavior:smooth;
-    -webkit-text-size-adjust:100%;
-}
-body{
-    background:transparent;
-    color:var(--dark);
-}
-button,input,select,textarea{font:inherit;touch-action:manipulation}
+    <style>
+        :root {
+            --ink: #14171A;
+            --muted: #5F6B73;
+            --brand: #5C3A24;
+            --brand-dark: #3F2616;
+            --brand-light: #F4ECE6;
+            --sky: #0EA5E9;
+            --sky-light: #38BDF8;
+            --sky-dark: #0284C7;
+            --green: #16A34A;
+            --red: #DC2626;
 
-/* BACKGROUND */
-.sky{
-    position:fixed;
-    inset:0;
-    z-index:-1;
-    overflow:hidden;
-    pointer-events:none;
-    background:linear-gradient(180deg,#e0e4e6 0%,#accfda 50%,#d9f2f4 100%);
-}
-.water{
-    position:absolute;
-    inset:-8%;
-    width:116%;
-    height:116%;
-    animation:drift 40s ease-in-out infinite alternate;
-}
-@keyframes drift{
-    to{transform:translate3d(-4%,-3%,0)}
-}
+            --bg: #F4F6F5;
+            --surface: #FFFFFF;
+            --border: rgba(20, 23, 26, .08);
+            --border-strong: rgba(20, 23, 26, .14);
 
-/* PAGE */
-.page{
-    width:calc(100% - 26px);
-    max-width:760px;
-    min-height:100vh;
-    margin:0 auto;
-    padding:0 14px calc(104px + env(safe-area-inset-bottom));
-}
+            --shadow-sm: 0 2px 8px rgba(15, 23, 42, .05);
+            --shadow-md: 0 8px 24px rgba(15, 23, 42, .08);
+        }
 
-/* HEADER */
-.header{
-    display:flex;
-    align-items:center;
-    gap:13px;
-    margin-top:calc(14px + env(safe-area-inset-top));
-    padding:16px 14px;
-    border:1px solid rgba(255,255,255,.75);
-    border-radius:18px;
-    background:rgba(255,255,255,.8);
-    box-shadow:0 4px 14px rgba(73,48,31,.06);
-}
-.back{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    flex-shrink:0;
-    width:42px;
-    height:42px;
-    border-radius:13px;
-    background:#f1dfca;
-    color:var(--brown);
-    text-decoration:none;
-    font-size:27px;
-}
-.header-content{flex:1;min-width:0}
-.header h1{
-    margin:0 0 8px;
-    color:var(--dark);
-    font-size:28px;
-    font-weight:800;
-    letter-spacing:-.7px;
-    display:flex;
-    align-items:center;
-    gap:8px;
-}
-.cart-emoji{
-    display:inline-block;
-    animation:cartDrive .9s ease both,cartRock 3.2s 1.4s ease-in-out infinite;
-    transform-origin:50% 80%;
-}
-@keyframes cartDrive{
-    0%{opacity:0;transform:translateX(-40px) rotate(-12deg)}
-    70%{transform:translateX(5px) rotate(4deg)}
-    100%{opacity:1;transform:none}
-}
-@keyframes cartRock{
-    0%,100%{transform:rotate(0)}
-    50%{transform:rotate(-9deg) translateX(-2px)}
-}
-.table-info{
-    display:flex;
-    flex-wrap:wrap;
-    align-items:center;
-    gap:8px;
-}
-.info-chip{
-    display:inline-flex;
-    align-items:center;
-    gap:6px;
-    padding:6px 12px;
-    border-radius:20px;
-    font-size:12px;
-    font-weight:700;
-    color:var(--dark);
-    background:rgba(255,255,255,.75);
-    border:1px solid rgba(138,75,28,.18);
-}
-.chip-dot{
-    width:7px;height:7px;border-radius:50%;
-    background:#25834d;
-    animation:dotBlink 1.8s infinite;
-}
-@keyframes dotBlink{
-    0%,100%{box-shadow:0 0 0 0 rgba(37,131,77,.5)}
-    50%{box-shadow:0 0 0 6px rgba(37,131,77,0)}
-}
-.chip-items{
-    background:linear-gradient(135deg,#8b5e3c,#4b2e1f);
-    color:#fff;
-    border-color:transparent;
-}
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
 
-/* CART CARD */
-.cart-item{
-    margin-top:14px;
-    padding:16px 14px;
-    border:1px solid rgba(255,255,255,.75);
-    border-radius:18px;
-    background:rgba(255,255,255,.84);
-    box-shadow:0 4px 14px rgba(73,48,31,.06);
-}
-.product-row{
-    display:grid;
-    grid-template-columns:108px minmax(0,1fr);
-    align-items:center;
-    gap:15px;
-}
-.product-image{
-    display:block;
-    width:108px;
-    height:112px;
-    padding:5px;
-    border:1px solid #f0e5d9;
-    border-radius:16px;
-    background:#fff;
-    object-fit:contain;
-}
-.product-details{min-width:0}
-.product-details h2{
-    margin:0 0 8px;
-    color:#21170f;
-    font-size:21px;
-    line-height:1.3;
-    overflow-wrap:anywhere;
-}
-.price{
-    margin-bottom:4px;
-    color:var(--green);
-    font-size:20px;
-    font-weight:800;
-}
-.price-note{
-    margin-bottom:8px;
-    color:var(--muted);
-    font-size:12px;
-    line-height:1.5;
-}
-.selected-options{
-    display:flex;
-    flex-wrap:wrap;
-    gap:5px;
-    margin-bottom:9px;
-    color:var(--muted);
-    font-size:12px;
-    line-height:1.4;
-}
-.selected-options>span{
-    padding:3px 8px;
-    border:1px solid #eedbc4;
-    border-radius:20px;
-    background:#fff9f1;
-    overflow-wrap:anywhere;
-}
-.pill-price{color:var(--green);font-weight:700}
+        html {
+            width: 100%;
+            min-height: 100%;
+            overflow-x: clip;
+            scroll-behavior: smooth;
+            background: var(--bg);
+        }
 
-/* QUANTITY */
-.quantity-line{
-    display:flex;
-    align-items:center;
-    flex-wrap:wrap;
-    gap:10px;
-}
-.quantity-control{
-    display:inline-flex;
-    align-items:center;
-    gap:12px;
-    min-height:39px;
-    padding:4px 9px;
-    border:1px solid #eedbc4;
-    border-radius:30px;
-    background:var(--soft);
-}
-.quantity-control form{margin:0}
-.quantity-control button{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    width:32px;
-    height:32px;
-    border:0;
-    background:transparent;
-    color:var(--brown);
-    font-size:22px;
-    font-weight:700;
-    cursor:pointer;
-}
-.quantity-control span{
-    min-width:12px;
-    color:var(--dark);
-    text-align:center;
-    font-size:17px;
-    font-weight:700;
-}
-.quantity-line>form{margin:0}
-.remove{
-    display:inline-flex;
-    align-items:center;
-    min-height:36px;
-    padding:0;
-    border:0;
-    background:transparent;
-    color:var(--red);
-    font-size:13px;
-    font-weight:600;
-    cursor:pointer;
-}
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100dvh;
+            overflow-x: clip;
+            color: var(--ink);
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+            background:
+                radial-gradient(120% 420px at 50% 0%, #E3F3F0 0%, rgba(227, 243, 240, 0) 70%),
+                var(--bg);
+            -webkit-font-smoothing: antialiased;
+        }
 
-/* CUSTOMIZATION */
-.custom-box{
-    margin-top:15px;
-    overflow:hidden;
-    border:1px solid #e9c9a5;
-    border-radius:15px;
-    background:#fff9f1;
-}
-.custom-toggle{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:12px;
-    width:100%;
-    min-height:55px;
-    padding:13px;
-    border:0;
-    background:transparent;
-    color:#21170f;
-    text-align:left;
-    font-size:15px;
-    font-weight:750;
-    cursor:pointer;
-}
-.custom-heading{flex:1;min-width:0;overflow-wrap:anywhere}
-.custom-icon{margin-right:6px;color:var(--brown)}
-.arrow{
-    flex-shrink:0;
-    color:var(--brown);
-    font-size:22px;
-    transition:transform .2s;
-}
-.custom-box.open .arrow{transform:rotate(180deg)}
-.custom-subtitle{
-    padding:0 13px 14px;
-    color:var(--muted);
-    font-size:12px;
-    line-height:1.5;
-}
-.custom-content{
-    display:none;
-    padding:1px 13px 15px;
-    border-top:1px solid #f0dfcb;
-}
-.custom-box.open .custom-content{display:block}
-.field{margin:16px 0}
-.field-title,.field>label:not(.option){
-    display:block;
-    margin-bottom:9px;
-    color:var(--dark);
-    font-size:13px;
-    font-weight:700;
-}
-.field-title small{
-    color:var(--muted);
-    font-size:11px;
-    font-weight:400;
-}
-.options{display:flex;flex-wrap:wrap;gap:8px}
-.option{
-    display:inline-flex;
-    align-items:center;
-    gap:7px;
-    min-height:38px;
-    max-width:100%;
-    padding:8px 10px;
-    border:1px solid var(--border);
-    border-radius:10px;
-    background:#fff;
-    color:var(--dark);
-    font-size:13px;
-    line-height:1.4;
-    cursor:pointer;
-}
-.option input{
-    flex-shrink:0;
-    margin:0;
-    accent-color:var(--brown);
-}
-.option:has(input:checked){
-    border-color:var(--brown);
-    background:#fff4e8;
-}
-.opt-price{
-    color:var(--green);
-    font-size:12px;
-    font-weight:700;
-    white-space:nowrap;
-}
-.field select,.field textarea{
-    display:block;
-    width:100%;
-    max-width:100%;
-    min-height:44px;
-    padding:11px 12px;
-    border:1px solid var(--border);
-    border-radius:10px;
-    outline:none;
-    background:#fff;
-    color:var(--dark);
-    font-size:14px;
-}
-.field select:focus,.field textarea:focus{
-    border-color:var(--brown);
-    box-shadow:0 0 0 3px rgba(139,69,27,.08);
-}
-.field textarea{min-height:76px;resize:vertical}
+        h1, h2, h3, p { margin: 0; }
+        button, input, select, textarea { font: inherit; }
+        button, a, input, select { touch-action: manipulation; }
+        a { color: inherit; text-decoration: none; }
+        button { border: 0; background: none; padding: 0; cursor: pointer; }
 
-/* LIVE PRICE */
-.live-price{
-    margin:16px 0;
-    padding:12px 14px;
-    border:1px dashed #e0bf98;
-    border-radius:12px;
-    background:#fff;
-}
-.live-row{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:10px;
-    padding:4px 0;
-    color:var(--muted);
-    font-size:13px;
-}
-.live-row strong{color:var(--green)}
-.live-row.total{
-    margin-top:5px;
-    padding-top:8px;
-    border-top:1px solid #f0dfcb;
-    color:var(--dark);
-    font-size:15px;
-    font-weight:700;
-}
-.live-row.total strong{font-size:17px}
+        :focus-visible {
+            outline: 2px solid var(--sky);
+            outline-offset: 2px;
+        }
 
-/* SAVE */
-.save-status{
-    min-height:20px;
-    margin-top:8px;
-    color:var(--muted);
-    text-align:right;
-    font-size:12px;
-}
-.save-btn{
-    display:block;
-    width:100%;
-    min-height:44px;
-    padding:11px;
-    border:0;
-    border-radius:12px;
-    background:linear-gradient(135deg,#8b5e3c,#4b2e1f);
-    color:white;
-    font-weight:700;
-    cursor:pointer;
-}
-.save-btn:active{transform:scale(.98)}
+        .page {
+            width: 100%;
+            max-width: 480px;
+            min-height: 100dvh;
+            margin: 0 auto;
+            padding: 0 16px calc(118px + env(safe-area-inset-bottom));
+        }
 
-/* SUMMARY */
-.summary{
-    margin-top:18px;
-    padding:21px 16px 16px;
-    border:1px solid var(--border);
-    border-radius:17px;
-    background:#fff;
-    box-shadow:0 5px 18px rgba(73,48,31,.045);
-}
-.summary h2{
-    margin:0 0 20px;
-    color:var(--dark);
-    font-size:21px;
-}
-.summary-row{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:12px;
-    margin-bottom:17px;
-    font-size:15px;
-}
-.summary-row .label{color:var(--muted)}
-.summary-row strong{color:#21170f;text-align:right}
-.summary-divider{
-    margin:0 0 18px;
-    border:0;
-    border-top:1px solid var(--border);
-}
-.summary-row.total{
-    margin-bottom:17px;
-    font-size:21px;
-    font-weight:800;
-}
-.summary-row.total strong{
-    color:var(--green);
-    font-size:22px;
-    white-space:nowrap;
-}
-.place-btn{
-    display:block;
-    width:100%;
-    min-height:56px;
-    padding:14px 10px;
-    border:0;
-    border-radius:15px;
-    background:linear-gradient(135deg,#0f9a82,#1286a8 55%,#126f9c);
-    color:white;
-    text-align:center;
-    font-size:17px;
-    font-weight:750;
-    cursor:pointer;
-    box-shadow:0 8px 20px rgba(18,111,156,.25);
-}
-.place-btn:active{transform:scale(.97)}
-.place-btn:disabled{opacity:.65;cursor:not-allowed}
+        @media (min-width: 600px) {
+            body {
+                max-width: 480px;
+                margin: 0 auto;
+                box-shadow: 0 0 0 1px var(--border), 0 20px 60px rgba(15, 23, 42, .08);
+            }
+        }
 
-/* EMPTY */
-.empty-cart{
-    margin-top:16px;
-    padding:40px 15px;
-    border:1px solid rgba(255,255,255,.75);
-    border-radius:18px;
-    background:rgba(255,255,255,.85);
-    text-align:center;
-}
-.empty-cart h2{color:var(--dark)}
-.empty-cart p{color:var(--muted);line-height:1.6}
-.empty-btn{
-    display:inline-block;
-    margin-top:12px;
-    padding:12px 20px;
-    border-radius:12px;
-    background:var(--brown);
-    color:white;
-    text-decoration:none;
-    font-weight:700;
-}
+        /* ---------- STICKY HEADER ---------- */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 25;
+            margin: 0 -16px 14px;
+            padding: calc(14px + env(safe-area-inset-top)) 16px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: rgba(244, 246, 245, .88);
+            -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+        }
 
-/* BOTTOM NAV */
-.navbar{
-    position:fixed;
-    left:12px;
-    right:12px;
-    bottom:calc(12px + env(safe-area-inset-bottom,0px));
-    z-index:50;
-    display:flex;
-    justify-content:space-around;
-    padding:8px;
-    border-radius:26px;
-    background:linear-gradient(145deg,rgba(255,255,255,.85),rgba(235,255,250,.65));
-    border:1px solid rgba(0,0,0,.12);
-    box-shadow:0 8px 24px rgba(0,0,0,.08);
-    backdrop-filter:blur(14px) saturate(150%);
-}
-.nav-item{
-    flex:1;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:3px;
-    padding:8px 4px;
-    border-radius:18px;
-    color:#666;
-    text-decoration:none;
-    font-size:11px;
-    font-weight:650;
-}
-.nav-item.active{
-    color:#111;
-    background:rgba(255,255,255,.75);
-}
-.nav-item svg{
-    width:22px;height:22px;
-    fill:none;stroke:currentColor;
-    stroke-width:1.7;
-    stroke-linecap:round;
-    stroke-linejoin:round;
-}
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
 
-/* RESPONSIVE */
-@media(min-width:600px){
-    .navbar{max-width:456px;margin:0 auto}
-}
-@media(max-width:600px){
-    .page{padding-right:10px;padding-left:10px}
-}
-@media(max-width:380px){
-    .page{width:calc(100% - 20px);padding-right:8px;padding-left:8px}
-    .header{gap:10px;padding:13px 10px}
-    .back{width:36px;height:38px;font-size:24px}
-    .header h1{font-size:23px}
-    .product-row{grid-template-columns:88px minmax(0,1fr);gap:11px}
-    .product-image{width:88px;height:96px;border-radius:13px}
-    .product-details h2{font-size:18px}
-    .price{font-size:18px}
-    .quantity-line{gap:7px}
-    .quantity-control{gap:9px;padding:4px 7px}
-    .remove{font-size:12px}
-    .custom-toggle{font-size:14px;padding:12px}
-    .summary{padding:18px 12px 14px}
-    .summary h2{font-size:19px}
-    .summary-row{font-size:14px}
-    .summary-row.total{font-size:19px}
-    .summary-row.total strong{font-size:19px}
-    .place-btn{min-height:53px;font-size:15px}
-}
-@media(prefers-reduced-motion:reduce){
-    *,*::before,*::after{
-        animation:none!important;
-        transition:none!important;
-        scroll-behavior:auto!important;
-    }
-}
-</style>
+        .back {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 40px;
+            height: 40px;
+            border-radius: 14px;
+            background: var(--surface);
+            border: 1px solid var(--border-strong);
+            box-shadow: var(--shadow-sm);
+            color: var(--ink);
+            transition: transform .12s, background .15s;
+        }
+
+        .back:active { transform: scale(.94); }
+
+        .header-content {
+            min-width: 0;
+        }
+
+        .header h1 {
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -.3px;
+            line-height: 1.2;
+        }
+
+        .header-sub {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .table-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+            background: var(--surface);
+            border: 1px solid var(--border-strong);
+            box-shadow: var(--shadow-sm);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 7px 11px;
+            border-radius: 999px;
+        }
+
+        .table-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 0 3px rgba(22, 163, 74, .18);
+        }
+
+        /* ---------- SECTION LABEL ---------- */
+        .section-label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 750;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            color: var(--muted);
+            margin: 6px 2px 10px;
+        }
+
+        /* ---------- CART ITEMS CARD ---------- */
+        .items-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+        }
+
+        .cart-item {
+            padding: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cart-item:last-child {
+            border-bottom: 0;
+        }
+
+        .product-row {
+            display: grid;
+            grid-template-columns: 76px minmax(0, 1fr);
+            gap: 13px;
+            align-items: start;
+        }
+
+        .product-image {
+            width: 76px;
+            height: 76px;
+            border-radius: 14px;
+            background: #EEF2F3;
+            border: 1px solid var(--border);
+            object-fit: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--brand);
+            overflow: hidden;
+        }
+
+        .product-details {
+            min-width: 0;
+        }
+
+        .item-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .item-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            min-width: 0;
+        }
+
+        .veg {
+            width: 14px;
+            height: 14px;
+            border: 1.5px solid var(--green);
+            border-radius: 3px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background: #fff;
+        }
+
+        .veg i {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--green);
+        }
+
+        .veg.nonveg { border-color: var(--red); }
+        .veg.nonveg i { background: var(--red); }
+
+        .product-details h2 {
+            font-size: 15px;
+            font-weight: 750;
+            line-height: 1.3;
+            color: var(--ink);
+            overflow-wrap: anywhere;
+        }
+
+        .remove-icon-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            color: #9CA3AF;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: color .15s, background .15s;
+        }
+
+        .remove-icon-btn:hover {
+            color: var(--red);
+            background: rgba(220, 38, 38, .08);
+        }
+
+        .price-line {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .price {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--ink);
+        }
+
+        .price-note {
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 11.5px;
+            line-height: 1.4;
+        }
+
+        .selected-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 7px;
+        }
+
+        .selected-options span {
+            padding: 3px 8px;
+            border: 1px solid var(--border-strong);
+            border-radius: 999px;
+            background: #F8FAFC;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .selected-options .pill-price {
+            border: 0;
+            padding: 0;
+            background: transparent;
+            color: var(--brand);
+            font-weight: 700;
+        }
+
+        /* CHOCOLATE-BROWN STEPPER (matching menu.html) */
+        .quantity-control {
+            display: inline-flex;
+            align-items: center;
+            background: linear-gradient(135deg, #6F4E37, #4B2E1F);
+            color: #fff;
+            border-radius: 12px;
+            padding: 2px;
+            box-shadow: 0 4px 10px rgba(92, 58, 36, .22);
+        }
+
+        .quantity-control form { margin: 0; }
+
+        .quantity-control button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 700;
+            transition: background .12s, transform .1s;
+        }
+
+        .quantity-control button:hover { background: rgba(255, 255, 255, .15); }
+        .quantity-control button:active { transform: scale(.9); }
+
+        .quantity-control span {
+            min-width: 22px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 800;
+            padding: 0 2px;
+        }
+
+        /* ---------- CUSTOMIZATION ACCORDION ---------- */
+        .custom-box {
+            margin-top: 12px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: #F9FAFB;
+            overflow: hidden;
+        }
+
+        .custom-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            width: 100%;
+            padding: 10px 12px;
+            color: var(--ink);
+            text-align: left;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .custom-heading-wrap {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .custom-heading {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--brand);
+        }
+
+        .custom-subtitle {
+            margin-top: 2px;
+            color: var(--muted);
+            font-size: 11.5px;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .arrow {
+            flex-shrink: 0;
+            color: var(--muted);
+            transition: transform .2s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .custom-box.open .arrow {
+            transform: rotate(180deg);
+            color: var(--brand);
+        }
+
+        .custom-content {
+            display: none;
+            padding: 4px 12px 14px;
+            border-top: 1px solid var(--border);
+            background: var(--surface);
+        }
+
+        .custom-box.open .custom-content {
+            display: block;
+        }
+
+        .field { margin: 13px 0; }
+
+        .field-title,
+        .field > label:not(.option) {
+            display: block;
+            margin-bottom: 7px;
+            color: var(--ink);
+            font-size: 12.5px;
+            font-weight: 700;
+        }
+
+        .field-title small {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .option {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 35px;
+            padding: 6px 10px;
+            border: 1px solid var(--border-strong);
+            border-radius: 10px;
+            background: #fff;
+            color: var(--ink);
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: border-color .15s, background .15s;
+        }
+
+        .option input {
+            margin: 0;
+            accent-color: var(--brand);
+        }
+
+        .option:has(input:checked) {
+            border-color: var(--brand);
+            background: var(--brand-light);
+        }
+
+        .opt-price {
+            color: var(--brand);
+            font-size: 11.5px;
+            font-weight: 700;
+        }
+
+        .field select,
+        .field textarea {
+            display: block;
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-strong);
+            border-radius: 10px;
+            outline: none;
+            background: #fff;
+            color: var(--ink);
+            font-size: 13.5px;
+        }
+
+        .field select:focus,
+        .field textarea:focus {
+            border-color: var(--sky);
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, .12);
+        }
+
+        .field textarea {
+            min-height: 68px;
+            resize: vertical;
+        }
+
+        /* LIVE PRICE BOX */
+        .live-price {
+            margin: 12px 0;
+            padding: 10px 12px;
+            border: 1px dashed var(--border-strong);
+            border-radius: 12px;
+            background: #F8FAFC;
+        }
+
+        .live-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 2px 0;
+            font-size: 12.5px;
+            color: var(--muted);
+        }
+
+        .live-row strong { color: var(--ink); }
+
+        .live-row.total {
+            margin-top: 5px;
+            padding-top: 7px;
+            border-top: 1px solid var(--border);
+            font-size: 14px;
+            color: var(--ink);
+            font-weight: 750;
+        }
+
+        .live-row.total strong { color: var(--brand); font-size: 15px; }
+
+        .live-change {
+            margin-top: 6px;
+            font-size: 11.5px;
+            font-weight: 700;
+            text-align: right;
+            color: var(--muted);
+        }
+
+        .live-change.up { color: var(--red); }
+        .live-change.down { color: var(--green); }
+
+        .save-btn {
+            display: block;
+            width: 100%;
+            min-height: 42px;
+            padding: 10px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #6F4E37, #4B2E1F);
+            color: #fff;
+            font-size: 13.5px;
+            font-weight: 750;
+            box-shadow: 0 4px 12px rgba(92, 58, 36, .2);
+            transition: transform .12s, filter .15s;
+        }
+
+        .save-btn:active { transform: scale(.98); }
+
+        /* ---------- ADD MORE ITEMS ROW ---------- */
+        .add-more-card {
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 16px;
+            background: var(--surface);
+            border: 1px dashed rgba(14, 165, 233, .45);
+            border-radius: 16px;
+            color: var(--sky-dark);
+            font-size: 14px;
+            font-weight: 750;
+            box-shadow: var(--shadow-sm);
+            transition: background .15s, transform .12s;
+        }
+
+        .add-more-card:hover { background: #F0F9FF; }
+        .add-more-card:active { transform: scale(.99); }
+
+        .add-more-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* ---------- BILL DETAILS CARD ---------- */
+        .summary {
+            margin-top: 16px;
+            padding: 16px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            background: var(--surface);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .summary h2 {
+            margin-bottom: 14px;
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--ink);
+        }
+
+        .summary-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 13.5px;
+        }
+
+        .summary-row .label { color: var(--muted); }
+        .summary-row strong { color: var(--ink); font-weight: 700; }
+
+        .free-pill {
+            color: var(--green);
+            font-size: 11px;
+            font-weight: 800;
+            background: #DCFCE7;
+            padding: 3px 8px;
+            border-radius: 999px;
+        }
+
+        .summary-divider {
+            margin: 12px 0;
+            border: 0;
+            border-top: 1px dashed var(--border-strong);
+        }
+
+        .summary-row.total {
+            margin-bottom: 0;
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .summary-row.total strong {
+            color: var(--ink);
+            font-size: 19px;
+        }
+
+        /* ---------- STICKY CHECKOUT BAR & SKY BLUE ANIMATED BUTTON ---------- */
+        .checkout-dock {
+            position: fixed;
+            left: 12px;
+            right: 12px;
+            bottom: calc(12px + env(safe-area-inset-bottom));
+            z-index: 40;
+            background: rgba(255, 255, 255, .94);
+            -webkit-backdrop-filter: blur(18px);
+            backdrop-filter: blur(18px);
+            border: 1px solid var(--border-strong);
+            border-radius: 22px;
+            box-shadow: 0 14px 36px rgba(15, 23, 42, .16);
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        @media (min-width: 600px) {
+            .checkout-dock {
+                max-width: 456px;
+                left: 50%;
+                right: auto;
+                width: calc(100% - 24px);
+                transform: translateX(-50%);
+            }
+        }
+
+        .dock-price-wrap {
+            padding-left: 6px;
+            flex-shrink: 0;
+        }
+
+        .dock-total {
+            font-size: 18px;
+            font-weight: 850;
+            color: var(--ink);
+            line-height: 1.15;
+        }
+
+        .dock-sub {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .place-form {
+            flex: 1;
+            margin: 0;
+            min-width: 0;
+        }
+
+        .place-btn {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            min-height: 50px;
+            padding: 12px 18px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #38BDF8 0%, #0EA5E9 50%, #0284C7 100%);
+            color: #fff;
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: -.1px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow:
+                0 8px 22px rgba(14, 165, 233, .38),
+                inset 0 1px 1px rgba(255, 255, 255, .45);
+            transition: transform .16s cubic-bezier(.22, 1, .36, 1), box-shadow .2s, filter .2s, background .25s;
+        }
+
+        /* Subtle idle sheen sweep */
+        .place-btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -75%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(
+                105deg,
+                transparent 0%,
+                rgba(255, 255, 255, .28) 50%,
+                transparent 100%
+            );
+            transform: skewX(-20deg);
+            animation: btnSheen 3.6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes btnSheen {
+            0%, 60% { left: -75%; }
+            100% { left: 135%; }
+        }
+
+        .place-btn:hover {
+            filter: brightness(1.04);
+            box-shadow: 0 10px 26px rgba(14, 165, 233, .46), inset 0 1px 1px rgba(255, 255, 255, .5);
+        }
+
+        .place-btn:active {
+            transform: scale(.96);
+        }
+
+        /* Click ripple */
+        .btn-ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .45);
+            transform: scale(0);
+            animation: rippleExpand .55s ease-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes rippleExpand {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* Placing / Confirmed states */
+        .place-btn.is-placing {
+            pointer-events: none;
+            background: linear-gradient(135deg, #0EA5E9 0%, #0369A1 100%);
+            animation: pulseSky .7s ease-out;
+        }
+
+        .place-btn.is-placing::before {
+            animation: none;
+            opacity: 0;
+        }
+
+        .place-btn.is-confirmed {
+            background: linear-gradient(135deg, #22C55E 0%, #16A34A 100%);
+            box-shadow: 0 8px 24px rgba(22, 163, 74, .4);
+        }
+
+        @keyframes pulseSky {
+            0% {
+                transform: scale(.95);
+                box-shadow: 0 0 0 0 rgba(14, 165, 233, .6);
+            }
+            60% {
+                transform: scale(1.02);
+                box-shadow: 0 0 0 14px rgba(14, 165, 233, 0);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 8px 22px rgba(14, 165, 233, .38);
+            }
+        }
+
+        .btn-spinner {
+            width: 18px;
+            height: 18px;
+            border: 2.5px solid rgba(255, 255, 255, .35);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin .65s linear infinite;
+            display: none;
+            flex-shrink: 0;
+        }
+
+        .place-btn.is-placing .btn-spinner { display: inline-block; }
+        .place-btn.is-confirmed .btn-spinner { display: none; }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .btn-check {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: #fff;
+            stroke-width: 2.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            display: none;
+            flex-shrink: 0;
+        }
+
+        .place-btn.is-confirmed .btn-check {
+            display: inline-block;
+        }
+
+        .place-btn.is-confirmed .btn-check path {
+            stroke-dasharray: 28;
+            stroke-dashoffset: 28;
+            animation: drawCheck .32s ease-out forwards;
+        }
+
+        @keyframes drawCheck {
+            to { stroke-dashoffset: 0; }
+        }
+
+        .btn-arrow {
+            transition: transform .2s;
+        }
+
+        .place-btn:hover .btn-arrow {
+            transform: translateX(3px);
+        }
+
+        .place-btn.is-placing .btn-arrow,
+        .place-btn.is-confirmed .btn-arrow {
+            display: none;
+        }
+
+        /* ---------- EMPTY CART ---------- */
+        .empty-cart {
+            margin-top: 32px;
+            padding: 44px 20px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+        }
+
+        .empty-icon {
+            width: 68px;
+            height: 68px;
+            margin: 0 auto 14px;
+            border-radius: 20px;
+            background: #E0F2FE;
+            color: var(--sky-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .empty-cart h2 {
+            font-size: 19px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .empty-cart p {
+            color: var(--muted);
+            font-size: 13.5px;
+            line-height: 1.55;
+            margin-bottom: 20px;
+        }
+
+        .browse-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 24px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #38BDF8 0%, #0EA5E9 50%, #0284C7 100%);
+            color: #fff;
+            font-size: 14px;
+            font-weight: 800;
+            box-shadow: 0 8px 20px rgba(14, 165, 233, .32);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
 </head>
 
 <body>
-
-<div class="sky" aria-hidden="true">
-    <svg class="water" preserveAspectRatio="none">
-        <filter id="water" x="0" y="0" width="100%" height="100%"
-                color-interpolation-filters="sRGB">
-            <feTurbulence type="fractalNoise"
-                baseFrequency="0.008 0.012" numOctaves="3"
-                seed="4" result="n1"/>
-            <feColorMatrix in="n1" type="matrix"
-                values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0"
-                result="a1"/>
-            <feComponentTransfer in="a1" result="l1">
-                <feFuncA type="table"
-                    tableValues="0 0 0 0 0 0 1 0 0 0 0 0 0"/>
-            </feComponentTransfer>
-
-            <feTurbulence type="fractalNoise"
-                baseFrequency="0.018 0.026" numOctaves="2"
-                seed="11" result="n2"/>
-            <feColorMatrix in="n2" type="matrix"
-                values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0"
-                result="a2"/>
-            <feComponentTransfer in="a2" result="l2a">
-                <feFuncA type="table"
-                    tableValues="0 0 0 0 0 0 1 0 0 0 0 0 0"/>
-            </feComponentTransfer>
-            <feComponentTransfer in="l2a" result="l2">
-                <feFuncA type="linear" slope=".55"/>
-            </feComponentTransfer>
-
-            <feMerge result="lines">
-                <feMergeNode in="l1"/>
-                <feMergeNode in="l2"/>
-            </feMerge>
-            <feGaussianBlur in="lines" stdDeviation=".7" result="soft"/>
-            <feGaussianBlur in="lines" stdDeviation="4" result="glow"/>
-            <feMerge result="all">
-                <feMergeNode in="glow"/>
-                <feMergeNode in="soft"/>
-            </feMerge>
-            <feFlood flood-color="#ffffff"/>
-            <feComposite in2="all" operator="in"/>
-        </filter>
-        <rect width="100%" height="100%" fill="#fff" filter="url(#water)" opacity=".9"/>
-    </svg>
-</div>
-
 <div class="page">
 
-<header class="header">
-    <a href="{% url 'menu' table.table_number %}" class="back" aria-label="Back to menu">←</a>
-
-    <div class="header-content">
-        <h1>Your Cart <span class="cart-emoji">🛒</span></h1>
-
-        <div class="table-info">
-            <span class="info-chip">
-                <span class="chip-dot"></span>
-                Table {{ table.table_number }}
-            </span>
-
-            <span class="info-chip chip-items">
-                <b id="cartCount">{{ total_qty }}</b>
-                item{{ total_qty|pluralize }}
-            </span>
+    <header class="header">
+        <div class="header-left">
+            <a href="{% url 'menu' table.table_number %}" class="back" aria-label="Back to menu">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>
+                </svg>
+            </a>
+            <div class="header-content">
+                <h1>Your Cart</h1>
+                <div class="header-sub">One &amp; Only Food Mall &middot; {{ total_qty }} item{{ total_qty|pluralize }}</div>
+            </div>
         </div>
-    </div>
-</header>
 
+        <div class="table-badge" aria-label="Table number">
+            <span class="table-dot" aria-hidden="true"></span>
+            <span>Table {{ table.table_number }}</span>
+        </div>
+    </header>
 
-{% if cart_items %}
+    {% if cart_items %}
 
-{% for cart_item in cart_items %}
+        <div class="section-label">
+            <span>Items in your order</span>
+            <span>{{ total_qty }} item{{ total_qty|pluralize }}</span>
+        </div>
 
-<article class="cart-item">
+        <section class="items-card" aria-label="Cart items">
+            {% for cart_item in cart_items %}
+            <article class="cart-item">
 
-    <!-- PRODUCT -->
-    <div class="product-row">
+                <div class="product-row">
+                    {% if cart_item.item.image %}
+                        <img class="product-image"
+                             src="{{ cart_item.item.image.url }}"
+                             alt="{{ cart_item.item.name }}">
+                    {% else %}
+                        <div class="product-image" aria-hidden="true">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/><path d="M3 7v10M21 7v10"/>
+                            </svg>
+                        </div>
+                    {% endif %}
 
-        {% if cart_item.item.image %}
-            <img class="product-image"
-                 src="{{ cart_item.item.image.url }}"
-                 alt="{{ cart_item.item.name }}">
-        {% else %}
-            <div class="product-image"
-                 style="display:flex;align-items:center;justify-content:center;font-size:35px">
-                🍽️
-            </div>
-        {% endif %}
+                    <div class="product-details">
+                        <div class="item-top">
+                            <div class="item-title-wrap">
+                                <span class="veg {% if cart_item.item.is_veg == False %}nonveg{% endif %}"
+                                      aria-label="{% if cart_item.item.is_veg == False %}Non-vegetarian{% else %}Vegetarian{% endif %}"><i></i></span>
+                                <h2>{{ cart_item.item.name }}</h2>
+                            </div>
 
-        <div class="product-details">
+                            <form method="post" action="{% url 'remove_from_cart' table.table_number cart_item.item.id %}">
+                                {% csrf_token %}
+                                <button type="submit" class="remove-icon-btn" aria-label="Remove {{ cart_item.item.name }}" title="Remove item">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+                                    </svg>
+                                </button>
+                            </form>
+                        </div>
 
-            <h2>{{ cart_item.item.name }}</h2>
-
-            <div class="price">
-                ₹{{ cart_item.subtotal|floatformat:"-2" }}
-            </div>
-
-            {% if cart_item.extra_price > 0 %}
-            <div class="price-note">
-                ₹{{ cart_item.item.price|floatformat:"-2" }}
-                + ₹{{ cart_item.extra_price|floatformat:"-2" }} extras
-                = ₹{{ cart_item.unit_price|floatformat:"-2" }} each
-                {% if cart_item.quantity > 1 %}
-                    × {{ cart_item.quantity }}
-                {% endif %}
-            </div>
-            {% endif %}
-
-            <!-- SELECTED CUSTOMIZATIONS -->
-            <div class="selected-options">
-
-                {% if cart_item.groups %}
-
-                    {% for d in cart_item.option_details %}
-                    <span>
-                        {{ d.name }}
-                        {% if d.price != "0.00" %}
-                            <span class="pill-price">
-                                +₹{{ d.price|floatformat:"-2" }}
-                            </span>
+                        {% if cart_item.extra_price > 0 %}
+                            <div class="price-note">
+                                &#8377;{{ cart_item.item.price|floatformat:"-2" }}
+                                + &#8377;{{ cart_item.extra_price|floatformat:"-2" }} extras
+                                = &#8377;{{ cart_item.unit_price|floatformat:"-2" }} each{% if cart_item.quantity > 1 %} &times; {{ cart_item.quantity }}{% endif %}
+                            </div>
                         {% endif %}
-                    </span>
-                    {% endfor %}
 
-                {% else %}
-
-                    {% if cart_item.selected.size %}
-                    <span>{{ cart_item.selected.size }}</span>
-                    {% endif %}
-
-                    {% if cart_item.selected.extra_cheese %}
-                    <span>Extra cheese</span>
-                    {% endif %}
-
-                    {% if cart_item.selected.toppings %}
-                    <span>
-                        Toppings: {{ cart_item.selected.toppings|join:", " }}
-                    </span>
-                    {% endif %}
-
-                    {% if cart_item.selected.spicy %}
-                    <span>Spice: {{ cart_item.selected.spicy }}</span>
-                    {% endif %}
-
-                    {% if cart_item.selected.sugar %}
-                    <span>Sugar: {{ cart_item.selected.sugar }}</span>
-                    {% endif %}
-
-                    {% if cart_item.selected.extra_milk %}
-                    <span>Extra milk</span>
-                    {% endif %}
-
-                {% endif %}
-
-                {% if cart_item.selected.notes %}
-                <span>Note: {{ cart_item.selected.notes }}</span>
-                {% endif %}
-
-            </div>
-
-            <!-- QUANTITY -->
-            <div class="quantity-line">
-
-                <div class="quantity-control">
-
-                    <form method="post"
-                          action="{% url 'decrease_quantity' table.table_number cart_item.item.id %}">
-                        {% csrf_token %}
-                        <button type="submit" aria-label="Decrease quantity">−</button>
-                    </form>
-
-                    <span>{{ cart_item.quantity }}</span>
-
-                    <form method="post"
-                          action="{% url 'increase_quantity' table.table_number cart_item.item.id %}">
-                        {% csrf_token %}
-                        <button type="submit" aria-label="Increase quantity">+</button>
-                    </form>
-
-                </div>
-
-                <form method="post"
-                      action="{% url 'remove_from_cart' table.table_number cart_item.item.id %}">
-                    {% csrf_token %}
-                    <button type="submit" class="remove">Remove</button>
-                </form>
-
-            </div>
-
-        </div>
-    </div>
-
-
-    <!-- CUSTOMIZATION -->
-    <div class="custom-box">
-
-        <button type="button"
-                class="custom-toggle"
-                aria-expanded="false">
-
-            <span class="custom-heading">
-                <span class="custom-icon">☷</span>
-                Customize your {{ cart_item.item.name|lower }}
-            </span>
-
-            <span class="arrow">⌄</span>
-        </button>
-
-        <div class="custom-subtitle">
-
-            {% if cart_item.groups %}
-
-                {% for g in cart_item.groups %}
-                    {{ g.name }}{% if not forloop.last %} · {% endif %}
-                {% endfor %}
-
-            {% elif cart_item.config.type == 'pizza' %}
-                Size · Extra cheese · Toppings · Spice
-
-            {% elif cart_item.config.type == 'burger' %}
-                Extra cheese · Spice
-
-            {% elif cart_item.config.type == 'drink' %}
-                Drink size · Sugar · Extra milk
-
-            {% else %}
-                Add a note for the kitchen
-            {% endif %}
-
-        </div>
-
-
-        <form method="post"
-              action="{% url 'save_customization' table.table_number cart_item.item.id %}"
-              class="custom-content"
-              data-custom-form>
-
-            {% csrf_token %}
-
-
-            {% if cart_item.groups %}
-
-                <!-- ADMIN-DEFINED OPTION GROUPS -->
-
-                {% for group in cart_item.groups %}
-
-                <div class="field">
-
-                    <span class="field-title">
-                        {{ group.name }}
-
-                        <small>
-                            {% if group.single %}
-                                Choose one
+                        <div class="selected-options">
+                            {% if cart_item.groups %}
+                                {% for d in cart_item.option_details %}
+                                    <span>
+                                        {{ d.name }}
+                                        {% if d.price != "0.00" %}
+                                            <span class="pill-price">+&#8377;{{ d.price|floatformat:"-2" }}</span>
+                                        {% endif %}
+                                    </span>
+                                {% endfor %}
                             {% else %}
-                                Choose any
+                                {% if cart_item.selected.size %}<span>{{ cart_item.selected.size }}</span>{% endif %}
+                                {% if cart_item.selected.extra_cheese %}<span>Extra cheese</span>{% endif %}
+                                {% if cart_item.selected.toppings %}<span>Toppings: {{ cart_item.selected.toppings|join:", " }}</span>{% endif %}
+                                {% if cart_item.selected.spicy %}<span>Spice: {{ cart_item.selected.spicy }}</span>{% endif %}
+                                {% if cart_item.selected.sugar %}<span>Sugar: {{ cart_item.selected.sugar }}</span>{% endif %}
+                                {% if cart_item.selected.extra_milk %}<span>Extra milk</span>{% endif %}
                             {% endif %}
 
-                            {% if group.required %}
-                                · Required
+                            {% if cart_item.selected.notes %}
+                                <span>Note: {{ cart_item.selected.notes }}</span>
                             {% endif %}
-                        </small>
-                    </span>
+                        </div>
 
-                    <div class="options">
+                        <div class="price-line">
+                            <div class="price">&#8377;{{ cart_item.subtotal|floatformat:"-2" }}</div>
 
-                        {% for opt in group.options %}
+                            <div class="quantity-control">
+                                <form method="post" action="{% url 'decrease_quantity' table.table_number cart_item.item.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" aria-label="Decrease quantity">&minus;</button>
+                                </form>
 
-                        <label class="option">
+                                <span>{{ cart_item.quantity }}</span>
 
-                            <input
-                                type="{% if group.single %}radio{% else %}checkbox{% endif %}"
-                                name="group_{{ group.id }}"
-                                value="{{ opt.id }}"
-                                data-price="{{ opt.price|unlocalize }}"
-                                {% if opt.checked %}checked{% endif %}
-                                {% if group.single and group.required %}required{% endif %}>
+                                <form method="post" action="{% url 'increase_quantity' table.table_number cart_item.item.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" aria-label="Increase quantity">+</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-                            <span>{{ opt.name }}</span>
-
-                            <span class="opt-price">
-                                {% if opt.price > 0 %}
-                                    +₹{{ opt.price|floatformat:"-2" }}
+                <div class="custom-box">
+                    <button type="button"
+                            class="custom-toggle"
+                            aria-expanded="false"
+                            onclick="toggleCustomization(this)">
+                        <div class="custom-heading-wrap">
+                            <div class="custom-heading">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+                                </svg>
+                                <span>Customize {{ cart_item.item.name }}</span>
+                            </div>
+                            <div class="custom-subtitle">
+                                {% if cart_item.groups %}
+                                    {% for g in cart_item.groups %}{{ g.name }}{% if not forloop.last %} &middot; {% endif %}{% endfor %}
+                                {% elif cart_item.config.type == 'pizza' %}
+                                    Size &middot; Extra cheese &middot; Toppings &middot; Spice
+                                {% elif cart_item.config.type == 'burger' %}
+                                    Extra cheese &middot; Spice
+                                {% elif cart_item.config.type == 'drink' %}
+                                    Drink size &middot; Sugar &middot; Extra milk
                                 {% else %}
-                                    Included
+                                    Add cooking notes for the kitchen
                                 {% endif %}
-                            </span>
+                            </div>
+                        </div>
+                        <span class="arrow" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m6 9 6 6 6-6"/>
+                            </svg>
+                        </span>
+                    </button>
 
-                        </label>
+                    <form method="post"
+                          action="{% url 'save_customization' table.table_number cart_item.item.id %}"
+                          class="custom-content"
+                          {% if cart_item.groups %}
+                          data-live-form
+                          data-base="{{ cart_item.item.price|unlocalize }}"
+                          data-qty="{{ cart_item.quantity }}"
+                          data-saved="{{ cart_item.subtotal|unlocalize }}"
+                          {% endif %}>
 
-                        {% endfor %}
+                        {% csrf_token %}
 
-                    </div>
+                        {% if cart_item.groups %}
+                            {% for group in cart_item.groups %}
+                                <div class="field">
+                                    <span class="field-title">
+                                        {{ group.name }}
+                                        <small>
+                                            {% if group.single %}Choose one{% else %}Choose any{% endif %}
+                                            {% if group.required %} &middot; Required{% endif %}
+                                        </small>
+                                    </span>
+
+                                    <div class="options">
+                                        {% for opt in group.options %}
+                                            <label class="option">
+                                                <input type="{% if group.single %}radio{% else %}checkbox{% endif %}"
+                                                       name="group_{{ group.id }}"
+                                                       value="{{ opt.id }}"
+                                                       data-price="{{ opt.price|unlocalize }}"
+                                                       {% if opt.checked %}checked{% endif %}
+                                                       {% if group.single and group.required %}required{% endif %}>
+                                                <span>{{ opt.name }}</span>
+                                                <span class="opt-price">
+                                                    {% if opt.price > 0 %}+&#8377;{{ opt.price|floatformat:"-2" }}{% else %}Included{% endif %}
+                                                </span>
+                                            </label>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            {% endfor %}
+
+                            <div class="live-price">
+                                <div class="live-row">
+                                    <span>Base price</span>
+                                    <strong>&#8377;{{ cart_item.item.price|floatformat:"-2" }}</strong>
+                                </div>
+                                <div class="live-row">
+                                    <span>Extras (per item)</span>
+                                    <strong data-live-extra>+&#8377;{{ cart_item.extra_price|floatformat:"-2" }}</strong>
+                                </div>
+                                <div class="live-row total">
+                                    <span>Total{% if cart_item.quantity > 1 %} (&times; {{ cart_item.quantity }}){% endif %}</span>
+                                    <strong data-live-total>&#8377;{{ cart_item.subtotal|floatformat:"-2" }}</strong>
+                                </div>
+                                <div class="live-change" data-live-change></div>
+                            </div>
+
+                        {% elif cart_item.config.type == 'pizza' %}
+
+                            <div class="field">
+                                <span class="field-title">Choose size</span>
+                                <div class="options">
+                                    <label class="option">
+                                        <input type="radio" name="size" value="Regular"
+                                            {% if cart_item.selected.size == "Regular" or not cart_item.selected.size %}checked{% endif %}>
+                                        Regular
+                                    </label>
+                                    <label class="option">
+                                        <input type="radio" name="size" value="Medium"
+                                            {% if cart_item.selected.size == "Medium" %}checked{% endif %}>
+                                        Medium
+                                    </label>
+                                    <label class="option">
+                                        <input type="radio" name="size" value="Large"
+                                            {% if cart_item.selected.size == "Large" %}checked{% endif %}>
+                                        Large
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <label class="option">
+                                    <input type="checkbox" name="extra_cheese" value="yes"
+                                        {% if cart_item.selected.extra_cheese %}checked{% endif %}>
+                                    Extra cheese
+                                </label>
+                            </div>
+
+                            <div class="field">
+                                <span class="field-title">Extra toppings</span>
+                                <div class="options">
+                                    <label class="option">
+                                        <input type="checkbox" name="toppings" value="Olives"
+                                            {% if 'Olives' in cart_item.selected.toppings %}checked{% endif %}>
+                                        Olives
+                                    </label>
+                                    <label class="option">
+                                        <input type="checkbox" name="toppings" value="Mushrooms"
+                                            {% if 'Mushrooms' in cart_item.selected.toppings %}checked{% endif %}>
+                                        Mushrooms
+                                    </label>
+                                    <label class="option">
+                                        <input type="checkbox" name="toppings" value="Corn"
+                                            {% if 'Corn' in cart_item.selected.toppings %}checked{% endif %}>
+                                        Corn
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <label for="spice-{{ forloop.counter }}">Spice level</label>
+                                <select id="spice-{{ forloop.counter }}" name="spice">
+                                    <option value="Mild" {% if cart_item.selected.spicy == "Mild" %}selected{% endif %}>Mild</option>
+                                    <option value="Medium" {% if cart_item.selected.spicy == "Medium" %}selected{% endif %}>Medium</option>
+                                    <option value="Hot" {% if cart_item.selected.spicy == "Hot" %}selected{% endif %}>Hot</option>
+                                </select>
+                            </div>
+
+                        {% elif cart_item.config.type == 'burger' %}
+
+                            <div class="field">
+                                <span class="field-title">Cheese</span>
+                                <div class="options">
+                                    <label class="option">
+                                        <input type="checkbox" name="extra_cheese" value="yes"
+                                            {% if cart_item.selected.extra_cheese %}checked{% endif %}>
+                                        Add cheese
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <label for="burger-spice-{{ forloop.counter }}">Spice level</label>
+                                <select id="burger-spice-{{ forloop.counter }}" name="spice">
+                                    <option value="Mild" {% if cart_item.selected.spicy == "Mild" %}selected{% endif %}>Mild</option>
+                                    <option value="Medium" {% if cart_item.selected.spicy == "Medium" %}selected{% endif %}>Medium</option>
+                                    <option value="Hot" {% if cart_item.selected.spicy == "Hot" %}selected{% endif %}>Hot</option>
+                                </select>
+                            </div>
+
+                        {% elif cart_item.config.type == 'drink' %}
+
+                            <div class="field">
+                                <label for="drink-size-{{ forloop.counter }}">Drink size</label>
+                                <select id="drink-size-{{ forloop.counter }}" name="size">
+                                    <option value="Regular" {% if cart_item.selected.size != "Large" %}selected{% endif %}>Regular</option>
+                                    <option value="Large" {% if cart_item.selected.size == "Large" %}selected{% endif %}>Large</option>
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label class="option">
+                                    <input type="checkbox" name="extra_milk" value="yes"
+                                        {% if cart_item.selected.extra_milk %}checked{% endif %}>
+                                    Extra milk
+                                </label>
+                            </div>
+
+                            <div class="field">
+                                <label for="sugar-{{ forloop.counter }}">Sugar</label>
+                                <select id="sugar-{{ forloop.counter }}" name="sugar">
+                                    <option value="Normal" {% if cart_item.selected.sugar == "Normal" or not cart_item.selected.sugar %}selected{% endif %}>Normal</option>
+                                    <option value="Less" {% if cart_item.selected.sugar == "Less" %}selected{% endif %}>Less sugar</option>
+                                    <option value="No sugar" {% if cart_item.selected.sugar == "No sugar" %}selected{% endif %}>No sugar</option>
+                                </select>
+                            </div>
+
+                        {% endif %}
+
+                        <div class="field">
+                            <label for="notes-{{ forloop.counter }}">Special instructions</label>
+                            <textarea id="notes-{{ forloop.counter }}"
+                                      name="notes"
+                                      placeholder="e.g., Less spicy, no onion, extra hot...">{{ cart_item.selected.notes|default:"" }}</textarea>
+                        </div>
+
+                        <button class="save-btn" type="submit">Save Customization</button>
+                    </form>
                 </div>
 
-                {% endfor %}
-
-
-                <!-- LIVE PRICE -->
-                <div class="live-price"
-                     data-base="{{ cart_item.item.price|unlocalize }}"
-                     data-quantity="{{ cart_item.quantity }}">
-
-                    <div class="live-row">
-                        <span>Base price</span>
-                        <strong>₹{{ cart_item.item.price|floatformat:"-2" }}</strong>
-                    </div>
-
-                    <div class="live-row">
-                        <span>Extras (per item)</span>
-                        <strong data-live-extra>
-                            +₹{{ cart_item.extra_price|floatformat:"-2" }}
-                        </strong>
-                    </div>
-
-                    <div class="live-row total">
-                        <span>Total</span>
-                        <strong data-live-total>
-                            ₹{{ cart_item.subtotal|floatformat:"-2" }}
-                        </strong>
-                    </div>
-
-                </div>
-
-
-            {% elif cart_item.config.type == 'pizza' %}
-
-                <!-- PIZZA SIZE -->
-                <div class="field">
-
-                    <span class="field-title">Choose size</span>
-
-                    <div class="options">
-
-                        <label class="option">
-                            <input type="radio"
-                                   name="size"
-                                   value="Regular"
-                                   {% if cart_item.selected.size == "Regular" or not cart_item.selected.size %}checked{% endif %}>
-                            Regular
-                        </label>
-
-                        <label class="option">
-                            <input type="radio"
-                                   name="size"
-                                   value="Medium"
-                                   {% if cart_item.selected.size == "Medium" %}checked{% endif %}>
-                            Medium
-                        </label>
-
-                        <label class="option">
-                            <input type="radio"
-                                   name="size"
-                                   value="Large"
-                                   {% if cart_item.selected.size == "Large" %}checked{% endif %}>
-                            Large
-                        </label>
-
-                    </div>
-                </div>
-
-
-                <!-- EXTRA CHEESE -->
-                <div class="field">
-                    <label class="option">
-                        <input type="checkbox"
-                               name="extra_cheese"
-                               value="yes"
-                               {% if cart_item.selected.extra_cheese %}checked{% endif %}>
-                        Extra cheese
-                    </label>
-                </div>
-
-
-                <!-- TOPPINGS -->
-                <div class="field">
-
-                    <span class="field-title">Extra toppings</span>
-
-                    <div class="options">
-
-                        <label class="option">
-                            <input type="checkbox" name="toppings" value="Olives"
-                                   {% if 'Olives' in cart_item.selected.toppings %}checked{% endif %}>
-                            Olives
-                        </label>
-
-                        <label class="option">
-                            <input type="checkbox" name="toppings" value="Mushrooms"
-                                   {% if 'Mushrooms' in cart_item.selected.toppings %}checked{% endif %}>
-                            Mushrooms
-                        </label>
-
-                        <label class="option">
-                            <input type="checkbox" name="toppings" value="Corn"
-                                   {% if 'Corn' in cart_item.selected.toppings %}checked{% endif %}>
-                            Corn
-                        </label>
-
-                    </div>
-                </div>
-
-
-                <!-- SPICE -->
-                <div class="field">
-                    <label for="spice-{{ forloop.counter }}">Spice level</label>
-
-                    <select id="spice-{{ forloop.counter }}" name="spice">
-
-                        <option value="Mild"
-                                {% if cart_item.selected.spicy == "Mild" %}selected{% endif %}>
-                            Mild
-                        </option>
-
-                        <option value="Medium"
-                                {% if cart_item.selected.spicy == "Medium" %}selected{% endif %}>
-                            Medium
-                        </option>
-
-                        <option value="Hot"
-                                {% if cart_item.selected.spicy == "Hot" %}selected{% endif %}>
-                            Hot
-                        </option>
-
-                    </select>
-                </div>
-
-
-            {% elif cart_item.config.type == 'burger' %}
-
-                <!-- BURGER CHEESE -->
-                <div class="field">
-
-                    <span class="field-title">Cheese</span>
-
-                    <div class="options">
-                        <label class="option">
-                            <input type="checkbox"
-                                   name="extra_cheese"
-                                   value="yes"
-                                   {% if cart_item.selected.extra_cheese %}checked{% endif %}>
-                            Add cheese
-                        </label>
-                    </div>
-                </div>
-
-
-                <!-- BURGER SPICE -->
-                <div class="field">
-                    <label for="burger-spice-{{ forloop.counter }}">Spice level</label>
-
-                    <select id="burger-spice-{{ forloop.counter }}" name="spice">
-
-                        <option value="Mild"
-                                {% if cart_item.selected.spicy == "Mild" %}selected{% endif %}>
-                            Mild
-                        </option>
-
-                        <option value="Medium"
-                                {% if cart_item.selected.spicy == "Medium" %}selected{% endif %}>
-                            Medium
-                        </option>
-
-                        <option value="Hot"
-                                {% if cart_item.selected.spicy == "Hot" %}selected{% endif %}>
-                            Hot
-                        </option>
-
-                    </select>
-                </div>
-
-
-            {% elif cart_item.config.type == 'drink' %}
-
-                <!-- DRINK SIZE -->
-                <div class="field">
-                    <label for="drink-size-{{ forloop.counter }}">Drink size</label>
-
-                    <select id="drink-size-{{ forloop.counter }}" name="size">
-
-                        <option value="Regular"
-                                {% if cart_item.selected.size != "Large" %}selected{% endif %}>
-                            Regular
-                        </option>
-
-                        <option value="Large"
-                                {% if cart_item.selected.size == "Large" %}selected{% endif %}>
-                            Large
-                        </option>
-
-                    </select>
-                </div>
-
-
-                <!-- EXTRA MILK -->
-                <div class="field">
-                    <label class="option">
-                        <input type="checkbox"
-                               name="extra_milk"
-                               value="yes"
-                               {% if cart_item.selected.extra_milk %}checked{% endif %}>
-                        Extra milk
-                    </label>
-                </div>
-
-
-                <!-- SUGAR -->
-                <div class="field">
-                    <label for="sugar-{{ forloop.counter }}">Sugar</label>
-
-                    <select id="sugar-{{ forloop.counter }}" name="sugar">
-
-                        <option value="Normal"
-                                {% if cart_item.selected.sugar == "Normal" or not cart_item.selected.sugar %}selected{% endif %}>
-                            Normal
-                        </option>
-
-                        <option value="Less"
-                                {% if cart_item.selected.sugar == "Less" %}selected{% endif %}>
-                            Less sugar
-                        </option>
-
-                        <option value="No sugar"
-                                {% if cart_item.selected.sugar == "No sugar" %}selected{% endif %}>
-                            No sugar
-                        </option>
-
-                    </select>
-                </div>
-
-            {% endif %}
-
-
-            <!-- SPECIAL INSTRUCTIONS -->
-            <div class="field">
-
-                <label for="notes-{{ forloop.counter }}">
-                    Special instructions
-                </label>
-
-                <textarea id="notes-{{ forloop.counter }}"
-                          name="notes"
-                          placeholder="Any special request?">{{ cart_item.selected.notes|default:"" }}</textarea>
-
+            </article>
+            {% endfor %}
+        </section>
+
+        <!-- ADD MORE ITEMS SHORTCUT -->
+        <a class="add-more-card" href="{% url 'menu' table.table_number %}">
+            <span class="add-more-left">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/>
+                </svg>
+                <span>Add more items</span>
+            </span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m9 18 6-6-6-6"/>
+            </svg>
+        </a>
+
+        <!-- BILL SUMMARY -->
+        <section class="summary" aria-label="Bill details">
+            <h2>Bill Details</h2>
+
+            <div class="summary-row">
+                <span class="label">Item total ({{ total_qty }} item{{ total_qty|pluralize }})</span>
+                <strong>&#8377;{{ total|floatformat:"-2" }}</strong>
             </div>
 
-            <div class="save-status" aria-live="polite"></div>
+            <div class="summary-row">
+                <span class="label">Table service (Table {{ table.table_number }})</span>
+                <span class="free-pill">FREE</span>
+            </div>
 
-            <button type="submit" class="save-btn">
-                Save Customization
-            </button>
+            <hr class="summary-divider">
 
-        </form>
+            <div class="summary-row total">
+                <span>To Pay</span>
+                <strong>&#8377;{{ total|floatformat:"-2" }}</strong>
+            </div>
+        </section>
 
-    </div>
+        <!-- STICKY CHECKOUT DOCK WITH ANIMATED SKY BLUE PLACE ORDER BUTTON -->
+        <div class="checkout-dock">
+            <div class="dock-price-wrap">
+                <div class="dock-total">&#8377;{{ total|floatformat:"-2" }}</div>
+                <div class="dock-sub">{{ total_qty }} item{{ total_qty|pluralize }} &middot; Total</div>
+            </div>
 
-</article>
+            <form method="post"
+                  action="{% url 'place_order' table.table_number %}"
+                  class="place-form"
+                  id="placeOrderForm">
+                {% csrf_token %}
+                <button class="place-btn" type="submit" id="placeOrderBtn">
+                    <span class="btn-spinner" aria-hidden="true"></span>
+                    <svg class="btn-check" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 13l4 4L19 7"/>
+                    </svg>
+                    <span class="btn-label" id="placeOrderLabel">Place Order</span>
+                    <svg class="btn-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                    </svg>
+                </button>
+            </form>
+        </div>
 
-{% endfor %}
-
-
-<!-- ORDER SUMMARY -->
-<section class="summary">
-
-    <h2>Order Summary</h2>
-
-    <div class="summary-row">
-        <span class="label">Total items</span>
-        <strong>{{ total_qty }}</strong>
-    </div>
-
-    <hr class="summary-divider">
-
-    <div class="summary-row total">
-        <span>Total</span>
-        <strong>₹{{ total|floatformat:"-2" }}</strong>
-    </div>
-
-    <form method="post" action="{% url 'place_order' table.table_number %}">
-        {% csrf_token %}
-
-        <button class="place-btn" type="submit">
-            Place Order · ₹{{ total|floatformat:"-2" }}
-        </button>
-    </form>
-
-</section>
-
-
-{% else %}
-
-<div class="empty-cart">
-
-    <h2>Your cart is empty 🛒</h2>
-
-    <p>Add something delicious from our menu!</p>
-
-    <a class="empty-btn" href="{% url 'menu' table.table_number %}">
-        Browse Menu
-    </a>
-
-</div>
-
-{% endif %}
+    {% else %}
+        <div class="empty-cart">
+            <div class="empty-icon" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/>
+                    <path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L21 8H6"/>
+                </svg>
+            </div>
+            <h2>Your cart is empty</h2>
+            <p>Looks like you haven't added anything yet. Explore fresh dishes and drinks from our menu!</p>
+            <a class="browse-btn" href="{% url 'menu' table.table_number %}">
+                Browse Menu &rarr;
+            </a>
+        </div>
+    {% endif %}
 
 </div>
-
-
-<!-- BOTTOM NAV -->
-<nav class="navbar" aria-label="Main">
-
-    <a href="{% url 'menu' table.table_number %}" class="nav-item">
-
-        <svg viewBox="0 0 24 24">
-            <path d="M3 11l9-8 9 8"/>
-            <path d="M5 10v10h14V10"/>
-        </svg>
-
-        <span>Home</span>
-
-    </a>
-
-
-    <a href="{% url 'my_orders' table.table_number %}" class="nav-item">
-
-        <svg viewBox="0 0 24 24">
-            <path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/>
-            <path d="M9 8h6M9 12h6"/>
-        </svg>
-
-        <span>My Orders</span>
-
-    </a>
-
-
-    <a href="{% url 'cart' table.table_number %}" class="nav-item active" aria-current="page">
-
-        <svg viewBox="0 0 24 24">
-            <circle cx="9" cy="20" r="1.6"/>
-            <circle cx="18" cy="20" r="1.6"/>
-            <path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L21 8H6"/>
-        </svg>
-
-        <span>View Cart{% if total_qty %} ({{ total_qty }}){% endif %}</span>
-
-    </a>
-
-</nav>
-
 
 <script>
-"use strict";
-
-/* CUSTOMIZATION TOGGLE */
-document.querySelectorAll(".custom-toggle").forEach(function(button){
-
-    button.addEventListener("click",function(){
-
+    function toggleCustomization(button) {
         const box = button.closest(".custom-box");
         const isOpen = box.classList.toggle("open");
-
-        button.setAttribute("aria-expanded",isOpen ? "true" : "false");
-
-    });
-
-});
-
-
-/* LIVE PRICE FOR ADMIN-DEFINED OPTIONS */
-document.querySelectorAll(".live-price").forEach(function(priceBox){
-
-    const form = priceBox.closest("form");
-    if(!form) return;
-
-    const base = parseFloat(priceBox.dataset.base || "0");
-    const quantity = parseInt(priceBox.dataset.quantity || "1",10);
-
-    const extraElement = priceBox.querySelector("[data-live-extra]");
-    const totalElement = priceBox.querySelector("[data-live-total]");
-
-    function calculate(){
-
-        let extras = 0;
-
-        form.querySelectorAll("input[data-price]:checked").forEach(function(input){
-
-            extras += parseFloat(input.dataset.price || "0");
-
-        });
-
-        const total = (base + extras) * quantity;
-
-        if(extraElement){
-            extraElement.textContent = "+₹" + extras.toFixed(2);
-        }
-
-        if(totalElement){
-            totalElement.textContent = "₹" + total.toFixed(2);
-        }
-
+        button.setAttribute("aria-expanded", isOpen ? "true" : "false");
     }
 
-    form.addEventListener("change",calculate);
-    calculate();
+    /* Preserve scroll position when adjusting qty or saving customization */
+    const SCROLL_KEY = "oofm_cart_scroll_{{ table.table_number|escapejs }}";
+    const savedY = sessionStorage.getItem(SCROLL_KEY);
+    if (savedY !== null) {
+        window.scrollTo(0, parseInt(savedY, 10) || 0);
+        sessionStorage.removeItem(SCROLL_KEY);
+    }
 
-});
-
-
-/* SAVE BUTTON STATUS */
-document.querySelectorAll("[data-custom-form]").forEach(function(form){
-
-    form.addEventListener("submit",function(){
-
-        const status = form.querySelector(".save-status");
-        const button = form.querySelector(".save-btn");
-
-        if(status){
-            status.textContent = "Saving customization...";
-        }
-
-        if(button){
-            button.disabled = true;
-            button.textContent = "Saving...";
-        }
-
+    document.querySelectorAll(".items-card form").forEach(function (form) {
+        form.addEventListener("submit", function () {
+            sessionStorage.setItem(SCROLL_KEY, String(window.scrollY));
+        });
     });
 
-});
+    /* Live price in whole paise */
+    function toPaise(value) {
+        return Math.round((parseFloat(value) || 0) * 100);
+    }
 
+    function money(paise) {
+        const rupees = paise / 100;
+        return Number.isInteger(rupees) ? String(rupees) : rupees.toFixed(2);
+    }
 
-/* PLACE ORDER PROTECTION */
-document.querySelectorAll(".place-btn").forEach(function(button){
+    function updateLivePrice(form) {
+        const base = toPaise(form.dataset.base);
+        const qty = parseInt(form.dataset.qty, 10) || 1;
+        const saved = toPaise(form.dataset.saved);
 
-    const form = button.closest("form");
+        let extra = 0;
+        form.querySelectorAll("input[data-price]:checked").forEach(function (input) {
+            extra += toPaise(input.dataset.price);
+        });
 
-    if(!form) return;
+        const total = (base + extra) * qty;
+        const diff = total - saved;
 
-    form.addEventListener("submit",function(){
+        form.querySelector("[data-live-extra]").textContent =
+            (extra < 0 ? "-\u20B9" : "+\u20B9") + money(Math.abs(extra));
 
-        button.disabled = true;
-        button.textContent = "Placing order...";
+        form.querySelector("[data-live-total]").textContent = "\u20B9" + money(total);
 
+        const change = form.querySelector("[data-live-change]");
+        change.classList.remove("up", "down");
+
+        if (diff > 0) {
+            change.textContent = "Price will increase by \u20B9" + money(diff);
+            change.classList.add("up");
+        } else if (diff < 0) {
+            change.textContent = "Price will decrease by \u20B9" + money(-diff);
+            change.classList.add("down");
+        } else {
+            change.textContent = "No change in price";
+        }
+    }
+
+    document.querySelectorAll("form[data-live-form]").forEach(function (form) {
+        form.addEventListener("change", function () {
+            updateLivePrice(form);
+        });
+        updateLivePrice(form);
     });
 
-});
+    /* Place Order Sky-Blue Click Ripple + Spinner-to-Checkmark Animation */
+    const placeForm = document.getElementById("placeOrderForm");
+    const placeBtn = document.getElementById("placeOrderBtn");
+    const placeLabel = document.getElementById("placeOrderLabel");
+    let isSubmittingOrder = false;
+
+    function resetPlaceButton() {
+        if (!placeBtn || !placeLabel) return;
+        isSubmittingOrder = false;
+        placeBtn.classList.remove("is-placing", "is-confirmed");
+        placeBtn.disabled = false;
+        placeLabel.textContent = "Place Order";
+    }
+
+    window.addEventListener("pageshow", function (e) {
+        if (e.persisted) resetPlaceButton();
+    });
+
+    if (placeForm && placeBtn && placeLabel) {
+        placeBtn.addEventListener("pointerdown", function (e) {
+            if (isSubmittingOrder) return;
+            const rect = placeBtn.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const ripple = document.createElement("span");
+            ripple.className = "btn-ripple";
+            ripple.style.width = ripple.style.height = size + "px";
+            ripple.style.left = (e.clientX - rect.left - size / 2) + "px";
+            ripple.style.top = (e.clientY - rect.top - size / 2) + "px";
+            placeBtn.appendChild(ripple);
+            setTimeout(function () { ripple.remove(); }, 600);
+        });
+
+        placeForm.addEventListener("submit", function (e) {
+            if (isSubmittingOrder) {
+                e.preventDefault();
+                return;
+            }
+            e.preventDefault();
+            isSubmittingOrder = true;
+            placeBtn.classList.add("is-placing");
+            placeLabel.textContent = "Placing Order...";
+
+            const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            if (reducedMotion) {
+                placeForm.submit();
+                return;
+            }
+
+            setTimeout(function () {
+                placeBtn.classList.add("is-confirmed");
+                placeLabel.textContent = "Order Confirmed!";
+            }, 340);
+
+            setTimeout(function () {
+                placeForm.submit();
+            }, 720);
+        });
+    }
 </script>
 
 </body>

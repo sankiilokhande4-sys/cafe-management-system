@@ -4,1280 +4,935 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#4fc3ee">
-<meta name="refresh" content="10">
-<title>My Orders | Creamy Creations</title>
+<meta name="theme-color" content="#F4F6F5">
+<noscript><meta http-equiv="refresh" content="10"></noscript>
+<title>My Orders | One &amp; Only Food Mall</title>
 
 <style>
-:root {
-  --ink:#49301f;
-  --brown:#8b451b;
-  --muted:#7a6455;
-  --line:#ead0b3;
-  --sand:#f2dfc7;
-  --green:#2e7d4f;
-  --red:#b63c26;
-  --aqua:#0f9a82;
-  --blue:#1286a8;
-  --blue-dark:#126f9c;
+:root{
+  --ink:#14171A;
+  --muted:#5F6B73;
+  --brand:#5C3A24;
+  --brand-dark:#3F2616;
+  --brand-light:#F4ECE6;
+  --sky:#0EA5E9;
+  --sky-light:#38BDF8;
+  --sky-dark:#0284C7;
+  --green:#16A34A;
+  --amber:#D97706;
+  --red:#DC2626;
+
+  --bg:#F4F6F5;
+  --surface:#FFFFFF;
+  --border:rgba(20,23,26,.08);
+  --border-strong:rgba(20,23,26,.14);
+
+  --shadow-sm:0 2px 8px rgba(15,23,42,.05);
+  --shadow-md:0 8px 24px rgba(15,23,42,.08);
 }
 
-* {
+*{
   box-sizing:border-box;
   -webkit-tap-highlight-color:transparent;
 }
 
-html {
-  -webkit-text-size-adjust:100%;
+html{
   scroll-behavior:smooth;
-  background:#8fd9f0;
+  -webkit-text-size-adjust:100%;
+  background:var(--bg);
 }
 
-body {
+body{
   margin:0;
   padding:0;
-  background:transparent;
+  min-height:100dvh;
   color:var(--ink);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Inter,Arial,sans-serif;
+  background:
+    radial-gradient(120% 420px at 50% 0%, #E3F3F0 0%, rgba(227,243,240,0) 70%),
+    var(--bg);
   -webkit-font-smoothing:antialiased;
 }
 
-a { text-decoration:none; color:inherit; }
-button { font:inherit; }
-:focus-visible { outline:2px solid var(--blue); outline-offset:3px; }
+h1,h2,h3,p{margin:0}
+a{text-decoration:none;color:inherit}
+button{font:inherit;border:0;background:none;padding:0;cursor:pointer;color:inherit}
 
-/* ===== WATER BACKGROUND (static filter + cheap transform drift) ===== */
-
-        .sky {
-            position: fixed;
-            inset: 0;
-            z-index: -1;
-            overflow: hidden;
-            pointer-events: none;
-            background: linear-gradient(180deg, #e0e4e6 0%, #accfda 50%, #d9f2f4 100%);
-        }
-
-/* ---------- PAGE LOAD ---------- */
-@keyframes fadeUp   { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:none} }
-@keyframes fadeDown { from{opacity:0;transform:translateY(-16px)} to{opacity:1;transform:none} }
-@keyframes popIn    { 0%{opacity:0;transform:scale(.6)} 70%{transform:scale(1.08)} 100%{opacity:1;transform:scale(1)} }
-@keyframes floatY   { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-4px)} }
-@keyframes shimmer  { 0%{background-position:-200% 0} 100%{background-position:200% 0} }
-@keyframes bump     { 0%{transform:scale(1)} 40%{transform:scale(1.35)} 100%{transform:scale(1)} }
-@keyframes flyCart  { to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:.2} }
-@keyframes rippleAnim { to{transform:scale(3.2);opacity:0} }
- 
-.welcome.brand{animation:fadeDown .6s cubic-bezier(.2,.8,.2,1) both}
-.brand-logo{animation:floatY 3.5s ease-in-out infinite}
-.search-box{animation:fadeUp .6s .1s cubic-bezier(.2,.8,.2,1) both}
-.carousel{animation:fadeUp .6s .2s cubic-bezier(.2,.8,.2,1) both}
-.navbar{animation:fadeUp .6s .4s cubic-bezier(.2,.8,.2,1) both}
- 
-/* category tiles pop in one by one */
-.cat-tile{animation:popIn .5s cubic-bezier(.2,.8,.2,1) both}
-.cat-tile:nth-child(1){animation-delay:.25s}
-.cat-tile:nth-child(2){animation-delay:.32s}
-.cat-tile:nth-child(3){animation-delay:.39s}
-.cat-tile:nth-child(4){animation-delay:.46s}
-.cat-tile:nth-child(5){animation-delay:.53s}
-.cat-tile:nth-child(n+6){animation-delay:.6s}
-.cat-tile:active .cat-img{transform:scale(.92)}
- 
-/* ---------- SCROLL REVEAL (class added by JS) ---------- */
-.reveal{opacity:0;transform:translateY(26px) scale(.98);
-  transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
-.reveal.in{opacity:1;transform:none}
- 
-.cat-title span{transform-origin:left;transform:scaleX(0);transition:transform .8s .15s ease}
-.category.in-view .cat-title span{transform:scaleX(1)}
- 
-/* ---------- FOOD CARD INTERACTION ---------- */
-.food-card{transition:transform .25s ease,box-shadow .25s ease}
-.food-card:active{transform:scale(.98)}
-@media (hover:hover){
-  .food-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.14)}
-  .food-card:hover .media img{transform:scale(1.08)}
-}
-.media img{transition:transform .5s ease}
- 
-/* image shimmer while loading */
-.media.loading{background:linear-gradient(90deg,rgba(255,255,255,.25) 25%,rgba(255,255,255,.6) 50%,rgba(255,255,255,.25) 75%);
-  background-size:200% 100%;animation:shimmer 1.3s infinite}
-.media img{opacity:0;transition:opacity .5s ease,transform .5s ease}
-.media img.loaded{opacity:1}
- 
-/* bestseller tag gentle pulse */
-.tag{animation:floatY 2.6s ease-in-out infinite}
- 
-/* ---------- BUTTON RIPPLE + FLY-TO-CART ---------- */
-.add-btn{overflow:hidden}
-.ripple{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;
-  background:rgba(255,255,255,.55);transform:scale(0);animation:rippleAnim .6s ease-out;pointer-events:none}
-.fly-dot{position:fixed;z-index:100;width:18px;height:18px;border-radius:50%;
-  background:linear-gradient(135deg,#8B5E3C,#4B2E1F);box-shadow:0 4px 10px rgba(0,0,0,.3);
-  pointer-events:none;animation:flyCart .75s cubic-bezier(.5,-.2,.7,.4) forwards}
-.nav-item.bump svg{animation:bump .45s ease}
-.nav-item span.count-bump{display:inline-block;animation:bump .45s ease}
- 
-/* nav item press + active bounce */
-.nav-item{transition:transform .2s ease,background .25s ease,color .25s ease}
-.nav-item:active{transform:scale(.9)}
- 
-/* toast slides up with bounce */
-.toast{transition:opacity .3s ease,transform .4s cubic-bezier(.2,1.4,.4,1)}
- 
-/* search focus glow */
-.search-inner{transition:box-shadow .3s ease,transform .3s ease}
-.search-inner:focus-within{transform:scale(1.02);
-  box-shadow:0 10px 30px rgba(111,78,55,.25),0 0 0 3px rgba(111,78,55,.18)}
- 
-/* search results fade */
-.food-card.search-in{animation:fadeUp .35s ease both}
- 
-/* carousel active slide scale */
-.slide{transition:transform .5s ease,opacity .5s ease}
-.dots i{transition:width .3s cubic-bezier(.2,.8,.2,1),background .3s}
- 
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .reveal{opacity:1;transform:none}
-  .media img{opacity:1}
+:focus-visible{
+  outline:2px solid var(--sky);
+  outline-offset:2px;
 }
 
-.water {
-  position:absolute;
-  inset:-8%;
-  width:116%;
-  height:116%;
-  will-change:transform;
-  animation:drift 40s ease-in-out infinite alternate;
-}
-
-@keyframes drift {
-  to { transform:translate3d(-4%,-3%,0); }
-}
-
-/* ===== SHARED PANEL LOOK (no blur = no lag) ===== */
-
-.header-inner,
-.refresh-note,
-.order-card,
-.empty,
-.back-link {
-  border:1px solid rgba(255,255,255,.75);
-  background:rgba(255,255,255,.82);
-  box-shadow:0 4px 14px rgba(73,48,31,.06);
-}
-
-/* ===== HEADER ===== */
-
-.header {
-  padding:calc(14px + env(safe-area-inset-top, 0px)) 16px 0;
-}
-
-.header-inner,
-.main {
+.page{
+  width:100%;
   max-width:480px;
+  min-height:100dvh;
   margin:0 auto;
+  padding:0 16px calc(104px + env(safe-area-inset-bottom));
 }
 
-.header-inner {
-  padding:16px 16px 18px;
-  border-radius:18px;
+@media (min-width:600px){
+  body{
+    max-width:480px;
+    margin:0 auto;
+    box-shadow:0 0 0 1px var(--border),0 20px 60px rgba(15,23,42,.08);
+  }
 }
 
-.topline {
+/* ---------- STICKY HEADER ---------- */
+.header{
+  position:sticky;
+  top:0;
+  z-index:25;
+  margin:0 -16px 14px;
+  padding:calc(14px + env(safe-area-inset-top)) 16px 12px;
   display:flex;
+  align-items:center;
   justify-content:space-between;
+  gap:12px;
+  background:rgba(244,246,245,.88);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+}
+
+.header-left{
+  display:flex;
   align-items:center;
   gap:12px;
+  min-width:0;
 }
 
-.brand {
-  color:var(--muted);
-  font-size:12px;
-  font-weight:700;
-}
-
-.table-chip {
-  padding:7px 12px;
-  border:1px solid var(--line);
-  border-radius:20px;
-  background:var(--sand);
-  color:var(--brown);
-  font-size:12px;
-  font-weight:700;
-  white-space:nowrap;
-}
-
-.header h1 {
-  margin:16px 0 6px;
+.back{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  width:40px;
+  height:40px;
+  border-radius:14px;
+  background:var(--surface);
+  border:1px solid var(--border-strong);
+  box-shadow:var(--shadow-sm);
   color:var(--ink);
-  font-size:27px;
+  transition:transform .12s;
+}
+
+.back:active{transform:scale(.94)}
+
+.header-content{min-width:0}
+
+.header h1{
+  font-size:19px;
   font-weight:800;
-  letter-spacing:-.7px;
+  letter-spacing:-.3px;
   line-height:1.2;
 }
 
-.header p {
-  margin:0;
-  color:var(--muted);
-  font-size:14px;
-  line-height:1.5;
-}
-
-/* ===== MAIN ===== */
-
-.main {
-  padding:16px 16px calc(104px + env(safe-area-inset-bottom, 0px));
-}
-
-.refresh-note {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  margin-bottom:16px;
-  padding:11px 13px;
-  border-radius:14px;
-  color:var(--muted);
+.header-sub{
   font-size:12px;
+  color:var(--muted);
+  margin-top:2px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
 }
 
-.live-dot {
-  position:relative;
+.table-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
   flex-shrink:0;
-  width:8px;
-  height:8px;
+  background:var(--surface);
+  border:1px solid var(--border-strong);
+  box-shadow:var(--shadow-sm);
+  color:var(--ink);
+  font-size:12px;
+  font-weight:700;
+  padding:7px 11px;
+  border-radius:999px;
+}
+
+.table-dot{
+  width:7px;
+  height:7px;
   border-radius:50%;
   background:var(--green);
+  box-shadow:0 0 0 3px rgba(22,163,74,.18);
 }
 
-.live-dot::after,
-.step.current .step-icon::after {
-  content:"";
-  position:absolute;
-  inset:-4px;
-  border:2px solid currentColor;
-  border-radius:50%;
-  opacity:0;
-  animation:ring 2s ease-out infinite;
-}
-
-.live-dot::after { color:var(--green); }
-
-@keyframes ring {
-  0%   { transform:scale(.7); opacity:.55; }
-  100% { transform:scale(1.5); opacity:0; }
-}
-
-.section-heading {
-  margin:0 0 12px 4px;
-  color:var(--ink);
-  font-size:18px;
-  font-weight:750;
-  letter-spacing:-.2px;
-}
-
-/* ===== ORDER CARD ===== */
-
-.order-card {
+/* ---------- LIVE REFRESH BAR ---------- */
+.refresh-note{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  box-shadow:var(--shadow-sm);
+  border-radius:14px;
+  padding:10px 13px;
+  font-size:12px;
+  color:var(--muted);
   margin-bottom:16px;
-  padding:16px;
-  border-radius:18px;
 }
 
-.order-head {
+.refresh-left{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-width:0;
+}
+
+.live-dot{
+  width:8px;
+  height:8px;
+  background:var(--green);
+  border-radius:50%;
+  flex-shrink:0;
+  animation:livePulse 2s infinite;
+}
+
+@keyframes livePulse{
+  0%{box-shadow:0 0 0 0 rgba(22,163,74,.45)}
+  70%{box-shadow:0 0 0 7px rgba(22,163,74,0)}
+  100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}
+}
+
+.refresh-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:6px 10px;
+  border-radius:10px;
+  background:#F0F9FF;
+  color:var(--sky-dark);
+  font-size:11.5px;
+  font-weight:750;
+  flex-shrink:0;
+  transition:transform .12s,background .15s;
+}
+
+.refresh-btn:active{transform:scale(.95)}
+.refresh-btn.spinning svg{animation:spin .65s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.section-heading{
+  font-size:12px;
+  font-weight:750;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+  color:var(--muted);
+  margin:0 2px 10px;
+}
+
+/* ---------- ORDER CARD ---------- */
+.order-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:16px;
+  margin-bottom:14px;
+  box-shadow:var(--shadow-sm);
+}
+
+.order-head{
   display:flex;
   justify-content:space-between;
   align-items:flex-start;
   gap:10px;
 }
 
-.order-label {
-  margin-bottom:5px;
+.order-label{
+  font-size:11px;
+  font-weight:700;
   color:var(--muted);
-  font-size:11px;
+  letter-spacing:.3px;
+  margin-bottom:3px;
 }
 
-.order-id {
+.order-id{
   font-size:20px;
-  font-weight:750;
-  letter-spacing:.2px;
+  font-weight:850;
+  letter-spacing:-.3px;
+  color:var(--ink);
 }
 
-.status-pill {
-  display:inline-block;
-  padding:7px 11px;
-  border-radius:20px;
-  background:var(--sand);
-  color:#75400f;
-  font-size:11px;
-  font-weight:750;
+.status-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 11px;
+  border-radius:999px;
+  font-size:11.5px;
+  font-weight:800;
+  background:var(--brand-light);
+  color:var(--brand);
   white-space:nowrap;
 }
-.status-preparing { background:#fff0d6; color:#995b00; }
-.status-ready     { background:#ddf5e5; color:#176c39; }
-.status-completed { background:#ddf5e5; color:#176c39; }
-.status-cancelled { background:#fce5e2; color:#ad3027; }
 
-.order-meta {
+.status-pill::before{
+  content:"";
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:currentColor;
+}
+
+.status-preparing{background:#FEF3C7;color:#B45309}
+.status-ready{background:#E0F2FE;color:#0369A1}
+.status-completed{background:#DCFCE7;color:#15803D}
+.status-cancelled{background:#FEE2E2;color:#B91C1C}
+
+.order-meta{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:10px;
-  margin:15px 0 18px;
-  padding:12px;
-  border-radius:12px;
-  background:#faf2e7;
+  background:#F8FAFC;
+  border:1px solid var(--border);
+  padding:11px 12px;
+  border-radius:14px;
+  margin:14px 0 16px;
 }
 
-.meta-label {
-  margin-bottom:5px;
-  color:var(--muted);
+.meta-label{
   font-size:11px;
+  font-weight:650;
+  color:var(--muted);
+  margin-bottom:3px;
 }
 
-.meta-value {
+.meta-value{
   font-size:14px;
-  font-weight:700;
+  font-weight:800;
+  color:var(--ink);
   overflow-wrap:anywhere;
 }
 
-.order-meta > div:first-child .meta-value {
-  color:var(--green);
-  font-weight:800;
-}
-
-/* ===== TRACKER ===== */
-
-.tracker-title {
-  margin-bottom:18px;
-  font-size:13px;
+/* ---------- TRACKER ---------- */
+.tracker-title{
+  font-size:12.5px;
   font-weight:750;
+  color:var(--ink);
+  margin-bottom:14px;
 }
 
-.tracker {
+.tracker{
   display:flex;
   align-items:flex-start;
   width:100%;
-  margin-bottom:16px;
+  margin-bottom:14px;
 }
 
-.step {
-  flex:0 0 64px;
-  width:64px;
+.step{
+  width:62px;
+  flex:0 0 62px;
   display:flex;
   flex-direction:column;
   align-items:center;
-  gap:7px;
   text-align:center;
+  gap:6px;
 }
 
-.step-icon {
-  position:relative;
-  z-index:1;
+.step-icon{
+  width:32px;
+  height:32px;
+  border-radius:50%;
   display:flex;
   justify-content:center;
   align-items:center;
-  width:34px;
-  height:34px;
-  border:2px solid #e5d6c5;
-  border-radius:50%;
-  background:#f0e7dc;
-  color:#9a8877;
-  font-size:15px;
+  background:#F1F5F9;
+  border:2px solid #CBD5E1;
+  color:#94A3B8;
+  font-size:13px;
   font-weight:800;
+  position:relative;
+  z-index:1;
 }
 
-.step.done .step-icon {
-  border-color:var(--green);
+.step.done .step-icon{
   background:var(--green);
+  border-color:var(--green);
   color:#fff;
 }
 
-.step.current .step-icon {
-  border-color:var(--blue);
-  background:linear-gradient(135deg,var(--aqua),var(--blue-dark));
+.step.current .step-icon{
+  background:var(--sky);
+  border-color:var(--sky);
   color:#fff;
+  box-shadow:0 0 0 5px rgba(14,165,233,.20);
+  animation:stepPulse 2s infinite;
 }
 
-.step.current .step-icon::after { color:var(--blue); }
-
-/* the last step, once reached, is finished: green and still */
-.step:last-child.current .step-icon {
-  border-color:var(--green);
+.step.done.current.is-completed .step-icon{
   background:var(--green);
+  border-color:var(--green);
+  box-shadow:0 0 0 5px rgba(22,163,74,.18);
+  animation:none;
 }
-.step:last-child.current .step-icon::after { display:none; }
 
-.step-label {
-  color:#988575;
-  font-size:10px;
+@keyframes stepPulse{
+  0%{box-shadow:0 0 0 0 rgba(14,165,233,.45)}
+  70%{box-shadow:0 0 0 8px rgba(14,165,233,0)}
+  100%{box-shadow:0 0 0 0 rgba(14,165,233,0)}
+}
+
+.step-label{
+  font-size:10.5px;
+  line-height:1.3;
+  color:var(--muted);
   font-weight:600;
-  line-height:1.35;
 }
 
 .step.done .step-label,
-.step.current .step-label { color:var(--ink); }
-
-.track-line {
-  flex:1;
-  min-width:4px;
-  height:3px;
-  margin-top:16px;
-  border-radius:5px;
-  background:#e5d6c5;
-}
-.track-line.done { background:var(--green); }
-
-.details-note {
-  margin-bottom:4px;
-  padding:10px 12px;
-  border-radius:12px;
-  background:rgba(15,154,130,.09);
+.step.current .step-label{
   color:var(--ink);
-  font-size:12px;
-  line-height:1.5;
-}
-
-.cancelled-box {
-  margin-bottom:15px;
-  padding:13px;
-  border:1px solid #f2c7c2;
-  border-radius:12px;
-  background:#fff0ee;
-  color:#a52a22;
-  font-size:13px;
-  line-height:1.5;
-}
-
-/* ===== ITEMS ===== */
-
-.items-heading {
-  margin:15px 0 9px;
-  font-size:12px;
   font-weight:750;
 }
 
-.food-row {
+.track-line{
+  height:3px;
+  flex:1;
+  min-width:6px;
+  background:#E2E8F0;
+  margin-top:15px;
+  border-radius:999px;
+}
+
+.track-line.done{background:var(--green)}
+
+/* STATUS DETAILS CALLOUT */
+.details-note{
+  padding:11px 13px;
+  border-radius:12px;
+  font-size:12.5px;
+  font-weight:600;
+  line-height:1.45;
+  margin-bottom:14px;
+  background:#F0F9FF;
+  border:1px solid #BAE6FD;
+  color:#0369A1;
+}
+
+.details-note.note-preparing{
+  background:#FFFBEB;
+  border-color:#FDE68A;
+  color:#B45309;
+}
+
+.details-note.note-ready,
+.details-note.note-completed{
+  background:#ECFDF5;
+  border-color:#A7F3D0;
+  color:#065F46;
+}
+
+.cancelled-box{
+  background:#FEF2F2;
+  color:#B91C1C;
+  border:1px solid #FECACA;
+  border-radius:12px;
+  padding:12px 13px;
+  font-size:12.5px;
+  line-height:1.5;
+  margin-bottom:14px;
+}
+
+/* ITEMS LIST */
+.items-heading{
+  font-size:12px;
+  font-weight:750;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:.4px;
+  margin:14px 0 8px;
+}
+
+.food-row{
   display:flex;
   justify-content:space-between;
+  align-items:center;
   gap:12px;
   padding:8px 0;
-  border-bottom:1px dashed var(--line);
-  font-size:12px;
-  line-height:1.5;
+  border-bottom:1px dashed var(--border-strong);
+  font-size:13px;
+  line-height:1.45;
 }
-.food-row:last-child { border-bottom:0; }
-.food-row > span:last-child {
-  color:var(--green);
-  font-weight:750;
-}
-.food-name { font-weight:650; }
-.food-qty { color:var(--muted); }
 
-.order-footer {
+.food-row:last-child{border-bottom:0}
+
+.food-left{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+}
+
+.food-qty-badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:2px 7px;
+  border-radius:7px;
+  background:var(--brand-light);
+  color:var(--brand);
+  font-size:11.5px;
+  font-weight:800;
+  flex-shrink:0;
+}
+
+.food-name{
+  font-weight:700;
+  color:var(--ink);
+  overflow-wrap:anywhere;
+}
+
+.food-sub{
+  font-weight:750;
+  color:var(--ink);
+  white-space:nowrap;
+}
+
+/* FOOTER BUTTONS */
+.order-footer{
   display:flex;
   gap:10px;
-  margin-top:17px;
+  margin-top:16px;
 }
 
-/* ===== BUTTONS (same aqua gradient as the cart's Place Order) ===== */
-
-.btn {
+.btn{
   flex:1;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  text-align:center;
+  min-height:44px;
+  border-radius:13px;
+  padding:10px 12px;
+  font-size:13px;
+  font-weight:750;
+  transition:transform .12s,filter .15s;
+}
+
+.btn:active{transform:scale(.97)}
+
+.btn-secondary{
+  background:var(--brand-light);
+  color:var(--brand);
+  border:1px solid rgba(92,58,36,.15);
+}
+
+.btn-primary{
+  background:linear-gradient(135deg,#38BDF8 0%,#0EA5E9 50%,#0284C7 100%);
+  color:#fff;
+  box-shadow:0 6px 16px rgba(14,165,233,.28);
+}
+
+.btn-brown{
+  background:linear-gradient(135deg,#6F4E37,#4B2E1F);
+  color:#fff;
+  box-shadow:0 6px 16px rgba(92,58,36,.22);
+}
+
+/* EMPTY STATE */
+.empty{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:24px;
+  box-shadow:var(--shadow-sm);
+  text-align:center;
+  padding:42px 20px;
+  margin-top:12px;
+}
+
+.empty-icon{
+  width:64px;
+  height:64px;
+  margin:0 auto 14px;
+  border-radius:20px;
+  background:#E0F2FE;
+  color:var(--sky-dark);
   display:flex;
   align-items:center;
   justify-content:center;
-  min-height:44px;
-  padding:10px;
-  border-radius:14px;
-  text-align:center;
-  font-size:13px;
-  font-weight:750;
-  transition:transform .15s ease, filter .2s ease;
-}
-.btn:active { transform:scale(.97); }
-
-.btn-primary {
-  background:linear-gradient(135deg,#0f9a82 0%,#1286a8 55%,#126f9c 100%);
-  color:#fff;
-  box-shadow:0 8px 20px rgba(18,111,156,.28),inset 0 1px 1px rgba(255,255,255,.55);
 }
 
-.btn-secondary {
-  border:1px solid var(--line);
-  background:#fff;
-  color:var(--brown);
-}
-
-/* ===== EMPTY + BACK LINK ===== */
-
-.empty {
-  padding:34px 20px;
-  border-radius:18px;
-  text-align:center;
-}
-.empty-icon { margin-bottom:12px; font-size:38px; }
-.empty h2 { margin:0 0 8px; font-size:19px; }
-.empty p {
-  margin:0 0 20px;
+.empty h2{font-size:19px;font-weight:800;margin-bottom:6px}
+.empty p{
   color:var(--muted);
-  font-size:13px;
-  line-height:1.6;
-}
-.empty .btn { max-width:220px; margin:0 auto; }
-
-.back-link {
-  display:block;
-  margin:6px auto 0;
-  padding:13px;
-  border-radius:14px;
-  color:var(--brown);
-  text-align:center;
-  font-size:13px;
-  font-weight:750;
+  font-size:13.5px;
+  line-height:1.55;
+  margin:0 0 20px;
 }
 
-/* ===== NAVBAR (same as menu.html and cart.html) ===== */
-
-.navbar {
+/* ---------- BOTTOM NAVBAR (matches menu.html) ---------- */
+.navbar{
   position:fixed;
   left:12px;
   right:12px;
-  bottom:calc(12px + env(safe-area-inset-bottom, 0px));
-  z-index:50;
+  bottom:calc(10px + env(safe-area-inset-bottom));
+  z-index:30;
   display:flex;
   justify-content:space-around;
-  padding:8px;
-  border:1px solid rgba(0,0,0,.15);
-  border-radius:26px;
-  background:linear-gradient(145deg,rgba(255,255,255,.80),rgba(235,255,250,.50));
-  box-shadow:0 8px 24px rgba(0,0,0,.08),0 2px 6px rgba(0,0,0,.05);
-  -webkit-backdrop-filter:blur(14px) saturate(150%);
-  backdrop-filter:blur(14px) saturate(150%);
+  padding:6px;
+  border-radius:22px;
+  background:rgba(255,255,255,.92);
+  border:1px solid var(--border-strong);
+  box-shadow:var(--shadow-md);
+  -webkit-backdrop-filter:blur(16px);
+  backdrop-filter:blur(16px);
 }
 
-.nav-item {
+@media (min-width:600px){
+  .navbar{
+    max-width:456px;
+    left:50%;
+    right:auto;
+    width:calc(100% - 24px);
+    transform:translateX(-50%);
+  }
+}
+
+.nav-item{
+  position:relative;
   flex:1;
   display:flex;
   flex-direction:column;
   align-items:center;
+  justify-content:center;
   gap:3px;
   padding:8px 4px;
-  border-radius:18px;
-  color:#666666;
+  border-radius:16px;
   font-size:11px;
   font-weight:650;
-  text-decoration:none;
+  color:var(--muted);
 }
 
-.nav-item.active {
-  background:rgba(255,255,255,.7);
-  color:#111111;
-}
-
-.nav-item svg {
-  width:22px;
-  height:22px;
+.nav-item svg{
+  width:21px;
+  height:21px;
   fill:none;
   stroke:currentColor;
-  stroke-width:1.7;
+  stroke-width:1.8;
   stroke-linecap:round;
   stroke-linejoin:round;
 }
 
-@media (min-width:600px) {
-  .navbar { max-width:456px; margin:0 auto; }
+.nav-item.active{
+  color:var(--brand);
+  background:var(--brand-light);
 }
 
-@media (max-width:360px) {
-  .header, .main { padding-right:10px; padding-left:10px; }
-  .order-card { padding:13px; }
-  .step { flex-basis:54px; width:54px; }
-  .step-icon { width:30px; height:30px; }
-  .track-line { margin-top:14px; }
-  .step-label { font-size:9px; }
-  .order-id { font-size:18px; }
-  .header h1 { font-size:23px; }
+.nav-icon-wrap{
+  position:relative;
+  display:inline-flex;
 }
 
-@media (prefers-reduced-motion:reduce) {
-  html { scroll-behavior:auto; }
-  .water,
-  .live-dot::after,
-  .step.current .step-icon::after { animation:none !important; }
-  * { transition:none !important; }
-}
-
-/* ===== PREMIUM ORDER PROGRESSION ===== */
-
-.order-card {
-  overflow: hidden;
-  position: relative;
-  transition: transform .35s ease, box-shadow .35s ease;
-}
-
-.order-card.status-updated {
-  animation: cardUpdate .65s ease;
-}
-
-@keyframes cardUpdate {
-  0% { transform: scale(.985); box-shadow: 0 0 0 rgba(18,134,168,0); }
-  50% { transform: scale(1.008); box-shadow: 0 0 28px rgba(18,134,168,.22); }
-  100% { transform: scale(1); }
-}
-
-.step-icon {
-  transition: all .45s cubic-bezier(.2,.8,.2,1);
-}
-
-.step.done .step-icon {
-  animation: stepComplete .55s cubic-bezier(.2,.8,.2,1);
-}
-
-@keyframes stepComplete {
-  0% { transform: scale(.5) rotate(-25deg); }
-  65% { transform: scale(1.2) rotate(8deg); }
-  100% { transform: scale(1) rotate(0); }
-}
-
-.step.current .step-icon {
-  box-shadow: 0 0 0 5px rgba(18,134,168,.12),
-              0 0 18px rgba(18,134,168,.35);
-  animation: activePulse 2s ease-in-out infinite;
-}
-
-.step:last-child.current .step-icon {
-  box-shadow: 0 0 0 5px rgba(46,125,79,.12),
-              0 0 18px rgba(46,125,79,.28);
-  animation: completedPulse 1.5s ease-in-out 2;
-}
-
-@keyframes activePulse {
-  0%,100% { transform: scale(1); }
-  50% { transform: scale(1.08); }
-}
-
-@keyframes completedPulse {
-  0% { transform: scale(.85); }
-  50% { transform: scale(1.2); }
-  100% { transform: scale(1); }
-}
-
-.track-line {
-  position: relative;
-  overflow: hidden;
-  transition: background .6s ease;
-}
-
-.track-line.done::after {
-  content:"";
+.cart-badge{
   position:absolute;
-  inset:0;
-  background:linear-gradient(90deg, transparent, rgba(255,255,255,.8), transparent);
-  animation:lineShine 1.2s ease;
+  top:-5px;
+  right:-9px;
+  min-width:17px;
+  height:17px;
+  padding:0 5px;
+  border-radius:999px;
+  background:var(--red);
+  color:#fff;
+  font-size:10px;
+  font-weight:800;
+  line-height:17px;
+  text-align:center;
+  border:1.5px solid #fff;
 }
 
-@keyframes lineShine {
-  from { transform:translateX(-100%); }
-  to { transform:translateX(100%); }
+.cart-badge[hidden]{display:none}
+
+@media (max-width:360px){
+  .order-card{padding:14px}
+  .step{width:54px;flex-basis:54px}
+  .step-icon{width:30px;height:30px}
+  .track-line{margin-top:14px}
+  .step-label{font-size:9.5px}
+  .order-id{font-size:18px}
 }
 
-.status-pill {
-  transition:all .4s ease;
-}
-
-.status-ready {
-  animation:readyBadge 1.5s ease-in-out infinite;
-}
-
-@keyframes readyBadge {
-  0%,100% { box-shadow:0 0 0 rgba(46,125,79,0); }
-  50% { box-shadow:0 0 12px rgba(46,125,79,.25); }
-}
-
-.status-completed {
-  box-shadow:0 0 12px rgba(46,125,79,.18);
-}
-
-.details-note {
-  transition:all .35s ease;
-  animation:noteEnter .45s ease;
-}
-
-@keyframes noteEnter {
-  from { opacity:0; transform:translateY(8px); }
-  to { opacity:1; transform:translateY(0); }
-}
-
-/* Celebration confetti */
-
-.confetti-piece {
-  position:fixed;
-  top:-20px;
-  z-index:9999;
-  pointer-events:none;
-  width:8px;
-  height:12px;
-  border-radius:2px;
-  animation:confettiFall 2.8s ease-in forwards;
-}
-
-@keyframes confettiFall {
-  0% { transform:translate3d(0,-10px,0) rotate(0); opacity:1; }
-  100% { transform:translate3d(var(--fall-x),105vh,0) rotate(720deg); opacity:0; }
-}
-
-@media (prefers-reduced-motion:reduce) {
-  .step.done .step-icon,
-  .step.current .step-icon,
-  .status-ready,
-  .track-line.done::after,
-  .details-note,
-  .order-card.status-updated {
-    animation:none !important;
+@media (prefers-reduced-motion:reduce){
+  *{
+    scroll-behavior:auto!important;
+    animation:none!important;
+    transition:none!important;
   }
 }
-@keyframes cardIn{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@keyframes lineFill{from{background-size:0% 100%}to{background-size:100% 100%}}
-@keyframes stepPop{0%{transform:scale(.4)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
-@keyframes ring{0%{box-shadow:0 0 0 0 rgba(138,75,28,.45)}100%{box-shadow:0 0 0 14px rgba(138,75,28,0)}}
-@keyframes liveBlink{0%,100%{box-shadow:0 0 0 0 rgba(37,131,77,.5)}50%{box-shadow:0 0 0 7px rgba(37,131,77,0)}}
-@keyframes flashCard{0%{box-shadow:0 0 0 0 rgba(138,75,28,.5)}100%{box-shadow:0 0 0 18px rgba(138,75,28,0)}}
-@keyframes drawCircle{to{stroke-dashoffset:0}}
-@keyframes drawCheck{to{stroke-dashoffset:0}}
-@keyframes confettiFall{
-  0%{transform:translate3d(0,-10vh,0) rotate(0);opacity:1}
-  100%{transform:translate3d(var(--x),110vh,0) rotate(var(--r));opacity:.9}
-}
- 
-/* header + cards */
-.header{animation:fadeIn .6s ease both}
-.refresh-note{animation:cardIn .5s .1s both}
-.live-dot{animation:liveBlink 1.8s infinite}
-.order-card{animation:cardIn .6s cubic-bezier(.2,.8,.2,1) both;transition:transform .2s ease,box-shadow .2s ease}
-#ordersList .order-card:nth-child(2){animation-delay:.12s}
-#ordersList .order-card:nth-child(3){animation-delay:.24s}
-#ordersList .order-card:nth-child(n+4){animation-delay:.36s}
-.order-card.updated{animation:flashCard .9s ease-out}
- 
-/* tracker: lines fill, steps pop one after another */
-.track-line.done{
-  background:linear-gradient(var(--green),var(--green)) no-repeat,#E5D6C5;
-  background-size:100% 100%;
-  animation:lineFill .7s ease both;
-}
-.tracker>:nth-child(2){animation-delay:.25s!important}
-.tracker>:nth-child(4){animation-delay:.55s!important}
-.tracker>:nth-child(6){animation-delay:.85s!important}
-.step.done .step-icon{animation:stepPop .5s cubic-bezier(.2,1.4,.4,1) both}
-.tracker>:nth-child(3) .step-icon{animation-delay:.3s}
-.tracker>:nth-child(5) .step-icon{animation-delay:.6s}
-.tracker>:nth-child(7) .step-icon{animation-delay:.9s}
-.step.current .step-icon{animation:stepPop .5s both,ring 1.6s .6s infinite}
-.order-card[data-status="completed"] .step-icon{background:var(--green);border-color:var(--green)}
-.order-card[data-status="completed"] .step.current .step-icon{animation:stepPop .6s .9s both}
- 
-/* status pill */
-.order-card[data-status="preparing"] .status-pill,
-.order-card[data-status="ready"] .status-pill{animation:ring 1.8s infinite}
- 
-/* note under tracker (this class had no style before) */
-.details-note{
-  background:#FFF9F0;border:1px dashed var(--line);border-radius:12px;
-  padding:11px 13px;font-size:12px;line-height:1.5;color:var(--muted);
-  animation:fadeIn .6s .5s both;
-}
- 
-/* items + buttons */
-.food-row{animation:fadeIn .5s .4s both}
-.btn{transition:transform .15s ease,opacity .15s ease}
-.btn:active{transform:scale(.95)}
- 
-/* completed celebration */
-.done-overlay{
-  position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;
-  background:rgba(59,42,32,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);padding:20px;
-}
-.done-overlay.show{display:flex;animation:fadeIn .3s ease}
-.done-card{
-  background:#fff;border-radius:26px;padding:28px 30px;text-align:center;max-width:300px;
-  box-shadow:0 20px 50px rgba(0,0,0,.3);animation:stepPop .6s cubic-bezier(.2,1.4,.4,1) both;
-}
-.done-card svg{width:88px;height:88px;margin-bottom:8px}
-.done-card circle{fill:none;stroke:var(--green);stroke-width:4;stroke-linecap:round;
-  stroke-dasharray:176;stroke-dashoffset:176;animation:drawCircle .6s .2s ease forwards}
-.done-card path{fill:none;stroke:var(--green);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;
-  stroke-dasharray:50;stroke-dashoffset:50;animation:drawCheck .4s .75s ease forwards}
-.done-card h2{margin:0 0 8px;font-size:21px}
-.done-card p{margin:0;font-size:13px;line-height:1.6;color:var(--muted)}
- 
-.confetti-layer{position:fixed;inset:0;z-index:101;pointer-events:none;overflow:hidden}
-.confetti-layer span{
-  position:absolute;top:0;border-radius:2px;
-  animation:confettiFall linear forwards;
-}
- 
-/* respect phones with "reduce motion" (keeps the popup, skips movement) */
-@media (prefers-reduced-motion:reduce){
-  .order-card,.header,.refresh-note,.step-icon,.track-line,.food-row,.details-note,.status-pill,.live-dot{animation:none!important}
-  .done-card,.done-card circle,.done-card path{animation:none!important;stroke-dashoffset:0}
-}
- 
 </style>
 </head>
 
 <body>
-<div class="sky" aria-hidden="true">
-  <svg class="water" preserveAspectRatio="none">
-    <filter id="water" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="3" seed="4" result="n1"/>
-      <feColorMatrix in="n1" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="a1"/>
-      <feComponentTransfer in="a1" result="l1">
-        <feFuncA type="table" tableValues="0 0 0 0 0 0 1 0 0 0 0 0 0"/>
-      </feComponentTransfer>
+<div class="page">
 
-      <feTurbulence type="fractalNoise" baseFrequency="0.018 0.026" numOctaves="2" seed="11" result="n2"/>
-      <feColorMatrix in="n2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="a2"/>
-      <feComponentTransfer in="a2" result="l2a">
-        <feFuncA type="table" tableValues="0 0 0 0 0 0 1 0 0 0 0 0 0"/>
-      </feComponentTransfer>
-      <feComponentTransfer in="l2a" result="l2">
-        <feFuncA type="linear" slope=".55"/>
-      </feComponentTransfer>
+  <header class="header">
+    <div class="header-left">
+      <a href="{% url 'menu' table.table_number %}" class="back" aria-label="Back to menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>
+        </svg>
+      </a>
+      <div class="header-content">
+        <h1>My Orders</h1>
+        <div class="header-sub">One &amp; Only Food Mall &middot; Live tracking</div>
+      </div>
+    </div>
 
-      <feMerge result="lines">
-        <feMergeNode in="l1"/>
-        <feMergeNode in="l2"/>
-      </feMerge>
-      <feGaussianBlur in="lines" stdDeviation="0.7" result="soft"/>
-      <feGaussianBlur in="lines" stdDeviation="4" result="glow"/>
-      <feMerge result="all">
-        <feMergeNode in="glow"/>
-        <feMergeNode in="soft"/>
-      </feMerge>
-      <feFlood flood-color="#ffffff"/>
-      <feComposite in2="all" operator="in"/>
-    </filter>
-    <rect width="100%" height="100%" fill="#fff" filter="url(#water)" opacity=".9"/>
-  </svg>
+    <div class="table-badge" aria-label="Table number">
+      <span class="table-dot" aria-hidden="true"></span>
+      <span>Table {{ table.table_number }}</span>
+    </div>
+  </header>
+
+  <main id="ordersLiveRoot">
+    <div class="refresh-note">
+      <div class="refresh-left">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span id="liveStatusText">Live updates every 10s</span>
+      </div>
+      <button type="button" class="refresh-btn" id="manualRefreshBtn">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/>
+          <path d="M21 3v5h-5"/>
+        </svg>
+        <span>Refresh</span>
+      </button>
+    </div>
+
+    <div id="ordersContent">
+      {% if orders %}
+        <h2 class="section-heading">Order History ({{ orders|length }})</h2>
+      {% endif %}
+
+      {% for order in orders %}
+      <section class="order-card" aria-label="Order #{{ order.id }}">
+        <div class="order-head">
+          <div>
+            <div class="order-label">ORDER NUMBER</div>
+            <div class="order-id">#{{ order.id }}</div>
+          </div>
+
+          <span class="status-pill
+            {% if order.status == 'preparing' %}status-preparing
+            {% elif order.status == 'ready' %}status-ready
+            {% elif order.status == 'completed' %}status-completed
+            {% elif order.status == 'cancelled' %}status-cancelled
+            {% endif %}">
+            {{ order.get_status_display }}
+          </span>
+        </div>
+
+        <div class="order-meta">
+          <div>
+            <div class="meta-label">TOTAL AMOUNT</div>
+            <div class="meta-value">&#8377;{{ order.total_amount }}</div>
+          </div>
+          <div>
+            <div class="meta-label">ORDERED ON</div>
+            <div class="meta-value">{{ order.order_time|date:"d M, h:i A" }}</div>
+          </div>
+        </div>
+
+        {% if order.status == "cancelled" %}
+          <div class="cancelled-box">
+            <strong>Order cancelled</strong><br>
+            This order has been cancelled. Please check with our staff if you need help.
+          </div>
+        {% else %}
+          <div class="tracker-title">Order progress</div>
+
+          <div class="tracker">
+            <div class="step {% if order.status == 'pending' or order.status == 'preparing' or order.status == 'ready' or order.status == 'completed' %}done{% endif %}{% if order.status == 'pending' %} current{% endif %}">
+              <div class="step-icon">
+                {% if order.status == "pending" or order.status == "preparing" or order.status == "ready" or order.status == "completed" %}&#10003;{% else %}1{% endif %}
+              </div>
+              <div class="step-label">Pending</div>
+            </div>
+
+            <div class="track-line {% if order.status == 'preparing' or order.status == 'ready' or order.status == 'completed' %}done{% endif %}"></div>
+
+            <div class="step {% if order.status == 'preparing' or order.status == 'ready' or order.status == 'completed' %}done{% endif %}{% if order.status == 'preparing' %} current{% endif %}">
+              <div class="step-icon">
+                {% if order.status == "preparing" or order.status == "ready" or order.status == "completed" %}&#10003;{% else %}2{% endif %}
+              </div>
+              <div class="step-label">Preparing</div>
+            </div>
+
+            <div class="track-line {% if order.status == 'ready' or order.status == 'completed' %}done{% endif %}"></div>
+
+            <div class="step {% if order.status == 'ready' or order.status == 'completed' %}done{% endif %}{% if order.status == 'ready' %} current{% endif %}">
+              <div class="step-icon">
+                {% if order.status == "ready" or order.status == "completed" %}&#10003;{% else %}3{% endif %}
+              </div>
+              <div class="step-label">Ready</div>
+            </div>
+
+            <div class="track-line {% if order.status == 'completed' %}done{% endif %}"></div>
+
+            <div class="step {% if order.status == 'completed' %}done current is-completed{% endif %}">
+              <div class="step-icon">
+                {% if order.status == "completed" %}&#10003;{% else %}4{% endif %}
+              </div>
+              <div class="step-label">Completed</div>
+            </div>
+          </div>
+
+          {% if order.status == "pending" %}
+            <div class="details-note">We've received your order. Our kitchen will start preparing it shortly.</div>
+          {% elif order.status == "preparing" %}
+            <div class="details-note note-preparing">Your food is being freshly prepared right now. Thanks for waiting!</div>
+          {% elif order.status == "ready" %}
+            <div class="details-note note-ready">Your order is ready! It will be served to Table {{ table.table_number }} shortly.</div>
+          {% elif order.status == "completed" %}
+            <div class="details-note note-completed">Order completed. Thank you for dining at One &amp; Only Food Mall!</div>
+          {% endif %}
+        {% endif %}
+
+        {% if order.items.all %}
+          <div class="items-heading">Items in this order</div>
+          {% for order_item in order.items.all %}
+            <div class="food-row">
+              <div class="food-left">
+                <span class="food-qty-badge">{{ order_item.quantity }}&times;</span>
+                <span class="food-name">{{ order_item.menu_item.name }}</span>
+              </div>
+              <span class="food-sub">&#8377;{{ order_item.subtotal }}</span>
+            </div>
+          {% endfor %}
+        {% endif %}
+
+        <div class="order-footer">
+          <a class="btn btn-secondary" href="{% url 'menu' table.table_number %}">Order More</a>
+          <a class="btn btn-primary" href="{% url 'cart' table.table_number %}">View Cart &rarr;</a>
+        </div>
+      </section>
+
+      {% empty %}
+      <div class="empty">
+        <div class="empty-icon" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/>
+            <path d="M9 8h6M9 12h6"/>
+          </svg>
+        </div>
+        <h2>No orders yet</h2>
+        <p>Once you place an order from the menu, you can track its live status right here.</p>
+        <a class="btn btn-primary" href="{% url 'menu' table.table_number %}" style="padding:13px 24px">Explore Menu &rarr;</a>
+      </div>
+      {% endfor %}
+    </div>
+  </main>
 </div>
 
-<header class="header">
-  <div class="header-inner">
-    <div class="topline">
-      <span class="brand">Creamy Creations</span>
-      <span class="table-chip">Table {{ table.table_number }}</span>
-    </div>
-    <h1>My Orders ☕</h1>
-    <p>Your order, your updates. Track every step right here.</p>
-  </div>
-</header>
-
-<main class="main">
-  <div class="refresh-note">
-    <span class="live-dot"></span>
-    <span>Order status refreshes automatically every 10 seconds.</span>
-  </div>
-
-  <h2 class="section-heading">Your order history</h2>
-
-  <div id="ordersList">
-
-  {% for order in orders %}
-  <section class="order-card"
-         data-order-id="{{ order.id }}"
-         data-order-status="{{ order.status }}">
-    <div class="order-head">
-      <div>
-        <div class="order-label">ORDER NUMBER</div>
-        <div class="order-id">#{{ order.id }}</div>
-      </div>
-
-      <span class="status-pill
-        {% if order.status == 'preparing' %}status-preparing
-        {% elif order.status == 'ready' %}status-ready
-        {% elif order.status == 'completed' %}status-completed
-        {% elif order.status == 'cancelled' %}status-cancelled
-        {% endif %}">
-        {{ order.get_status_display }}
-      </span>
-    </div>
-
-    <div class="order-meta">
-      <div>
-        <div class="meta-label">TOTAL AMOUNT</div>
-        <div class="meta-value">₹{{ order.total_amount }}</div>
-      </div>
-      <div>
-        <div class="meta-label">ORDERED ON</div>
-        <div class="meta-value">{{ order.order_time|date:"d M, h:i A" }}</div>
-      </div>
-    </div>
-
-    {% if order.status == "cancelled" %}
-      <div class="cancelled-box">
-        <strong>Order cancelled</strong><br>
-        This order has been cancelled. Please contact the cafe staff if you need help.
-      </div>
-    {% else %}
-      <div class="tracker-title">Order progress</div>
-
-      <div class="tracker">
-        <div class="step {% if order.status == 'pending' or order.status == 'preparing' or order.status == 'ready' or order.status == 'completed' %}done{% endif %}{% if order.status == 'pending' %} current{% endif %}">
-          <div class="step-icon">{% if order.status == "pending" or order.status == "preparing" or order.status == "ready" or order.status == "completed" %}✓{% else %}1{% endif %}</div>
-          <div class="step-label">Pending</div>
-        </div>
-
-        <div class="track-line {% if order.status == 'preparing' or order.status == 'ready' or order.status == 'completed' %}done{% endif %}"></div>
-
-        <div class="step {% if order.status == 'preparing' or order.status == 'ready' or order.status == 'completed' %}done{% endif %}{% if order.status == 'preparing' %} current{% endif %}">
-          <div class="step-icon">{% if order.status == "preparing" or order.status == "ready" or order.status == "completed" %}✓{% else %}2{% endif %}</div>
-          <div class="step-label">Preparing</div>
-        </div>
-
-        <div class="track-line {% if order.status == 'ready' or order.status == 'completed' %}done{% endif %}"></div>
-
-        <div class="step {% if order.status == 'ready' or order.status == 'completed' %}done{% endif %}{% if order.status == 'ready' %} current{% endif %}">
-          <div class="step-icon">{% if order.status == "ready" or order.status == "completed" %}✓{% else %}3{% endif %}</div>
-          <div class="step-label">Ready</div>
-        </div>
-
-        <div class="track-line {% if order.status == 'completed' %}done{% endif %}"></div>
-
-        <div class="step {% if order.status == 'completed' %}done current{% endif %}">
-          <div class="step-icon">{% if order.status == "completed" %}✓{% else %}4{% endif %}</div>
-          <div class="step-label">Completed</div>
-        </div>
-      </div>
-
-      {% if order.status == "pending" %}
-        <div class="details-note">We've received your order. The cafe will start preparing it soon.</div>
-      {% elif order.status == "preparing" %}
-        <div class="details-note">Your order is being freshly prepared. Thanks for waiting!</div>
-      {% elif order.status == "ready" %}
-        <div class="details-note">Your order is ready! Please check with the cafe staff.</div>
-      {% elif order.status == "completed" %}
-        <div class="details-note">Order completed. Thank you for choosing Creamy Creations!</div>
-      {% endif %}
-    {% endif %}
-
-    {% if order.items.all %}
-      <div class="items-heading">Items in this order</div>
-      {% for order_item in order.items.all %}
-        <div class="food-row">
-          <span>
-            <span class="food-name">{{ order_item.menu_item.name }}</span>
-            <span class="food-qty"> × {{ order_item.quantity }}</span>
-          </span>
-          <span>₹{{ order_item.subtotal }}</span>
-        </div>
-      {% endfor %}
-    {% endif %}
-
-    <div class="order-footer">
-      <a class="btn btn-secondary" href="{% url 'menu' table.table_number %}">Order more</a>
-      <a class="btn btn-primary" href="{% url 'menu' table.table_number %}">Back to menu</a>
-    </div>
-  </section>
-
-  {% empty %}
-  <div class="empty">
-    <div class="empty-icon">☕</div>
-    <h2>No orders yet</h2>
-    <p>Your placed orders will appear here with their live status and progress.</p>
-    <a class="btn btn-primary" href="{% url 'menu' table.table_number %}">Explore menu</a>
-  </div>
-  {% endfor %}
-
-  </div>
-
-  <a class="back-link" href="{% url 'menu' table.table_number %}">← Back to Creamy Creations menu</a>
-</main>
-
+<!-- BOTTOM NAVIGATION -->
 <nav class="navbar" aria-label="Main">
   <a href="{% url 'menu' table.table_number %}" class="nav-item">
     <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
-    <span>Home</span>
+    <span>Menu</span>
   </a>
-  <a href="{% url 'my_orders' table.table_number %}" class="nav-item active" aria-current="page">
+  <a href="{% url 'my_orders' table.table_number %}" class="nav-item active">
     <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>
     <span>My Orders</span>
   </a>
   <a href="{% url 'cart' table.table_number %}" class="nav-item">
-    <svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L21 8H6"/></svg>
-    <span>View Cart{% if cart_count %} ({{ cart_count }}){% endif %}</span>
+    <span class="nav-icon-wrap">
+      <svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L21 8H6"/></svg>
+      <span class="cart-badge" id="navCartBadge" {% if not cart_count %}hidden{% endif %}>{{ cart_count|default:0 }}</span>
+    </span>
+    <span>Cart</span>
   </a>
 </nav>
-<div class="done-overlay" id="doneOverlay" role="status" aria-live="polite">
-  <div class="done-card">
-    <svg viewBox="0 0 64 64" aria-hidden="true">
-      <circle cx="32" cy="32" r="28"/>
-      <path d="M19 33 L28 42 L45 24"/>
-    </svg>
-    <h2>Order Completed!</h2>
-    <p>Order <strong id="doneOrderNo"></strong> is done.<br>Thank you for choosing Creamy Creations ☕</p>
-  </div>
-</div>
+
 <script>
+document.addEventListener("DOMContentLoaded", function () {
+  const TABLE_NUMBER = "{{ table.table_number|escapejs }}";
+  const SERVER_CART_COUNT = parseInt("{{ cart_count|default:0 }}", 10) || 0;
+  const STORAGE_KEY = "oofm_cart_t_" + TABLE_NUMBER;
 
-(function () {
-    "use strict";
+  /* Keep bottom nav Cart badge synced with localStorage + server cart */
+  function syncCartBadge() {
+    let localQty = 0;
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        Object.values(parsed || {}).forEach(function (item) {
+          localQty += parseInt(item.qty, 10) || 0;
+        });
+      }
+    } catch (e) {}
 
-    const cards = document.querySelectorAll("[data-order-id]");
-    const overlay = document.getElementById("doneOverlay");
-    const doneOrderNo = document.getElementById("doneOrderNo");
+    const badge = document.getElementById("navCartBadge");
+    const total = localQty + SERVER_CART_COUNT;
+    if (badge) {
+      badge.textContent = total;
+      badge.hidden = total <= 0;
+    }
+  }
+  syncCartBadge();
 
-    cards.forEach(function (card) {
+  /* Smooth background live-polling every 10s (no page flash or scroll jump) */
+  const ordersContent = document.getElementById("ordersContent");
+  const statusText = document.getElementById("liveStatusText");
+  const refreshBtn = document.getElementById("manualRefreshBtn");
+  let isFetching = false;
 
-        const orderId = card.dataset.orderId;
-        const currentStatus = card.dataset.orderStatus;
+  async function refreshOrders(isManual) {
+    if (isFetching || document.hidden) return;
+    isFetching = true;
+    if (isManual && refreshBtn) refreshBtn.classList.add("spinning");
 
-        const storageKey = "creamy_order_status_" + orderId;
+    try {
+      const res = await fetch(window.location.href, {
+        cache: "no-store",
+        credentials: "same-origin"
+      });
+      if (!res.ok) throw new Error("Refresh failed");
 
-        let previousStatus = null;
+      const html = await res.text();
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      const nextContent = doc.getElementById("ordersContent");
+      if (nextContent && ordersContent) {
+        ordersContent.innerHTML = nextContent.innerHTML;
+      }
+      if (statusText) {
+        const now = new Date();
+        const t = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        statusText.textContent = "Updated at " + t;
+      }
+    } catch (e) {
+      if (isManual && statusText) {
+        statusText.textContent = "Could not refresh — retrying soon";
+      }
+    } finally {
+      isFetching = false;
+      if (refreshBtn) refreshBtn.classList.remove("spinning");
+    }
+  }
 
-        try {
-            previousStatus = sessionStorage.getItem(storageKey);
-        } catch (error) {
-            console.warn("Session storage unavailable");
-        }
-
-        // Save current status
-        try {
-            sessionStorage.setItem(storageKey, currentStatus);
-        } catch (error) {}
-
-        // First visit: save status without showing unnecessary popup
-        if (!previousStatus) {
-            return;
-        }
-
-        // Status has not changed
-        if (previousStatus === currentStatus) {
-            return;
-        }
-
-        // Status changed
-        card.classList.add("status-updated");
-
-        setTimeout(function () {
-            card.classList.remove("status-updated");
-        }, 700);
-
-        // READY
-        if (currentStatus === "ready") {
-            showReadyEffect(card);
-        }
-
-        // COMPLETED
-        if (currentStatus === "completed") {
-            showCompletedCelebration(orderId);
-        }
-
-        // SOUND
-        playStatusSound(currentStatus);
-
+  if (refreshBtn) {
+    refreshBtn.addEventListener("click", function () {
+      refreshOrders(true);
     });
+  }
 
+  let pollTimer = setInterval(function () { refreshOrders(false); }, 10000);
 
-    /* =================================
-       COMPLETED CELEBRATION
-    ================================= */
-
-    function showCompletedCelebration(orderId) {
-
-        if (!overlay || !doneOrderNo) return;
-
-        doneOrderNo.textContent = "#" + orderId;
-
-        overlay.classList.add("show");
-
-        createConfetti(90);
-
-        setTimeout(function () {
-            overlay.classList.remove("show");
-        }, 5000);
-
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) {
+      clearInterval(pollTimer);
+    } else {
+      refreshOrders(false);
+      clearInterval(pollTimer);
+      pollTimer = setInterval(function () { refreshOrders(false); }, 10000);
     }
-
-
-    /* =================================
-       CONFETTI
-    ================================= */
-
-    function createConfetti(amount) {
-
-        amount = amount || 60;
-
-        const colors = [
-            "#2e7d4f",
-            "#0f9a82",
-            "#1286a8",
-            "#f5bd55",
-            "#e89a63",
-            "#d97a92",
-            "#ffffff"
-        ];
-
-        for (let i = 0; i < amount; i++) {
-
-            const piece = document.createElement("div");
-
-            piece.className = "confetti-piece";
-
-            piece.style.left = Math.random() * 100 + "vw";
-
-            piece.style.background =
-                colors[Math.floor(Math.random() * colors.length)];
-
-            piece.style.setProperty(
-                "--fall-x",
-                (Math.random() * 240 - 120) + "px"
-            );
-
-            piece.style.animationDelay =
-                Math.random() * 0.5 + "s";
-
-            piece.style.animationDuration =
-                (2 + Math.random() * 1.5) + "s";
-
-            document.body.appendChild(piece);
-
-            setTimeout(function () {
-                piece.remove();
-            }, 4500);
-
-        }
-
-    }
-
-
-    /* =================================
-       READY EFFECT
-    ================================= */
-
-    function showReadyEffect(card) {
-
-        const badge = card.querySelector(".status-pill");
-
-        if (badge) {
-
-            badge.animate(
-                [
-                    { transform: "scale(.8)" },
-                    { transform: "scale(1.15)" },
-                    { transform: "scale(1)" }
-                ],
-                {
-                    duration: 650,
-                    easing: "cubic-bezier(.2,.8,.2,1)"
-                }
-            );
-
-        }
-
-        createConfetti(25);
-
-    }
-
-
-    /* =================================
-       STATUS SOUND
-    ================================= */
-
-    function playStatusSound(status) {
-
-        try {
-
-            const AudioContextClass =
-                window.AudioContext ||
-                window.webkitAudioContext;
-
-            if (!AudioContextClass) return;
-
-            const audioContext = new AudioContextClass();
-
-            const sounds = {
-
-                preparing: [440, 554],
-
-                ready: [659, 784, 988],
-
-                completed: [523, 659, 784, 1046],
-
-                cancelled: [392, 330]
-
-            };
-
-            const notes = sounds[status];
-
-            if (!notes) {
-                audioContext.close();
-                return;
-            }
-
-            if (audioContext.state === "suspended") {
-                audioContext.resume();
-            }
-
-            notes.forEach(function (frequency, index) {
-
-                const startTime =
-                    audioContext.currentTime + index * 0.14;
-
-                const oscillator =
-                    audioContext.createOscillator();
-
-                const gain =
-                    audioContext.createGain();
-
-                oscillator.type = "sine";
-
-                oscillator.frequency.value = frequency;
-
-                gain.gain.setValueAtTime(
-                    0.0001,
-                    startTime
-                );
-
-                gain.gain.exponentialRampToValueAtTime(
-                    0.12,
-                    startTime + 0.035
-                );
-
-                gain.gain.exponentialRampToValueAtTime(
-                    0.0001,
-                    startTime + 0.3
-                );
-
-                oscillator.connect(gain);
-
-                gain.connect(audioContext.destination);
-
-                oscillator.start(startTime);
-
-                oscillator.stop(startTime + 0.32);
-
-            });
-
-            setTimeout(function () {
-                audioContext.close();
-            }, 1500);
-
-        } catch (error) {
-
-            console.log(
-                "Sound unavailable:",
-                error
-            );
-
-        }
-
-    }
-
-})();
+  });
+});
 </script>
 </body>
 </html>
