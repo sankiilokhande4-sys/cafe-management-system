@@ -4,36 +4,35 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#E9F8E4">
-<title>Menu | One & Only Food Mall</title>
+<meta name="theme-color" content="#F5F7F6">
+<title>Menu | One &amp; Only Food Mall</title>
 <style>
-
 :root{
-  --ink:#111111;
-  --brown:#6F4E37;
-  --caramel:#222222;
-  --accent:#111111;
-  --muted:#666666;
-  --green:#19A879;
-  --red:#E0262E;
+  --ink:#14171A;
+  --muted:#5F6B73;
+  --brand:#5C3A24;
+  --brand-dark:#3F2616;
+  --brand-light:#F4ECE6;
+  --accent:#0F766E;
+  --green:#15803D;
+  --green-bright:#16A34A;
+  --red:#DC2626;
+  --amber:#D97706;
 
-  --glass:rgba(255,255,255,.7);
-  --glass-strong:rgba(255,255,255,.9);
-  --chip:rgba(235,235,235,.8);
-  --chip-text:#111111;
+  --bg:#F4F6F5;
+  --surface:#FFFFFF;
+  --surface-soft:rgba(255,255,255,.86);
+  --border:rgba(20,23,26,.08);
+  --border-strong:rgba(20,23,26,.14);
 
-  --edge:rgba(0,0,0,.15);
-  --line:rgba(0,0,0,.12);
-  --dot:rgba(0,0,0,.35);
+  --shadow-sm:0 2px 8px rgba(15,23,42,.05);
+  --shadow-md:0 8px 24px rgba(15,23,42,.08);
+  --shadow-lg:0 16px 40px rgba(15,23,42,.14);
 
-  --shadow:0 8px 24px rgba(0,0,0,.08),0 2px 6px rgba(0,0,0,.05);
-
-  --blur:blur(14px) saturate(150%);
-  --ripple:#ffffff;
-  --page:linear-gradient(180deg,#0F0F0F 0%,#3A3A3A 30%,#B8454B 65%,#6E6E6E 100%);
-  --blobs:none;
+  --radius-sm:12px;
+  --radius-md:18px;
+  --radius-lg:24px;
 }
-
 
 *{
   box-sizing:border-box;
@@ -43,947 +42,293 @@
 html{
   scroll-behavior:smooth;
   -webkit-text-size-adjust:100%;
-  background:#EAF5F4;
+  background:var(--bg);
 }
 
-/* Static water background — no filter, no animation, no lag */
-
-
-body::before{
-  background:linear-gradient(180deg,#07beec 0%,#08c4e9 30%,#04c3d4 60%,#DDEFEC 100%);
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Inter,Arial,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(120% 420px at 50% 0%, #E3F3F0 0%, rgba(227,243,240,0) 70%),
+    var(--bg);
+  min-height:100dvh;
+  -webkit-font-smoothing:antialiased;
 }
 
-body::after{display:none}
-
-
-
-.water{
-  position:fixed;
-  
-  inset:0;
-  width:100%;
-  height:100%;
-  z-index:-1;
-  pointer-events:none;
-}
-
-.navbar{
-  background:#fff;
-  border:1px solid rgba(20,163,20,.2);
-}
-
-
-h1,h2,h3,p{margin:0}
+h1,h2,h3,h4,p{margin:0}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
-button{font-family:inherit;cursor:pointer}
+button{
+  font-family:inherit;
+  cursor:pointer;
+  border:0;
+  background:none;
+  color:inherit;
+  padding:0;
+}
 
 :focus-visible{
-  outline:2px solid var(--accent);
-  outline-offset:3px;
+  outline:2px solid var(--brand);
+  outline-offset:2px;
 }
 
-/* Chocolate Brown Buttons */
-button,
-.btn,
-.add-btn,
-.cart-btn,
-.checkout-btn,
-.view-btn,
-.category-btn,
-.filter-btn {
-    background: linear-gradient(135deg, #6F4E37, #4B2E1F) !important;
-    color: #ffffff !important;
-    border-color: #6F4E37 !important;
-}
-
-/* Hover Effect */
-button:hover,
-.btn:hover,
-.add-btn:hover,
-.cart-btn:hover,
-.checkout-btn:hover,
-.view-btn:hover,
-.category-btn:hover,
-.filter-btn:hover {
-    background: linear-gradient(135deg, #8B5E3C, #5C3A24) !important;
-    color: #ffffff !important;
-}
-/* SHARED LIQUID GLASS */
-
-.cart-pill,
-.search-inner,
-.table-badge,
-.food-card,
-.empty,
-.logo,
-.cat-img,
-.cart-bar,
-.toast{
-  -webkit-backdrop-filter:var(--blur);
-  backdrop-filter:var(--blur);
-}
-.add-btn{
-  position:relative;
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  animation:pulse 1.8s infinite;
-}
-.btn-cart{
-  width:15px;height:15px;
-  fill:none;stroke:currentColor;stroke-width:2;
-  stroke-linecap:round;stroke-linejoin:round;
-}
-@keyframes pulse{
-  0%{box-shadow:0 0 0 0 rgba(111,78,55,.55)}
-  70%{box-shadow:0 0 0 10px rgba(111,78,55,0)}
-  100%{box-shadow:0 0 0 0 rgba(111,78,55,0)}
-}
-
-/* Green / red accents */
-.price,.cart-pill,.search-icon,.cat-tile.active .cat-name{color:#f12206}
-.tag{background:var(--red)}
-.cart-badge{background:var(--red)}
-.cat-tile.active .cat-img{
-  border:2px solid #ec0707;
-  box-shadow:0 6px 18px rgba(20,163,20,.25),0 0 0 4px rgba(20,163,20,.12);
-}
-.cat-title span{background:linear-gradient(90deg,#14A314,transparent)}
-.nav-item.active{color:#0A8A0A;background:rgba(20,163,20,.12)}
-.toast{background:rgba(10,90,10,.9)}
-
-@media (prefers-reduced-motion:reduce){.add-btn{animation:none}}
-
-.cart-pill,
-.search-inner,
-.empty,
-.share-btn,
-.layout-list .food-card,
-.layout-grid .food-card,
-.layout-big .food-card{
-  background:
-    linear-gradient(
-      145deg,
-      rgba(255,255,255,.76),
-      rgba(235,255,250,.40)
-    );
-  border:1px solid var(--edge);
-  box-shadow:var(--shadow);
-}
-
-/* GLASS REFLECTION */
-
-.food-card{
-  position:relative;
-  isolation:isolate;
-  overflow:hidden;
-  border-color:rgba(255,255,255,.88)!important;
-}
-
-.food-card::before{
-  content:"";
-  position:absolute;
-  top:0;
-  left:0;
-  right:0;
-  height:45%;
-  background:linear-gradient(
-    180deg,
-    rgba(255,255,255,.30),
-    transparent
-  );
-  pointer-events:none;
-  z-index:0;
-}
-
-.food-card>*{
-  position:relative;
-}
-
-/* WELCOME */
-
+/* ---------- HEADER ---------- */
 .welcome{
   display:flex;
   align-items:center;
-  gap:14px;
-  padding:calc(18px + env(safe-area-inset-top)) 16px 6px;
+  justify-content:space-between;
+  gap:12px;
+  padding:calc(14px + env(safe-area-inset-top)) 16px 10px;
 }
 
-.logo{
-  width:56px;
-  height:56px;
-  border-radius:20px;
-  background:linear-gradient(
-    145deg,
-    rgba(255,255,255,.88),
-    rgba(195,246,231,.48)
-  );
-  border:1px solid rgba(255,255,255,.95);
-  box-shadow:
-    0 8px 24px rgba(25,139,126,.16),
-    inset 0 2px 2px rgba(255,255,255,.95),
-    inset 0 -2px 5px rgba(55,177,158,.10);
-  color:var(--accent);
+.brand-left{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-width:0;
+}
+
+.logo-wrap{
+  width:50px;
+  height:50px;
+  border-radius:16px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  box-shadow:var(--shadow-sm);
   display:flex;
   align-items:center;
   justify-content:center;
+  overflow:hidden;
   flex-shrink:0;
 }
 
-.welcome h1{
-  font-size:25px;
-  font-weight:750;
-  letter-spacing:-.5px;
-  line-height:1.2;
+.brand-logo{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  padding:4px;
 }
 
-.small{
+.brand-fallback{
+  display:none;
+  font-weight:800;
+  font-size:15px;
+  color:var(--brand);
+  letter-spacing:-.5px;
+}
+
+.brand-text{
+  min-width:0;
+}
+
+.brand-text h1{
+  font-size:18px;
+  font-weight:800;
+  letter-spacing:-.3px;
+  line-height:1.2;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.brand-sub{
   font-size:12px;
   color:var(--muted);
-}
-
-.topbar{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:8px 16px 12px;
+  margin-top:2px;
 }
 
 .table-badge{
-  background:rgba(221,250,242,.65);
-  border:1px solid rgba(255,255,255,.9);
-  box-shadow:
-    inset 0 1px 2px rgba(255,255,255,.95),
-    0 4px 12px rgba(30,130,120,.08);
-  color:var(--chip-text);
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  flex-shrink:0;
+  background:var(--surface);
+  border:1px solid var(--border-strong);
+  box-shadow:var(--shadow-sm);
+  color:var(--ink);
   font-size:12px;
-  font-weight:650;
-  padding:8px 15px;
-  border-radius:20px;
+  font-weight:700;
+  padding:7px 12px;
+  border-radius:999px;
 }
 
-.cart-pill{
-  font-size:12px;
-  font-weight:650;
-  padding:8px 15px;
-  border-radius:20px;
-  color:#ec2308;
+.table-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--green-bright);
+  box-shadow:0 0 0 3px rgba(22,163,74,.18);
 }
 
-.page{padding:0 16px}
+/* ---------- PAGE CONTAINER ---------- */
+.page{
+  padding:0 16px calc(156px + env(safe-area-inset-bottom));
+}
 
-/* SEARCH */
-
+/* ---------- STICKY SEARCH & FILTERS ---------- */
 .search-box{
   position:sticky;
   top:0;
   z-index:20;
-  margin:0 -16px;
+  margin:0 -16px 8px;
   padding:8px 16px 10px;
-  background:linear-gradient(
-    180deg,
-    rgba(235,250,248,.82),
-    rgba(235,250,248,.15),
-    transparent
-  );
-  border-radius: 20px;
-  -webkit-backdrop-filter:blur(12px);
-  backdrop-filter:blur(12px);
+  background:rgba(244,246,245,.88);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;
+  transition:border-color .2s;
+}
+
+.search-box.scrolled{
+  border-bottom-color:var(--border);
 }
 
 .search-inner{
   position:relative;
-  border-radius:22px;
-  background:rgba(255,255,255,.62);
-  box-shadow:
-    0 8px 24px rgba(24,116,119,.09),
-    inset 0 1px 2px rgba(255,255,255,.98);
+  border-radius:16px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  box-shadow:var(--shadow-sm);
+  display:flex;
+  align-items:center;
 }
 
 .search-icon{
   position:absolute;
-  left:16px;
-  top:50%;
-  transform:translateY(-50%);
-  font-size:17px;
-  color:#168D91;
+  left:14px;
+  width:18px;
+  height:18px;
+  color:var(--muted);
   pointer-events:none;
+  display:flex;
+  align-items:center;
+  justify-content:center;
 }
 
 #menuSearch{
   width:100%;
-  height:46px;
+  height:44px;
   border:0;
   outline:0;
   background:transparent;
-  border-radius:22px;
-  padding:0 44px;
-  font-size:16px;
+  padding:0 40px;
+  font-size:15px;
   color:var(--ink);
 }
 
-#menuSearch::placeholder{color:#8AA6A3}
+#menuSearch::placeholder{color:#8C98A0}
+#menuSearch::-webkit-search-cancel-button{display:none}
 
 .clear-search{
   position:absolute;
-  right:10px;
-  top:50%;
-  transform:translateY(-50%);
+  right:8px;
   width:28px;
   height:28px;
-  border:0;
   border-radius:50%;
-  background:rgba(210,245,237,.8);
-  color:var(--accent);
+  background:#EEF1F3;
+  color:var(--ink);
   font-size:17px;
   display:none;
   align-items:center;
   justify-content:center;
 }
 
+.clear-search:hover{background:#E2E6E9}
+
+/* DIETARY & QUICK FILTERS */
+.filter-row{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding:10px 0 2px;
+  scrollbar-width:none;
+}
+.filter-row::-webkit-scrollbar{display:none}
+
+.filter-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  flex-shrink:0;
+  padding:7px 13px;
+  border-radius:999px;
+  background:var(--surface);
+  border:1px solid var(--border-strong);
+  color:var(--ink);
+  font-size:12px;
+  font-weight:650;
+  transition:background .15s,color .15s,border-color .15s,transform .12s;
+}
+
+.filter-chip:active{transform:scale(.96)}
+
+.filter-chip.active{
+  background:var(--brand);
+  border-color:var(--brand);
+  color:#fff;
+}
+
+.filter-chip.veg-chip.active{
+  background:var(--green);
+  border-color:var(--green);
+}
+
+.filter-chip.nonveg-chip.active{
+  background:var(--red);
+  border-color:var(--red);
+}
+
+.filter-chip.best-chip.active{
+  background:var(--amber);
+  border-color:var(--amber);
+}
+
 .search-result-text{
   display:none;
-  margin-top:6px;
-  padding-left:6px;
+  margin-top:8px;
+  padding-left:2px;
   font-size:12px;
+  font-weight:600;
   color:var(--muted);
 }
 
-/* CAROUSEL */
-
+/* ---------- CAROUSEL ---------- */
 .carousel{
   position:relative;
-  margin:4px 0 6px;
+  margin:6px 0 10px;
 }
 
 .slides{
   display:flex;
   overflow-x:auto;
   scroll-snap-type:x mandatory;
-  gap:10px;
+  gap:12px;
   scrollbar-width:none;
   -webkit-overflow-scrolling:touch;
-  padding:2px 0 8px;
+  padding:2px 0 6px;
 }
-
 .slides::-webkit-scrollbar{display:none}
-
-.slide-tag{
-  display:inline-block;
-  background:rgba(255,255,255,.22);
-  border:1px solid rgba(255,255,255,.55);
-  color:#fff;
-  font-size:11px;
-  font-weight:650;
-  padding:4px 10px;
-  border-radius:10px;
-  margin-bottom:8px;
-  -webkit-backdrop-filter:blur(12px);
-  backdrop-filter:blur(12px);
-}
-
-.slide h2{
-  font-size:20px;
-  line-height:1.25;
-  font-weight:750;
-  letter-spacing:-.2px;
-}
-
-.slide p{
-  font-size:12px;
-  margin-top:5px;
-  color:rgba(255,255,255,.9);
-}
-
-.dots{
-  display:flex;
-  justify-content:center;
-  gap:5px;
-  margin-top:5px;
-}
-
-.dots i{
-  width:6px;
-  height:6px;
-  border-radius:3px;
-  background:var(--dot);
-  transition:width .25s,background .25s;
-}
-
-.dots i.on{
-  width:18px;
-  background:var(--accent);
-}
-
-/* CATEGORY TILES */
-
-.block-title{
-  font-size:18px;
-  font-weight:750;
-  letter-spacing:-.2px;
-  margin:14px 0 10px;
-}
-
-.cat-row{
-  display:flex;
-  gap:12px;
-  overflow-x:auto;
-  padding:4px 2px 8px;
-  scrollbar-width:none;
-}
-
-.cat-row::-webkit-scrollbar{display:none}
-
-.cat-tile{
-  flex:0 0 70px;
-  text-align:center;
-  font-size:12px;
-}
-
-.cat-img{
-  width:66px;
-  height:66px;
-  margin:0 auto 6px;
-  border-radius:22px;
-  background:linear-gradient(
-    145deg,
-    rgba(255,255,255,.85),
-    rgba(197,244,233,.48)
-  );
-  color:var(--accent);
-  font-size:26px;
-  font-weight:600;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  overflow:hidden;
-  border:1px solid rgba(255,255,255,.95);
-  box-shadow:
-    0 7px 18px rgba(23,128,117,.12),
-    inset 0 2px 2px rgba(255,255,255,.95);
-  transition:border-color .2s,transform .2s;
-}
-
-.cat-img img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
-
-.cat-tile.active .cat-img{
-  border:2px solid #e82705;
-  transform:scale(1.06);
-  box-shadow:
-    0 8px 22px rgba(166, 20, 20, 0.23),
-    0 0 0 4px rgba(202, 84, 78, 0.12),
-    inset 0 1px 2px rgba(255,255,255,.9);
-}
-
-.cat-tile.active .cat-name{
-  font-weight:750;
-  color:#8b1007;
-}
-
-/* SECTIONS */
-
-.category{
-  scroll-margin-top:70px;
-  margin-bottom:8px;
-}
-
-.cat-title{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  font-size:18px;
-  font-weight:750;
-  letter-spacing:-.2px;
-  margin:18px 0 12px;
-}
-
-.cat-title span{
-  flex:1;
-  height:1px;
-  background:linear-gradient(
-    90deg,
-    rgba(38,170,153,.35),
-    transparent
-  );
-}
-
-/* SHARED CARD PARTS */
-
-.media{
-  position:relative;
-  background:rgba(255,255,255,.28);
-  overflow:hidden;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
-
-/* KEEP FOOD PHOTOS NATURAL */
-
-.media img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  filter:none;
-  mix-blend-mode:normal;
-}
-
-.tag{
-  position:absolute;
-  top:8px;
-  left:8px;
-  background:rgba(8,112,105,.78);
-  -webkit-backdrop-filter:blur(12px);
-  backdrop-filter:blur(12px);
-  border:1px solid rgba(255,255,255,.65);
-  color:#fff;
-  font-size:11px;
-  font-weight:650;
-  padding:4px 10px;
-  border-radius:10px;
-}
-
-.veg{
-  width:14px;
-  height:14px;
-  border:1.5px solid var(--green);
-  border-radius:3px;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-}
-
-.veg i{
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  background:var(--green);
-}
-
-.veg.nonveg{border-color:var(--red)}
-.veg.nonveg i{background:var(--red)}
-
-.food-name{
-  font-size:14px;
-  font-weight:650;
-  line-height:1.3;
-  margin-top:5px;
-}
-
-.price{
-  font-size:14px;
-  font-weight:750;
-  margin-top:2px;
-  color:#00A300;
-}
-
-.desc{
-  font-size:12px;
-  line-height:1.45;
-  color:var(--muted);
-  margin-top:4px;
-}
-
-.actions{
-  display:flex;
-  align-items:center;
-  gap:8px;
-}
-
-.actions form{margin:0}
-
-.add-btn{
-  border:1px solid rgba(255,255,255,.85);
-  background:linear-gradient(
-    135deg,
-    rgba(45,188,160,.95),
-    rgba(24,145,177,.95)
-  );
-  color:#fff;
-  font-size:12px;
-  font-weight:750;
-  padding:8px 20px;
-  border-radius:14px;
-  box-shadow:
-    0 5px 14px rgba(20,148,145,.20),
-    inset 0 1px 2px rgba(255,255,255,.65);
-  transition:background .15s,color .15s,transform .15s;
-}
-
-.add-btn:active{
-  background:linear-gradient(135deg,#138F7D,#087C9B);
-  color:#fff;
-  transform:scale(.96);
-}
-
-.t-long{display:none}
-
-.share-btn{
-  width:34px;
-  height:34px;
-  color:#168B8C;
-  border-radius:12px;
-  font-size:15px;
-  background:rgba(255,255,255,.60);
-}
-
-/* LAYOUT 1: LIST */
-
-.layout-list .items{
-  display:flex;
-  flex-direction:column;
-}
-
-.layout-list .food-card{
-  display:grid;
-  grid-template-columns:1fr 104px;
-  column-gap:14px;
-  padding:14px 14px 18px;
-  margin-bottom:12px;
-  border-radius:24px;
-}
-
-.layout-list .media{
-  grid-column:2;
-  grid-row:1/span 4;
-  align-self:start;
-  width:104px;
-  height:96px;
-  border-radius:18px;
-  border:1px solid rgba(255,255,255,.9);
-}
-
-.layout-list .info{display:contents}
-
-.layout-list .info>.veg,
-.layout-list .food-name,
-.layout-list .price,
-.layout-list .desc{
-  grid-column:1;
-}
-
-.layout-list .actions{
-  grid-column:2;
-  grid-row:1/span 4;
-  align-self:start;
-  justify-self:center;
-  margin-top:80px;
-}
-
-.layout-list .share-btn{display:none}
-
-/* LAYOUT 2: GRID */
-
-.layout-grid .items{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-}
-
-.layout-grid .food-card{
-  border-radius:24px;
-  padding:8px;
-  display:flex;
-  flex-direction:column;
-}
-
-.layout-grid .media{
-  height:104px;
-  border-radius:17px;
-  border:1px solid rgba(255,255,255,.9);
-}
-
-.layout-grid .info{
-  display:grid;
-  grid-template-columns:1fr auto;
-  align-content:start;
-  align-items:center;
-  flex:1;
-  padding:8px 4px 4px;
-}
-
-.layout-grid .info>.veg,
-.layout-grid .food-name{
-  grid-column:1/-1;
-}
-
-.layout-grid .info>.veg{justify-self:start}
-.layout-grid .food-name{min-height:36px}
-.layout-grid .desc{display:none}
-
-.layout-grid .price{
-  grid-column:1;
-  margin:0;
-}
-
-.layout-grid .actions{grid-column:2}
-.layout-grid .share-btn{display:none}
-.layout-grid .add-btn{padding:7px 14px}
-
-/* LAYOUT 3: BIG CARD */
-
-.layout-big .items{
-  display:flex;
-  flex-direction:column;
-  gap:16px;
-}
-
-.layout-big .food-card{
-  border-radius:28px;
-  overflow:hidden;
-  padding:8px;
-}
-
-.layout-big .media{
-  height:170px;
-  border-radius:21px;
-  border:1px solid rgba(255,255,255,.9);
-}
-
-.layout-big .info{
-  padding:13px 10px 10px;
-  position:relative;
-  display:grid;
-  grid-template-columns:1fr auto;
-  align-items:center;
-}
-
-.layout-big .info>.veg{
-  position:absolute;
-  right:10px;
-  top:16px;
-}
-
-.layout-big .food-name{
-  grid-column:1/-1;
-  grid-row:1;
-  font-size:16px;
-  margin-top:0;
-  padding-right:26px;
-}
-
-.layout-big .desc{
-  grid-column:1/-1;
-  grid-row:2;
-  margin-top:5px;
-}
-
-.layout-big .price{
-  grid-column:1;
-  grid-row:3;
-  font-size:17px;
-  margin-top:12px;
-}
-
-.layout-big .actions{
-  grid-column:2;
-  grid-row:3;
-  margin-top:12px;
-}
-
-.layout-big .add-btn{
-  background:linear-gradient(
-    135deg,
-    rgba(38,187,154,.96),
-    rgba(20,132,174,.96)
-  );
-  border-color:rgba(255,255,255,.8);
-  color:#fff;
-  font-size:13px;
-  padding:11px 24px;
-}
-
-.layout-big .t-short{display:none}
-.layout-big .t-long{display:inline}
-
-/* EMPTY STATE */
-
-.empty{
-  border-radius:24px;
-  padding:40px 20px;
-  text-align:center;
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.6;
-  margin-top:10px;
-  background:rgba(255,255,255,.58);
-}
-
-/* FLOATING GLASS CART */
-
-.cart-bar{
-  position:fixed;
-  left:12px;
-  right:12px;
-  bottom:calc(12px + env(safe-area-inset-bottom));
-  z-index:30;
-  background:linear-gradient(
-    120deg,
-    rgba(31,174,145,.88),
-    rgba(19,132,174,.88)
-  );
-  -webkit-backdrop-filter:blur(25px) saturate(190%);
-  backdrop-filter:blur(25px) saturate(190%);
-  border:1px solid rgba(255,255,255,.78);
-  border-radius:26px;
-  box-shadow:
-    0 14px 35px rgba(17,115,119,.26),
-    0 4px 12px rgba(17,115,119,.13),
-    inset 0 1.5px 1px rgba(255,255,255,.7),
-    inset 0 -1px 1px rgba(255,255,255,.15);
-  color:#fff;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:14px 22px;
-  font-size:13px;
-  font-weight:650;
-}
-
-.cart-bar small{
-  display:block;
-  font-size:11px;
-  font-weight:400;
-  color:rgba(255,255,255,.85);
-}
-
-.cart-bar strong{
-  font-size:14px;
-}
-
-/* TOAST */
-
-.toast{
-  position:fixed;
-  left:50%;
-  bottom:calc(96px + env(safe-area-inset-bottom));
-  transform:translate(-50%,16px);
-  background:rgba(18,91,89,.82);
-  -webkit-backdrop-filter:blur(20px);
-  backdrop-filter:blur(20px);
-  border:1px solid rgba(255,255,255,.5);
-  color:#fff;
-  font-size:12px;
-  padding:10px 18px;
-  border-radius:16px;
-  opacity:0;
-  pointer-events:none;
-  transition:.25s;
-  z-index:50;
-  white-space:nowrap;
-}
-
-.toast.show{
-  opacity:1;
-  transform:translate(-50%,0);
-}
-
-/* CAROUSEL SLIDES */
 
 .slide{
   position:relative;
   overflow:hidden;
   flex:0 0 100%;
   scroll-snap-align:center;
-  min-height:150px;
-  border-radius:26px;
-  background:linear-gradient(
-    125deg,
-    #159D8C,
-    #168DB7
-  );
-  border:1px solid rgba(255,255,255,.72);
-  box-shadow:
-    0 12px 28px rgba(20,125,135,.20),
-    inset 0 1.5px 1px rgba(255,255,255,.55);
-  color:#fff;
-  padding:16px 16px 16px 20px;
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-
-.slide.s2{
-  background:linear-gradient(
-    125deg,
-    #27B99A,
-    #168DAA
-  );
-}
-
-.slide.s3{
-  background:linear-gradient(
-    125deg,
-    #147B86,
-    #176D9D
-  );
-}
-
-.slide-text{
-  flex:1;
-  min-width:0;
-}
-
-.slide-img{
-  width:96px;
-  height:96px;
+  min-height:142px;
   border-radius:22px;
-  background:rgba(255,255,255,.25);
-  border:1px solid rgba(255,255,255,.7);
+  background:linear-gradient(135deg,#4B2E1F 0%,#7A4F34 100%);
+  box-shadow:var(--shadow-md);
   color:#fff;
-  overflow:hidden;
+  padding:18px;
   display:flex;
   align-items:center;
-  justify-content:center;
-  flex-shrink:0;
-  box-shadow:
-    0 8px 18px rgba(0,60,70,.12),
-    inset 0 1px 2px rgba(255,255,255,.65);
+  gap:14px;
 }
 
-.slide-img img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
-
-/* ICON FALLBACKS */
-
-.ic{
-  width:56%;
-  height:56%;
-  fill:none;
-  stroke:currentColor;
-  stroke-width:1.6;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-}
-
-.no-img{
-  width:100%;
-  height:100%;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  color:var(--accent);
-}
-
-.no-img .ic{
-  width:42px;
-  height:42px;
-}
-
-.cat-img .ic{
-  width:52%;
-  height:52%;
-}
-
-/* PHOTO SLIDES */
+.slide.s2{background:linear-gradient(135deg,#0F766E 0%,#0E7490 100%)}
+.slide.s3{background:linear-gradient(135deg,#9A3412 0%,#C2410C 100%)}
+.slide.has-img{background:#1F2937}
 
 .slide-bg{
   position:absolute;
@@ -1002,217 +347,1187 @@ button:hover,
   inset:0;
   background:linear-gradient(
     90deg,
-    rgba(8,65,70,.82) 0%,
-    rgba(8,75,85,.42) 55%,
-    rgba(8,75,85,.05) 100%
+    rgba(17,24,39,.86) 0%,
+    rgba(17,24,39,.52) 55%,
+    rgba(17,24,39,.15) 100%
   );
 }
 
-.slide.has-img{
-  background:#176D78;
-}
-
-.slide.has-img .slide-text{
+.slide-text{
   position:relative;
   z-index:1;
+  flex:1;
+  min-width:0;
 }
 
-.slide.has-img .slide-img{
-  display:none;
+.slide-tag{
+  display:inline-block;
+  background:rgba(255,255,255,.20);
+  border:1px solid rgba(255,255,255,.35);
+  color:#fff;
+  font-size:10px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+  padding:4px 9px;
+  border-radius:8px;
+  margin-bottom:8px;
+}
+
+.slide h2{
+  font-size:19px;
+  line-height:1.25;
+  font-weight:800;
+  letter-spacing:-.2px;
+}
+
+.slide p{
+  font-size:12px;
+  margin-top:4px;
+  color:rgba(255,255,255,.88);
+}
+
+.slide-img{
+  position:relative;
+  z-index:1;
+  width:82px;
+  height:82px;
+  border-radius:18px;
+  background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.28);
+  color:#fff;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+
+.slide.has-img .slide-img{display:none}
+.slide-img img{width:100%;height:100%;object-fit:cover}
+
+.dots{
+  display:flex;
+  justify-content:center;
+  gap:6px;
+  margin-top:4px;
+}
+
+.dots button{
+  width:6px;
+  height:6px;
+  border-radius:999px;
+  background:rgba(20,23,26,.2);
+  transition:width .25s,background .25s;
+}
+
+.dots button.on{
+  width:18px;
+  background:var(--brand);
+}
+
+/* ---------- CATEGORY TILES ---------- */
+.block-title{
+  font-size:17px;
+  font-weight:800;
+  letter-spacing:-.2px;
+  margin:16px 0 10px;
+}
+
+.cat-row{
+  display:flex;
+  gap:12px;
+  overflow-x:auto;
+  padding:4px 2px 10px;
+  scrollbar-width:none;
+}
+.cat-row::-webkit-scrollbar{display:none}
+
+.cat-tile{
+  flex:0 0 72px;
+  text-align:center;
+  font-size:12px;
+  color:var(--muted);
+}
+
+.cat-img{
+  width:66px;
+  height:66px;
+  margin:0 auto 6px;
+  border-radius:20px;
+  background:var(--surface);
+  color:var(--brand);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  border:1.5px solid var(--border);
+  box-shadow:var(--shadow-sm);
+  transition:border-color .2s,transform .2s,box-shadow .2s;
+}
+
+.cat-img img{width:100%;height:100%;object-fit:cover}
+
+.cat-name{
+  display:block;
+  font-weight:600;
+  line-height:1.25;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+
+.cat-tile.active .cat-img{
+  border-color:var(--brand);
+  transform:translateY(-2px) scale(1.04);
+  box-shadow:0 8px 20px rgba(92,58,36,.18), 0 0 0 3px rgba(92,58,36,.12);
+}
+
+.cat-tile.active .cat-name{
+  font-weight:750;
+  color:var(--brand);
+}
+
+/* ---------- SECTIONS ---------- */
+.category{
+  scroll-margin-top:124px;
+  margin-bottom:10px;
+}
+
+.cat-title{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:17px;
+  font-weight:800;
+  letter-spacing:-.2px;
+  margin:18px 0 12px;
+}
+
+.cat-title span{
+  flex:1;
+  height:1px;
+  background:linear-gradient(90deg,var(--border-strong),transparent);
+}
+
+/* ---------- SHARED CARD PARTS ---------- */
+.food-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  box-shadow:var(--shadow-sm);
+  transition:transform .15s,box-shadow .15s;
+}
+
+.food-card.in-cart{
+  border-color:rgba(92,58,36,.32);
+  box-shadow:0 4px 16px rgba(92,58,36,.08);
+}
+
+.card-trigger{
+  cursor:pointer;
+}
+
+.media{
+  position:relative;
+  background:#EEF2F3;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.media img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.tag{
+  position:absolute;
+  top:8px;
+  left:8px;
+  background:rgba(220,38,38,.92);
+  color:#fff;
+  font-size:10px;
+  font-weight:750;
+  letter-spacing:.3px;
+  text-transform:uppercase;
+  padding:3px 8px;
+  border-radius:7px;
+  box-shadow:0 2px 6px rgba(0,0,0,.15);
+}
+
+.veg{
+  width:14px;
+  height:14px;
+  border:1.5px solid var(--green-bright);
+  border-radius:3px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  background:#fff;
+}
+
+.veg i{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--green-bright);
+}
+
+.veg.nonveg{border-color:var(--red)}
+.veg.nonveg i{background:var(--red)}
+
+.food-name{
+  font-size:15px;
+  font-weight:700;
+  line-height:1.3;
+  margin-top:5px;
+  color:var(--ink);
+}
+
+.price{
+  font-size:15px;
+  font-weight:800;
+  margin-top:3px;
+  color:var(--ink);
+}
+
+.desc{
+  font-size:12px;
+  line-height:1.45;
+  color:var(--muted);
+  margin-top:4px;
 }
 
 .actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
   position:relative;
   z-index:2;
 }
-body
-  { font-family: Arial, Helvetica, sans-serif;   /* ← हीच line */
-            -webkit-font-smoothing: antialiased;
-        }
 
-/* DESKTOP */
+.actions form{margin:0}
 
+/* ADD & STEPPER CONTROLS */
+.add-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  background:linear-gradient(135deg,#6F4E37,#4B2E1F);
+  color:#fff;
+  font-size:12px;
+  font-weight:750;
+  padding:8px 18px;
+  border-radius:12px;
+  box-shadow:0 4px 12px rgba(92,58,36,.24);
+  transition:transform .12s,filter .15s;
+}
+
+.add-btn:hover{filter:brightness(1.07)}
+.add-btn:active{transform:scale(.95)}
+
+.btn-cart{
+  width:14px;
+  height:14px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:2.1;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.t-long{display:none}
+
+.qty-pill{
+  display:inline-flex;
+  align-items:center;
+  background:var(--brand);
+  color:#fff;
+  border-radius:12px;
+  padding:2px;
+  box-shadow:0 4px 12px rgba(92,58,36,.25);
+}
+
+.qty-pill[hidden]{display:none}
+
+.qty-btn{
+  width:28px;
+  height:28px;
+  border-radius:10px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:16px;
+  font-weight:700;
+  color:#fff;
+  transition:background .12s,transform .1s;
+}
+
+.qty-btn:hover{background:rgba(255,255,255,.15)}
+.qty-btn:active{transform:scale(.9)}
+
+.qty-val{
+  min-width:22px;
+  text-align:center;
+  font-size:13px;
+  font-weight:800;
+  padding:0 2px;
+}
+
+.share-btn{
+  width:34px;
+  height:34px;
+  border-radius:11px;
+  border:1px solid var(--border-strong);
+  background:var(--surface);
+  color:var(--muted);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:15px;
+  transition:background .15s,color .15s;
+}
+
+.share-btn:hover{background:#F1F3F5;color:var(--ink)}
+
+/* ---------- LAYOUT 1: LIST ---------- */
+.layout-list .items{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.layout-list .food-card{
+  display:grid;
+  grid-template-columns:1fr 108px;
+  column-gap:14px;
+  padding:14px;
+  border-radius:20px;
+}
+
+.layout-list .media{
+  grid-column:2;
+  grid-row:1 / span 4;
+  align-self:start;
+  width:108px;
+  height:100px;
+  border-radius:16px;
+}
+
+.layout-list .info{display:contents}
+
+.layout-list .info > .veg,
+.layout-list .food-name,
+.layout-list .price,
+.layout-list .desc{
+  grid-column:1;
+}
+
+.layout-list .desc{
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+
+.layout-list .actions{
+  grid-column:2;
+  grid-row:1 / span 4;
+  align-self:start;
+  justify-self:center;
+  margin-top:82px;
+}
+
+.layout-list .share-btn{display:none}
+
+/* ---------- LAYOUT 2: GRID ---------- */
+.layout-grid .items{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+
+.layout-grid .food-card{
+  border-radius:20px;
+  padding:8px;
+  display:flex;
+  flex-direction:column;
+}
+
+.layout-grid .media{
+  height:112px;
+  border-radius:14px;
+}
+
+.layout-grid .info{
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-content:start;
+  align-items:center;
+  flex:1;
+  padding:9px 4px 4px;
+  gap:4px;
+}
+
+.layout-grid .info > .veg,
+.layout-grid .food-name{
+  grid-column:1 / -1;
+}
+
+.layout-grid .info > .veg{justify-self:start}
+
+.layout-grid .food-name{
+  font-size:14px;
+  min-height:36px;
+  margin-top:2px;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+
+.layout-grid .desc{display:none}
+.layout-grid .price{grid-column:1;margin:0;font-size:14px}
+.layout-grid .actions{grid-column:2}
+.layout-grid .share-btn{display:none}
+.layout-grid .add-btn{padding:7px 12px}
+.layout-grid .qty-btn{width:24px;height:26px;font-size:14px}
+
+/* ---------- LAYOUT 3: BIG CARD ---------- */
+.layout-big .items{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.layout-big .food-card{
+  border-radius:24px;
+  overflow:hidden;
+  padding:10px;
+}
+
+.layout-big .media{
+  height:176px;
+  border-radius:16px;
+}
+
+.layout-big .info{
+  padding:12px 6px 4px;
+  position:relative;
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:center;
+}
+
+.layout-big .info > .veg{
+  position:absolute;
+  right:6px;
+  top:14px;
+}
+
+.layout-big .food-name{
+  grid-column:1 / -1;
+  grid-row:1;
+  font-size:16px;
+  margin-top:0;
+  padding-right:26px;
+}
+
+.layout-big .desc{
+  grid-column:1 / -1;
+  grid-row:2;
+  margin-top:5px;
+}
+
+.layout-big .price{
+  grid-column:1;
+  grid-row:3;
+  font-size:17px;
+  margin-top:12px;
+}
+
+.layout-big .actions{
+  grid-column:2;
+  grid-row:3;
+  margin-top:12px;
+}
+
+.layout-big .add-btn{
+  font-size:13px;
+  padding:10px 20px;
+}
+
+.layout-big .t-short{display:none}
+.layout-big .t-long{display:inline}
+
+/* ---------- ICON FALLBACKS ---------- */
+.ic{
+  width:54%;
+  height:54%;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.no-img{
+  width:100%;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--brand);
+  opacity:.7;
+}
+
+.no-img .ic{width:38px;height:38px}
+.cat-img .ic{width:48%;height:48%}
+
+/* ---------- EMPTY STATE ---------- */
+.empty{
+  background:var(--surface);
+  border:1px solid var(--border);
+  box-shadow:var(--shadow-sm);
+  border-radius:20px;
+  padding:36px 20px;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+  margin-top:12px;
+}
+
+.empty-reset{
+  margin-top:14px;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:var(--brand-light);
+  color:var(--brand);
+  font-size:13px;
+  font-weight:700;
+  padding:9px 18px;
+  border-radius:999px;
+}
+
+/* ---------- FLOATING CART BAR ---------- */
+.cart-bar{
+  position:fixed;
+  left:12px;
+  right:12px;
+  bottom:calc(80px + env(safe-area-inset-bottom));
+  z-index:32;
+  background:linear-gradient(135deg,#5C3A24,#3F2616);
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:18px;
+  box-shadow:0 12px 30px rgba(63,38,22,.32);
+  color:#fff;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 16px;
+  gap:12px;
+  transform:translateY(24px);
+  opacity:0;
+  pointer-events:none;
+  transition:transform .25s cubic-bezier(.22,1,.36,1),opacity .2s;
+}
+
+.cart-bar.visible{
+  transform:translateY(0);
+  opacity:1;
+  pointer-events:auto;
+}
+
+.cart-bar-left{
+  display:flex;
+  flex-direction:column;
+  text-align:left;
+}
+
+.cart-bar-count{
+  font-size:11px;
+  font-weight:600;
+  color:rgba(255,255,255,.78);
+  text-transform:uppercase;
+  letter-spacing:.4px;
+}
+
+.cart-bar-total{
+  font-size:15px;
+  font-weight:800;
+  margin-top:1px;
+}
+
+.cart-bar-cta{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:#fff;
+  color:var(--brand-dark);
+  font-size:13px;
+  font-weight:800;
+  padding:9px 14px;
+  border-radius:12px;
+  flex-shrink:0;
+}
+
+/* ---------- BOTTOM NAVBAR ---------- */
+.navbar{
+  position:fixed;
+  left:12px;
+  right:12px;
+  bottom:calc(10px + env(safe-area-inset-bottom));
+  z-index:30;
+  display:flex;
+  justify-content:space-around;
+  padding:6px;
+  border-radius:22px;
+  background:rgba(255,255,255,.92);
+  border:1px solid var(--border-strong);
+  box-shadow:var(--shadow-md);
+  -webkit-backdrop-filter:blur(16px);
+  backdrop-filter:blur(16px);
+}
+
+.nav-item{
+  position:relative;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  padding:8px 4px;
+  border-radius:16px;
+  font-size:11px;
+  font-weight:650;
+  color:var(--muted);
+}
+
+.nav-item svg{
+  width:21px;
+  height:21px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.nav-item.active{
+  color:var(--brand);
+  background:var(--brand-light);
+}
+
+.nav-icon-wrap{
+  position:relative;
+  display:inline-flex;
+}
+
+.cart-badge{
+  position:absolute;
+  top:-5px;
+  right:-9px;
+  min-width:17px;
+  height:17px;
+  padding:0 5px;
+  border-radius:999px;
+  background:var(--red);
+  color:#fff;
+  font-size:10px;
+  font-weight:800;
+  line-height:17px;
+  text-align:center;
+  border:1.5px solid #fff;
+}
+
+.cart-badge[hidden]{display:none}
+
+/* ---------- DRAWER & MODAL BACKDROP ---------- */
+.backdrop{
+  position:fixed;
+  inset:0;
+  z-index:60;
+  background:rgba(15,23,42,.52);
+  -webkit-backdrop-filter:blur(3px);
+  backdrop-filter:blur(3px);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .22s;
+}
+
+.backdrop.open{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.sheet{
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:70;
+  background:var(--surface);
+  border-radius:24px 24px 0 0;
+  box-shadow:var(--shadow-lg);
+  max-height:88dvh;
+  display:flex;
+  flex-direction:column;
+  transform:translateY(104%);
+  transition:transform .28s cubic-bezier(.22,1,.36,1);
+}
+
+.sheet.open{
+  transform:translateY(0);
+}
+
+.sheet-handle{
+  width:40px;
+  height:4px;
+  border-radius:999px;
+  background:#D1D5DB;
+  margin:10px auto 4px;
+  flex-shrink:0;
+}
+
+.sheet-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:10px 18px 14px;
+  border-bottom:1px solid var(--border);
+  flex-shrink:0;
+}
+
+.sheet-head h2{
+  font-size:18px;
+  font-weight:800;
+}
+
+.sheet-sub{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:2px;
+}
+
+.sheet-head-actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.text-danger-btn{
+  font-size:12px;
+  font-weight:700;
+  color:var(--red);
+  padding:6px 10px;
+  border-radius:10px;
+  background:rgba(220,38,38,.08);
+}
+
+.close-sheet-btn{
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  background:#F1F3F5;
+  color:var(--ink);
+  font-size:18px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.sheet-body{
+  overflow-y:auto;
+  padding:14px 18px;
+  flex:1;
+}
+
+/* CART DRAWER ITEMS */
+.server-note{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  background:#ECFDF5;
+  border:1px solid #A7F3D0;
+  color:#065F46;
+  font-size:12px;
+  font-weight:600;
+  padding:10px 12px;
+  border-radius:12px;
+  margin-bottom:12px;
+}
+
+.server-note a{
+  font-weight:800;
+  text-decoration:underline;
+  flex-shrink:0;
+}
+
+.cart-list{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.cart-row{
+  display:grid;
+  grid-template-columns:52px 1fr auto;
+  align-items:center;
+  gap:12px;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--border);
+}
+
+.cart-row:last-child{
+  border-bottom:0;
+  padding-bottom:0;
+}
+
+.cart-thumb{
+  width:52px;
+  height:52px;
+  border-radius:12px;
+  background:#F1F5F9;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--brand);
+}
+
+.cart-thumb img{width:100%;height:100%;object-fit:cover}
+.cart-thumb .ic{width:24px;height:24px}
+
+.cart-item-info{min-width:0}
+
+.cart-item-title{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-size:14px;
+  font-weight:700;
+}
+
+.cart-item-title span:last-child{
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.cart-item-unit{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:2px;
+}
+
+.cart-row-right{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:5px;
+}
+
+.cart-line-total{
+  font-size:14px;
+  font-weight:800;
+}
+
+.cart-empty{
+  text-align:center;
+  padding:32px 16px;
+  color:var(--muted);
+}
+
+.cart-empty strong{
+  display:block;
+  font-size:16px;
+  color:var(--ink);
+  margin-bottom:4px;
+}
+
+.sheet-foot{
+  border-top:1px solid var(--border);
+  padding:14px 18px calc(16px + env(safe-area-inset-bottom));
+  background:var(--surface);
+  flex-shrink:0;
+}
+
+.bill-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:13px;
+  color:var(--muted);
+  margin-bottom:6px;
+}
+
+.bill-row.grand{
+  font-size:16px;
+  font-weight:800;
+  color:var(--ink);
+  margin-top:4px;
+  margin-bottom:14px;
+}
+
+.checkout-btn{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  background:linear-gradient(135deg,#6F4E37,#4B2E1F);
+  color:#fff;
+  font-size:15px;
+  font-weight:800;
+  padding:14px 20px;
+  border-radius:16px;
+  box-shadow:0 8px 20px rgba(92,58,36,.28);
+  transition:opacity .15s,transform .12s;
+}
+
+.checkout-btn:active{transform:scale(.98)}
+.checkout-btn:disabled{opacity:.65;cursor:not-allowed}
+
+.secondary-link{
+  display:block;
+  text-align:center;
+  margin-top:10px;
+  font-size:12px;
+  font-weight:700;
+  color:var(--brand);
+}
+
+/* ITEM DETAIL MODAL */
+.detail-media{
+  position:relative;
+  height:210px;
+  border-radius:18px;
+  background:#EEF2F3;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:14px;
+}
+
+.detail-media img{width:100%;height:100%;object-fit:cover}
+.detail-media .ic{width:56px;height:56px;color:var(--brand)}
+
+.detail-meta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.detail-badges{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.detail-cat{
+  font-size:11px;
+  font-weight:700;
+  color:var(--brand);
+  background:var(--brand-light);
+  padding:3px 9px;
+  border-radius:999px;
+}
+
+.detail-title{
+  font-size:20px;
+  font-weight:800;
+  margin-top:8px;
+}
+
+.detail-price{
+  font-size:18px;
+  font-weight:800;
+  color:var(--brand);
+  margin-top:4px;
+}
+
+.detail-desc{
+  font-size:14px;
+  line-height:1.55;
+  color:var(--muted);
+  margin-top:10px;
+}
+
+.detail-actions{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.detail-add-wrap{
+  flex:1;
+  display:flex;
+  justify-content:flex-end;
+}
+
+/* ---------- TOAST ---------- */
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:calc(146px + env(safe-area-inset-bottom));
+  transform:translate(-50%,16px);
+  background:rgba(20,23,26,.92);
+  color:#fff;
+  font-size:12px;
+  font-weight:650;
+  padding:10px 18px;
+  border-radius:999px;
+  box-shadow:var(--shadow-md);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .22s,transform .22s;
+  z-index:90;
+  white-space:nowrap;
+}
+
+.toast.show{
+  opacity:1;
+  transform:translate(-50%,0);
+}
+
+/* ---------- DESKTOP / TABLET FRAME ---------- */
 @media (min-width:600px){
   body{
     max-width:480px;
     margin:0 auto;
+    box-shadow:0 0 0 1px var(--border),0 20px 60px rgba(15,23,42,.08);
   }
-
-  .cart-bar{
+  .cart-bar,
+  .navbar,
+  .sheet{
     max-width:456px;
-    margin:0 auto;
+    left:50%;
+    right:auto;
+    width:calc(100% - 24px);
+    transform:translateX(-50%);
+  }
+  .cart-bar{
+    transform:translate(-50%,24px);
+  }
+  .cart-bar.visible{
+    transform:translate(-50%,0);
+  }
+  .sheet{
+    max-width:480px;
+    width:100%;
+    transform:translate(-50%,104%);
+  }
+  .sheet.open{
+    transform:translate(-50%,0);
   }
 }
-
-/* REDUCED MOTION */
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *{transition:none!important}
+  *{transition:none!important;animation:none!important}
 }
-.slide,
-.slide.s2,
-.slide.s3,
-.slide.has-img{
-  background:transparent;
-  border:0;
-  box-shadow:none;
-  color:var(--ink);
-}
-.slide p{color:var(--muted)}
-.slide-tag{
-  background:transparent;
-  border:1px solid var(--ink);
-  color:var(--ink);
-}
-.slide-img{
-  background:transparent;
-  border:0;
-  box-shadow:none;
-  color:var(--ink);
-}
-.slide-bg::after{display:none}
-.trolley-btn{position:relative}
-.cart-badge{
-  position:absolute;
-  top:-4px;
-  right:-4px;
-  min-width:18px;
-  height:18px;
-  padding:0 5px;
-  border-radius:9px;
-  background:var(--red);
-  color:#fff;
-  font-size:11px;
-  font-weight:750;
-  line-height:18px;
-  text-align:center;
-  border:1.5px solid #fff;
-}
-.trolley-btn svg,
-.nav-item svg{
-  width:22px;height:22px;
-  fill:none;stroke:currentColor;stroke-width:1.7;
-  stroke-linecap:round;stroke-linejoin:round;
-}
-
-.navbar{
-  position:fixed;
-  left:12px;right:12px;
-  bottom:calc(12px + env(safe-area-inset-bottom));
-  z-index:30;
-  display:flex;
-  justify-content:space-around;
-  padding:8px;
-  border-radius:26px;
-  background:linear-gradient(145deg,rgba(255,255,255,.80),rgba(235,255,250,.50));
-  border:1px solid var(--edge);
-  box-shadow:var(--shadow);
-  -webkit-backdrop-filter:var(--blur);
-  backdrop-filter:var(--blur);
-}
-.nav-item{
-  flex:1;
-  display:flex;flex-direction:column;align-items:center;gap:3px;
-  padding:8px 4px;
-  border-radius:18px;
-  font-size:11px;font-weight:650;
-  color:var(--muted);
-}
-.nav-item.active{
-  color:var(--accent);
-  background:rgba(255,255,255,.7);
-}
-
-@media (min-width:600px){
-  .navbar{max-width:456px;margin:0 auto}
-}
-.welcome.brand{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:calc(16px + env(safe-area-inset-top)) 16px 6px;
-}
-.brand-logo{
-  height:56px;
-  width:auto;
-  flex-shrink:0;
-  filter:drop-shadow(0 4px 8px rgba(0,60,20,.18));
-}
-
-.sky{
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    overflow: hidden;
-    pointer-events: none;
-    background: linear-gradient(180deg, #e0e4e6 0%, #accfda 50%, #d9f2f4 100%);
-}
-
 </style>
 </head>
 <body>
 
-<div class="sky">
-  <svg class="water" aria-hidden="true">
-    <filter id="water" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="3" seed="4" result="n1"/>
-      <feColorMatrix in="n1" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="a1"/>
-      <feComponentTransfer in="a1" result="l1">
-        <feFuncA type="table" tableValues="0 0 0 0 0 0 1 0 0 0 0 0 0"/>
-      </feComponentTransfer>
+<!-- INLINE SVG ICON SPRITE (for missing images & fallbacks) -->
+<svg hidden aria-hidden="true">
+  <symbol id="i-cup" viewBox="0 0 24 24">
+    <path d="M17 8h1a4 4 0 0 1 0 8h-1"/>
+    <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+    <path d="M6 2v3M10 2v3M14 2v3"/>
+  </symbol>
+  <symbol id="i-shake" viewBox="0 0 24 24">
+    <path d="M6 8h12l-1.5 13h-9Z"/>
+    <path d="M5 8h14"/>
+    <path d="M12 8V3l3-1"/>
+  </symbol>
+  <symbol id="i-cake" viewBox="0 0 24 24">
+    <path d="M20 21H4v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2Z"/>
+    <path d="M4 16c2 0 2 1.5 4 1.5s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/>
+    <path d="M12 12V8"/>
+    <path d="M12 5a1.5 1.5 0 0 0 0 3 1.5 1.5 0 0 0 0-3Z"/>
+  </symbol>
+  <symbol id="i-plate" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="8"/>
+    <circle cx="12" cy="12" r="4.5"/>
+    <path d="M3 7v10M21 7v10"/>
+  </symbol>
+</svg>
 
-      <feTurbulence type="fractalNoise" baseFrequency="0.018 0.026" numOctaves="2" seed="11" result="n2"/>
-      <feColorMatrix in="n2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="a2"/>
-      <feComponentTransfer in="a2" result="l2a">
-        <feFuncA type="table" tableValues="0 0 0 0 0 0 1 0 0 0 0 0 0"/>
-      </feComponentTransfer>
-      <feComponentTransfer in="l2a" result="l2">
-        <feFuncA type="linear" slope=".55"/>
-      </feComponentTransfer>
-
-      <feMerge result="lines">
-        <feMergeNode in="l1"/>
-        <feMergeNode in="l2"/>
-      </feMerge>
-      <feGaussianBlur in="lines" stdDeviation="0.7" result="soft"/>
-      <feGaussianBlur in="lines" stdDeviation="4" result="glow"/>
-      <feMerge result="all">
-        <feMergeNode in="glow"/>
-        <feMergeNode in="soft"/>
-      </feMerge>
-      <feFlood flood-color="#ffffff"/>
-      <feComposite in2="all" operator="in"/>
-    </filter>
-    <rect width="100%" height="100%" fill="#fff" filter="url(#water)" opacity=".9"/>
-  </svg>
-</div>
-
-<header class="welcome brand">
-  <img class="brand-logo" src="One & Only Food Mall Logo.png" alt="One &amp; Only Food Mall">
-  <div class="brand-text">
+<header class="welcome">
+  <div class="brand-left">
+    <div class="logo-wrap">
+      <img
+        class="brand-logo"
+        src="{% static 'One & Only Food Mall Logo.png' %}"
+        alt="One &amp; Only Food Mall"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='block';"
+      >
+      <span class="brand-fallback">O&amp;O</span>
+    </div>
+    <div class="brand-text">
+      <h1>One &amp; Only Food Mall</h1>
+      <p class="brand-sub">Freshly prepared &middot; Order to table</p>
+    </div>
+  </div>
+  <div class="table-badge" aria-label="Table number">
+    <span class="table-dot" aria-hidden="true"></span>
+    <span>Table {{ table.table_number }}</span>
   </div>
 </header>
 
-
 <main class="page">
-  <div class="search-box">
-    <div class="search-inner">
-      <span class="search-icon" aria-hidden="true">&#128269;</span>
-      <input type="search" id="menuSearch" placeholder="Search menu items..." autocomplete="off">
+  <div class="search-box" id="searchBox">
+    <div class="search-inner" role="search">
+      <span class="search-icon" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+      </span>
+      <input type="search" id="menuSearch" placeholder="Search dishes, coffee, shakes..." autocomplete="off" aria-label="Search menu items">
       <button type="button" id="clearSearch" class="clear-search" aria-label="Clear search">&times;</button>
     </div>
+
+    <div class="filter-row" id="filterRow" role="tablist" aria-label="Dietary and highlight filters">
+      <button type="button" class="filter-chip active" data-filter="all" role="tab" aria-selected="true">All</button>
+      <button type="button" class="filter-chip veg-chip" data-filter="veg" role="tab" aria-selected="false">
+        <span class="veg" aria-hidden="true"><i></i></span> Veg
+      </button>
+      <button type="button" class="filter-chip nonveg-chip" data-filter="nonveg" role="tab" aria-selected="false">
+        <span class="veg nonveg" aria-hidden="true"><i></i></span> Non-Veg
+      </button>
+      <button type="button" class="filter-chip best-chip" data-filter="bestseller" role="tab" aria-selected="false">
+        &#9733; Bestsellers
+      </button>
+    </div>
+
     <div id="searchResultText" class="search-result-text"></div>
   </div>
 
   <div id="menuContent">
-
-    <!-- CAROUSEL: admin banners; shows 3 default slides until the first banner is added -->
+    <!-- CAROUSEL -->
     <section class="carousel" id="carousel" aria-label="Offers">
       <div class="slides" id="slides">
         {% for b in banners %}
         <article class="slide {% cycle '' 's2' 's3' %}{% if b.image %} has-img{% endif %}">
-          {% if b.image %}<div class="slide-bg"><img src="{{ b.image.url }}" alt="{{ b.title }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}></div>{% endif %}
+          {% if b.image %}
+          <div class="slide-bg">
+            <img src="{{ b.image.url }}" alt="{{ b.title }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+          </div>
+          {% endif %}
           <div class="slide-text">
             {% if b.tag %}<span class="slide-tag">{{ b.tag }}</span>{% endif %}
             <h2>{{ b.title }}</h2>
@@ -1224,7 +1539,7 @@ body
         </article>
         {% empty %}
         <article class="slide">
-          <div class="slide-text"><span class="slide-tag">Today's offer</span><h2>Buy 1 Get 1 on cold coffee</h2><p>Till 6 PM</p></div>
+          <div class="slide-text"><span class="slide-tag">Today's offer</span><h2>Buy 1 Get 1 on cold coffee</h2><p>Valid till 6 PM</p></div>
           <div class="slide-img"><svg class="ic" aria-hidden="true"><use href="#i-shake"/></svg></div>
         </article>
         <article class="slide s2">
@@ -1237,10 +1552,10 @@ body
         </article>
         {% endfor %}
       </div>
-      <div class="dots" id="dots"></div>
+      <div class="dots" id="dots" aria-label="Slide pagination"></div>
     </section>
 
-    <h2 class="block-title">What's on your mind?</h2>
+    <h2 class="block-title" id="mindTitle">What's on your mind?</h2>
     <nav class="cat-row" id="catRow" aria-label="Categories">
       {% for category in categories %}{% if category.menu_items.all %}{% with n=category.name|lower %}
       <a href="#cat-{{ category.id }}" class="cat-tile" data-target="cat-{{ category.id }}">
@@ -1257,20 +1572,38 @@ body
       <h2 class="cat-title">{{ category.name }}<span></span></h2>
       <div class="items">
         {% for item in category.menu_items.all %}{% if item.is_available %}
-        <article class="food-card" data-name="{{ item.name|lower }}" data-description="{{ item.description|default:''|lower }}" data-category="{{ category.name|lower }}">
-          <div class="media">
-            {% if item.image %}<img src="{{ item.image.url }}" alt="{{ item.name }}" loading="lazy">{% else %}<span class="no-img"><svg class="ic" aria-hidden="true"><use href="#i-{% if 'coffee' in n or 'tea' in n or 'latte' in n or 'cafe' in n %}cup{% elif 'shake' in n or 'juice' in n or 'smoothie' in n or 'drink' in n %}shake{% elif 'cake' in n or 'dessert' in n or 'ice cream' in n or 'sweet' in n or 'pastry' in n %}cake{% else %}plate{% endif %}"/></svg></span>{% endif %}
+        <article
+          class="food-card"
+          data-id="{{ item.id }}"
+          data-item-name="{{ item.name }}"
+          data-price="{{ item.price }}"
+          data-veg="{% if item.is_veg == False %}false{% else %}true{% endif %}"
+          data-bestseller="{% if item.is_bestseller %}true{% else %}false{% endif %}"
+          data-name="{{ item.name|lower }}"
+          data-description="{{ item.description|default:'Freshly made at our kitchen.'|lower }}"
+          data-full-desc="{{ item.description|default:'Freshly made at our kitchen.' }}"
+          data-category="{{ category.name }}"
+          data-category-lower="{{ category.name|lower }}"
+          data-img="{% if item.image %}{{ item.image.url }}{% endif %}"
+          data-icon="#i-{% if 'coffee' in n or 'tea' in n or 'latte' in n or 'cafe' in n %}cup{% elif 'shake' in n or 'juice' in n or 'smoothie' in n or 'drink' in n %}shake{% elif 'cake' in n or 'dessert' in n or 'ice cream' in n or 'sweet' in n or 'pastry' in n %}cake{% else %}plate{% endif %}"
+        >
+          <div class="media card-trigger">
+            {% if item.image %}
+            <img src="{{ item.image.url }}" alt="{{ item.name }}" loading="lazy">
+            {% else %}
+            <span class="no-img"><svg class="ic" aria-hidden="true"><use href="#i-{% if 'coffee' in n or 'tea' in n or 'latte' in n or 'cafe' in n %}cup{% elif 'shake' in n or 'juice' in n or 'smoothie' in n or 'drink' in n %}shake{% elif 'cake' in n or 'dessert' in n or 'ice cream' in n or 'sweet' in n or 'pastry' in n %}cake{% else %}plate{% endif %}"/></svg></span>
+            {% endif %}
             {% if item.is_bestseller %}<span class="tag">Bestseller</span>{% endif %}
           </div>
           <div class="info">
-            <span class="veg {% if item.is_veg == False %}nonveg{% endif %}"><i></i></span>
-            <h3 class="food-name">{{ item.name }}</h3>
+            <span class="veg {% if item.is_veg == False %}nonveg{% endif %}" aria-label="{% if item.is_veg == False %}Non-vegetarian{% else %}Vegetarian{% endif %}" title="{% if item.is_veg == False %}Non-veg{% else %}Veg{% endif %}"><i></i></span>
+            <h3 class="food-name card-trigger">{{ item.name }}</h3>
             <p class="price">&#8377;{{ item.price }}</p>
-            <p class="desc">{{ item.description|default:"Freshly made at our cafe." }}</p>
+            <p class="desc card-trigger">{{ item.description|default:"Freshly made at our kitchen." }}</p>
             <div class="actions">
-              <form method="post" action="{% url 'add_to_cart' table.table_number item.id %}">
+              <form class="add-form" method="post" action="{% url 'add_to_cart' table.table_number item.id %}">
                 {% csrf_token %}
-                <button type="submit" class="add-btn">
+                <button type="submit" class="add-btn" data-add-btn="{{ item.id }}">
                   <svg class="btn-cart" viewBox="0 0 24 24" aria-hidden="true">
                     <circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/>
                     <path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L21 8H6"/>
@@ -1278,6 +1611,11 @@ body
                   <span class="t-short">ADD</span><span class="t-long">Add to cart</span>
                 </button>
               </form>
+              <div class="qty-pill" data-qty-pill="{{ item.id }}" hidden>
+                <button type="button" class="qty-btn" data-step="-1" data-id="{{ item.id }}" aria-label="Decrease quantity">&minus;</button>
+                <span class="qty-val" data-qty-val="{{ item.id }}">1</span>
+                <button type="button" class="qty-btn" data-step="1" data-id="{{ item.id }}" aria-label="Increase quantity">+</button>
+              </div>
               <button type="button" class="share-btn" data-name="{{ item.name }}" data-price="{{ item.price }}" aria-label="Share {{ item.name }}">&#8599;</button>
             </div>
           </div>
@@ -1291,39 +1629,182 @@ body
   </div>
 
   <div id="searchEmpty" class="empty" hidden>
-    <strong>No food found</strong><br>Try another food or drink name.
+    <strong>No matching dishes found</strong><br>Try another search term or clear active filters.
+    <div>
+      <button type="button" id="resetFiltersBtn" class="empty-reset">Reset search &amp; filters</button>
+    </div>
   </div>
 </main>
 
+<!-- FLOATING CART BAR (shows when items are in cart) -->
+<div class="cart-bar" id="cartBar" role="region" aria-label="Cart summary">
+  <div class="cart-bar-left">
+    <span class="cart-bar-count" id="cartBarCount">0 items</span>
+    <span class="cart-bar-total" id="cartBarTotal">&#8377;0</span>
+  </div>
+  <button type="button" class="cart-bar-cta" id="openCartBarBtn">
+    View Cart &rarr;
+  </button>
+</div>
+
+<!-- BOTTOM NAVIGATION -->
 <nav class="navbar" aria-label="Main">
   <a href="{{ request.path }}" class="nav-item active">
     <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
-    <span>Home</span>
+    <span>Menu</span>
   </a>
   <a href="{% url 'my_orders' table.table_number %}" class="nav-item">
     <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>
     <span>My Orders</span>
   </a>
-  <a href="{% url 'cart' table.table_number %}" class="nav-item">
-    <svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L21 8H6"/></svg>
-    <span>View Cart{% if cart_count %} ({{ cart_count }}){% endif %}</span>
+  <a href="{% url 'cart' table.table_number %}" class="nav-item" id="navCartLink">
+    <span class="nav-icon-wrap">
+      <svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L21 8H6"/></svg>
+      <span class="cart-badge" id="navCartBadge" {% if not cart_count %}hidden{% endif %}>{{ cart_count|default:0 }}</span>
+    </span>
+    <span>Cart</span>
   </a>
 </nav>
 
-<div id="toast" class="toast" role="status"></div>
+<!-- SHARED BACKDROP -->
+<div class="backdrop" id="sheetBackdrop"></div>
+
+<!-- SLIDE-UP SHOPPING CART DRAWER -->
+<section class="sheet" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle">
+  <div class="sheet-handle" aria-hidden="true"></div>
+  <div class="sheet-head">
+    <div>
+      <h2 id="cartDrawerTitle">Your Cart</h2>
+      <p class="sheet-sub">Table {{ table.table_number }} &middot; Review before placing order</p>
+    </div>
+    <div class="sheet-head-actions">
+      <button type="button" class="text-danger-btn" id="clearCartBtn" hidden>Clear</button>
+      <button type="button" class="close-sheet-btn" data-close-sheet aria-label="Close cart">&times;</button>
+    </div>
+  </div>
+  <div class="sheet-body">
+    {% if cart_count %}
+    <div class="server-note">
+      <span>You already have {{ cart_count }} item{{ cart_count|pluralize }} saved in checkout.</span>
+      <a href="{% url 'cart' table.table_number %}">Open Checkout &rarr;</a>
+    </div>
+    {% endif %}
+    <div class="cart-list" id="cartDrawerList"></div>
+    <div class="cart-empty" id="cartDrawerEmpty" hidden>
+      <strong>Your cart is empty</strong>
+      Add dishes from the menu to order them together.
+    </div>
+  </div>
+  <div class="sheet-foot" id="cartDrawerFoot" hidden>
+    <div class="bill-row">
+      <span>Items selected</span>
+      <span id="drawerItemCount">0</span>
+    </div>
+    <div class="bill-row grand">
+      <span>Subtotal</span>
+      <span id="drawerSubtotal">&#8377;0</span>
+    </div>
+    <button type="button" class="checkout-btn" id="checkoutBtn">
+      Proceed to Place Order &rarr;
+    </button>
+    {% if cart_count %}
+    <a href="{% url 'cart' table.table_number %}" class="secondary-link">Go directly to existing checkout ({{ cart_count }})</a>
+    {% endif %}
+  </div>
+</section>
+
+<!-- ITEM QUICK-VIEW SHEET -->
+<section class="sheet" id="detailSheet" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+  <div class="sheet-handle" aria-hidden="true"></div>
+  <div class="sheet-head">
+    <h2 id="detailTitle">Item Details</h2>
+    <button type="button" class="close-sheet-btn" data-close-sheet aria-label="Close details">&times;</button>
+  </div>
+  <div class="sheet-body">
+    <div class="detail-media" id="detailMedia"></div>
+    <div class="detail-meta">
+      <div class="detail-badges">
+        <span class="veg" id="detailVeg"><i></i></span>
+        <span class="detail-cat" id="detailCat"></span>
+      </div>
+      <button type="button" class="share-btn" id="detailShareBtn" aria-label="Share item">&#8599;</button>
+    </div>
+    <h3 class="detail-title" id="detailName"></h3>
+    <p class="detail-price" id="detailPrice"></p>
+    <p class="detail-desc" id="detailDesc"></p>
+  </div>
+  <div class="sheet-foot">
+    <div class="detail-actions">
+      <div>
+        <span style="font-size:12px;color:var(--muted);display:block">Price</span>
+        <strong style="font-size:17px" id="detailFootPrice"></strong>
+      </div>
+      <div class="detail-add-wrap" id="detailActionSlot"></div>
+    </div>
+  </div>
+</section>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
   const $ = (id) => document.getElementById(id);
 
-  /* ---------- CAROUSEL (autoplay, swipe, dots) ---------- */
+  const TABLE_NUMBER = "{{ table.table_number|escapejs }}";
+  const SERVER_CART_COUNT = parseInt("{{ cart_count|default:0 }}", 10) || 0;
+  const CART_URL = "{% url 'cart' table.table_number %}";
+  const STORAGE_KEY = "oofm_cart_t_" + TABLE_NUMBER;
+
+  const toast = $("toast");
+  let toastTimer;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+  }
+
+  function formatPrice(val) {
+    const num = Number(val) || 0;
+    return "\u20B9" + (Number.isInteger(num) ? num : num.toFixed(2));
+  }
+
+  function escapeHtml(str) {
+    return String(str || "").replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  /* ---------- HIDE EMPTY CATEGORIES (WHEN ALL ITEMS UNAVAILABLE) ---------- */
+  const allSections = Array.from(document.querySelectorAll(".category"));
+  allSections.forEach(function (sec) {
+    if (sec.querySelectorAll(".food-card").length === 0) {
+      sec.hidden = true;
+      const tile = document.querySelector('.cat-tile[data-target="' + sec.id + '"]');
+      if (tile) tile.hidden = true;
+    }
+  });
+
+  /* ---------- STICKY HEADER BORDER ---------- */
+  const searchBox = $("searchBox");
+  window.addEventListener("scroll", function () {
+    searchBox.classList.toggle("scrolled", window.scrollY > 20);
+  }, { passive: true });
+
+  /* ---------- CAROUSEL ---------- */
   const slidesEl = $("slides");
   if (slidesEl) {
     const slides = slidesEl.children;
     const dotsEl = $("dots");
     let index = 0, timer;
 
-    for (let i = 0; i < slides.length; i++) dotsEl.appendChild(document.createElement("i"));
+    for (let i = 0; i < slides.length; i++) {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.setAttribute("aria-label", "Go to slide " + (i + 1));
+      dot.addEventListener("click", () => { goTo(i); start(); });
+      dotsEl.appendChild(dot);
+    }
     const dots = dotsEl.children;
 
     function paintDots() {
@@ -1336,11 +1817,12 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     function start() {
       stop();
-      if (slides.length > 1) timer = setInterval(() => goTo(index + 1), 4000);
+      if (slides.length > 1) timer = setInterval(() => goTo(index + 1), 4500);
     }
     function stop() { clearInterval(timer); }
 
     slidesEl.addEventListener("scroll", function () {
+      if (!slidesEl.clientWidth) return;
       const i = Math.round(slidesEl.scrollLeft / slidesEl.clientWidth);
       if (i !== index && i >= 0 && i < slides.length) { index = i; paintDots(); }
     }, { passive: true });
@@ -1352,58 +1834,95 @@ document.addEventListener("DOMContentLoaded", function () {
     start();
   }
 
-  /* ---------- SEARCH ---------- */
+  /* ---------- SEARCH & DIETARY FILTERS ---------- */
   const input = $("menuSearch");
   const clearBtn = $("clearSearch");
   const resultText = $("searchResultText");
   const emptyBox = $("searchEmpty");
+  const resetFiltersBtn = $("resetFiltersBtn");
+  const filterChips = document.querySelectorAll(".filter-chip");
   const cards = document.querySelectorAll(".food-card");
-  const sections = document.querySelectorAll(".category");
-  const extras = [document.querySelector(".carousel"), document.querySelector(".block-title"), $("catRow")];
+  const sections = document.querySelectorAll(".category:not([hidden])");
+  const extras = [document.querySelector(".carousel"), $("mindTitle"), $("catRow")];
+  let activeFilter = "all";
 
-  function searchMenu() {
+  function applyFilters() {
     const q = input.value.trim().toLowerCase();
+    const isFiltering = q !== "" || activeFilter !== "all";
     let found = 0;
 
     cards.forEach(function (card) {
-      const text = card.dataset.name + " " + card.dataset.description + " " + card.dataset.category;
-      const match = q === "" || text.includes(q);
-      card.style.display = match ? "" : "none";
-      if (match) found++;
+      const text = card.dataset.name + " " + card.dataset.description + " " + card.dataset.categoryLower;
+      const matchesQuery = q === "" || text.includes(q);
+      let matchesFilter = true;
+      if (activeFilter === "veg") matchesFilter = card.dataset.veg === "true";
+      else if (activeFilter === "nonveg") matchesFilter = card.dataset.veg === "false";
+      else if (activeFilter === "bestseller") matchesFilter = card.dataset.bestseller === "true";
+
+      const visible = matchesQuery && matchesFilter;
+      card.style.display = visible ? "" : "none";
+      if (visible) found++;
     });
 
     sections.forEach(function (sec) {
-      const visible = Array.from(sec.querySelectorAll(".food-card")).filter((c) => c.style.display !== "none").length;
-      sec.style.display = q !== "" && visible === 0 ? "none" : "";
+      const visibleCount = Array.from(sec.querySelectorAll(".food-card")).filter((c) => c.style.display !== "none").length;
+      sec.style.display = isFiltering && visibleCount === 0 ? "none" : "";
     });
 
     extras.forEach((el) => { if (el) el.style.display = q ? "none" : ""; });
 
     clearBtn.style.display = q ? "flex" : "none";
-    resultText.style.display = q ? "block" : "none";
-    emptyBox.hidden = !(q && found === 0);
-    resultText.textContent = found === 0 ? "No items found" : found + " menu item" + (found === 1 ? "" : "s") + " found";
+    resultText.style.display = isFiltering ? "block" : "none";
+    emptyBox.hidden = !(isFiltering && found === 0);
+    resultText.textContent = found === 0
+      ? "No matching items"
+      : "Showing " + found + " item" + (found === 1 ? "" : "s");
   }
-  input.addEventListener("input", searchMenu);
+
+  input.addEventListener("input", applyFilters);
   clearBtn.addEventListener("click", function () {
     input.value = "";
-    searchMenu();
+    applyFilters();
     input.focus();
   });
 
-  /* ---------- CATEGORY IMAGE TILES ---------- */
-  const tiles = document.querySelectorAll(".cat-tile");
-  const searchBox = document.querySelector(".search-box");
+  filterChips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      activeFilter = chip.dataset.filter;
+      filterChips.forEach((c) => {
+        const on = c === chip;
+        c.classList.toggle("active", on);
+        c.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      applyFilters();
+    });
+  });
 
-  let current = null, lockUntil = 0;
-  function setActive(id) {
-    if (current === id) return;
-    current = id;
+  if (resetFiltersBtn) {
+    resetFiltersBtn.addEventListener("click", function () {
+      input.value = "";
+      activeFilter = "all";
+      filterChips.forEach((c) => {
+        const on = c.dataset.filter === "all";
+        c.classList.toggle("active", on);
+        c.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      applyFilters();
+    });
+  }
+
+  /* ---------- CATEGORY TILES SCROLL SPY ---------- */
+  const tiles = document.querySelectorAll(".cat-tile:not([hidden])");
+  let currentCat = null, lockUntil = 0;
+
+  function setActiveTile(id) {
+    if (currentCat === id) return;
+    currentCat = id;
     tiles.forEach((t) => t.classList.toggle("active", t.dataset.target === id));
-    const a = document.querySelector(".cat-tile.active");
+    const activeTile = document.querySelector(".cat-tile.active");
     const row = $("catRow");
-    if (a && row) {
-      const ar = a.getBoundingClientRect(), rr = row.getBoundingClientRect();
+    if (activeTile && row) {
+      const ar = activeTile.getBoundingClientRect(), rr = row.getBoundingClientRect();
       row.scrollTo({ left: row.scrollLeft + (ar.left - rr.left) - (rr.width - ar.width) / 2, behavior: "smooth" });
     }
   }
@@ -1413,56 +1932,424 @@ document.addEventListener("DOMContentLoaded", function () {
       e.preventDefault();
       const id = tile.dataset.target;
       if (tile.classList.contains("active")) {
-        /* tap the selected tile again = back to the top of the menu */
         tiles.forEach((t) => t.classList.remove("active"));
-        current = null;
+        currentCat = null;
         lockUntil = Date.now() + 800;
         $("menuContent").scrollIntoView({ behavior: "smooth" });
         return;
       }
       const target = $(id);
       if (!target) return;
-      const top = target.getBoundingClientRect().top + window.scrollY - (searchBox.offsetHeight + 4);
+      const top = target.getBoundingClientRect().top + window.scrollY - (searchBox.offsetHeight + 8);
       lockUntil = Date.now() + 800;
       window.scrollTo({ top: top, behavior: "smooth" });
-      setActive(id);
+      setActiveTile(id);
     });
   });
 
   if ("IntersectionObserver" in window && sections.length) {
     const io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting && window.scrollY > 300 && Date.now() > lockUntil) setActive(en.target.id);
+        if (en.isIntersecting && window.scrollY > 240 && Date.now() > lockUntil) {
+          setActiveTile(en.target.id);
+        }
       });
     }, { rootMargin: "-25% 0px -65% 0px" });
     sections.forEach((s) => io.observe(s));
   }
 
-  /* ---------- SHARE ---------- */
-  const toast = $("toast");
-  let toastTimer;
-  function showToast(msg) {
-    toast.textContent = msg;
-    toast.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+  /* ---------- SHOPPING CART STATE & BATCH SYNC ---------- */
+  const itemCatalog = {};
+  cards.forEach(function (card) {
+    const id = card.dataset.id;
+    const form = card.querySelector(".add-form");
+    const csrfInput = form ? form.querySelector('input[name="csrfmiddlewaretoken"]') : null;
+    itemCatalog[id] = {
+      id: id,
+      name: card.dataset.itemName,
+      price: parseFloat(card.dataset.price) || 0,
+      isVeg: card.dataset.veg === "true",
+      img: card.dataset.img || "",
+      icon: card.dataset.icon || "#i-plate",
+      desc: card.dataset.fullDesc || "",
+      category: card.dataset.category || "",
+      action: form ? form.getAttribute("action") : "",
+      csrf: csrfInput ? csrfInput.value : ""
+    };
+  });
+
+  let cart = loadCart();
+
+  function loadCart() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch (e) {
+      return {};
+    }
   }
 
-  document.querySelectorAll(".share-btn").forEach(function (btn) {
-    btn.addEventListener("click", async function () {
-      const text = btn.dataset.name + " - \u20B9" + btn.dataset.price + "\nCheck it out on the Creamy Creations menu!";
-      if (navigator.share) {
-        try { await navigator.share({ title: btn.dataset.name, text: text, url: location.href }); } catch (err) {}
-      } else {
-        try {
-          await navigator.clipboard.writeText(text + "\n" + location.href);
-          showToast("Menu link copied");
-        } catch (err) {
-          showToast("Share is not available");
-        }
-      }
+  function saveCart() {
+    try {
+      if (Object.keys(cart).length === 0) localStorage.removeItem(STORAGE_KEY);
+      else localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+    } catch (e) {}
+  }
+
+  function getCartStats() {
+    let qty = 0, total = 0;
+    Object.values(cart).forEach(function (entry) {
+      qty += entry.qty;
+      total += (entry.price || 0) * entry.qty;
+    });
+    return { qty, total };
+  }
+
+  function updateItemQuantity(id, delta) {
+    const meta = itemCatalog[id] || cart[id];
+    if (!meta) return;
+    const currentQty = cart[id] ? cart[id].qty : 0;
+    const nextQty = currentQty + delta;
+
+    if (nextQty <= 0) {
+      delete cart[id];
+      showToast("Removed " + meta.name);
+    } else {
+      cart[id] = {
+        id: id,
+        name: meta.name,
+        price: meta.price,
+        isVeg: meta.isVeg,
+        img: meta.img,
+        icon: meta.icon,
+        action: meta.action,
+        csrf: meta.csrf,
+        qty: nextQty
+      };
+      if (currentQty === 0) showToast("Added " + meta.name + " to cart");
+    }
+    saveCart();
+    renderCartUI();
+  }
+
+  /* Intercept every ADD form so it NEVER navigates away */
+  document.querySelectorAll(".add-form").forEach(function (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const card = form.closest(".food-card");
+      if (card) updateItemQuantity(card.dataset.id, 1);
     });
   });
+
+  document.addEventListener("click", function (e) {
+    const stepBtn = e.target.closest("[data-step]");
+    if (stepBtn) {
+      const id = stepBtn.dataset.id;
+      const step = parseInt(stepBtn.dataset.step, 10);
+      updateItemQuantity(id, step);
+    }
+  });
+
+  const cartBar = $("cartBar");
+  const cartBarCount = $("cartBarCount");
+  const cartBarTotal = $("cartBarTotal");
+  const navCartBadge = $("navCartBadge");
+  const cartDrawerList = $("cartDrawerList");
+  const cartDrawerEmpty = $("cartDrawerEmpty");
+  const cartDrawerFoot = $("cartDrawerFoot");
+  const clearCartBtn = $("clearCartBtn");
+  const drawerItemCount = $("drawerItemCount");
+  const drawerSubtotal = $("drawerSubtotal");
+  let activeDetailId = null;
+
+  function renderCartUI() {
+    const { qty, total } = getCartStats();
+    const combinedCount = qty + SERVER_CART_COUNT;
+
+    /* 1. Update food cards */
+    cards.forEach(function (card) {
+      const id = card.dataset.id;
+      const q = cart[id] ? cart[id].qty : 0;
+      const addBtn = card.querySelector("[data-add-btn]");
+      const pill = card.querySelector("[data-qty-pill]");
+      const val = card.querySelector("[data-qty-val]");
+      card.classList.toggle("in-cart", q > 0);
+      if (addBtn && pill && val) {
+        addBtn.hidden = q > 0;
+        pill.hidden = q === 0;
+        val.textContent = q;
+      }
+    });
+
+    /* 2. Floating cart bar & nav badge */
+    if (qty > 0) {
+      cartBarCount.textContent = qty + " item" + (qty === 1 ? "" : "s") + (SERVER_CART_COUNT ? " (+ " + SERVER_CART_COUNT + " in checkout)" : "");
+      cartBarTotal.textContent = formatPrice(total);
+      cartBar.classList.add("visible");
+    } else if (SERVER_CART_COUNT > 0) {
+      cartBarCount.textContent = SERVER_CART_COUNT + " item" + (SERVER_CART_COUNT === 1 ? "" : "s") + " ready";
+      cartBarTotal.textContent = "In Checkout";
+      cartBar.classList.add("visible");
+    } else {
+      cartBar.classList.remove("visible");
+    }
+
+    if (combinedCount > 0) {
+      navCartBadge.textContent = combinedCount;
+      navCartBadge.hidden = false;
+    } else {
+      navCartBadge.hidden = true;
+    }
+
+    /* 3. Cart Drawer list */
+    const entries = Object.values(cart);
+    cartDrawerList.innerHTML = "";
+    if (entries.length === 0) {
+      cartDrawerEmpty.hidden = false;
+      cartDrawerFoot.hidden = SERVER_CART_COUNT === 0;
+      clearCartBtn.hidden = true;
+      drawerItemCount.textContent = "0";
+      drawerSubtotal.textContent = formatPrice(0);
+      $("checkoutBtn").hidden = true;
+    } else {
+      cartDrawerEmpty.hidden = true;
+      cartDrawerFoot.hidden = false;
+      clearCartBtn.hidden = false;
+      $("checkoutBtn").hidden = false;
+      drawerItemCount.textContent = qty + " item" + (qty === 1 ? "" : "s");
+      drawerSubtotal.textContent = formatPrice(total);
+
+      entries.forEach(function (entry) {
+        const row = document.createElement("div");
+        row.className = "cart-row";
+
+        const thumb = document.createElement("div");
+        thumb.className = "cart-thumb";
+        if (entry.img) {
+          const im = document.createElement("img");
+          im.src = entry.img;
+          im.alt = entry.name;
+          thumb.appendChild(im);
+        } else {
+          thumb.innerHTML = '<svg class="ic" aria-hidden="true"><use href="' + escapeHtml(entry.icon || "#i-plate") + '"/></svg>';
+        }
+
+        const info = document.createElement("div");
+        info.className = "cart-item-info";
+        info.innerHTML =
+          '<div class="cart-item-title">' +
+            '<span class="veg ' + (entry.isVeg ? "" : "nonveg") + '" aria-hidden="true"><i></i></span>' +
+            '<span>' + escapeHtml(entry.name) + '</span>' +
+          '</div>' +
+          '<div class="cart-item-unit">' + formatPrice(entry.price) + ' each</div>';
+
+        const right = document.createElement("div");
+        right.className = "cart-row-right";
+        right.innerHTML =
+          '<div class="qty-pill">' +
+            '<button type="button" class="qty-btn" data-step="-1" data-id="' + escapeHtml(entry.id) + '" aria-label="Decrease quantity">&minus;</button>' +
+            '<span class="qty-val">' + entry.qty + '</span>' +
+            '<button type="button" class="qty-btn" data-step="1" data-id="' + escapeHtml(entry.id) + '" aria-label="Increase quantity">+</button>' +
+          '</div>' +
+          '<div class="cart-line-total">' + formatPrice(entry.price * entry.qty) + '</div>';
+
+        row.appendChild(thumb);
+        row.appendChild(info);
+        row.appendChild(right);
+        cartDrawerList.appendChild(row);
+      });
+    }
+
+    /* 4. Sync Detail Modal button if open */
+    if (activeDetailId) renderDetailAction(activeDetailId);
+  }
+
+  /* ---------- SHEETS (CART DRAWER & ITEM DETAIL MODAL) ---------- */
+  const backdrop = $("sheetBackdrop");
+  const cartDrawer = $("cartDrawer");
+  const detailSheet = $("detailSheet");
+  let openSheetEl = null;
+
+  function openSheet(el) {
+    if (openSheetEl && openSheetEl !== el) openSheetEl.classList.remove("open");
+    openSheetEl = el;
+    backdrop.classList.add("open");
+    el.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeSheets() {
+    backdrop.classList.remove("open");
+    if (openSheetEl) openSheetEl.classList.remove("open");
+    openSheetEl = null;
+    activeDetailId = null;
+    document.body.style.overflow = "";
+  }
+
+  backdrop.addEventListener("click", closeSheets);
+  document.querySelectorAll("[data-close-sheet]").forEach((b) => b.addEventListener("click", closeSheets));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && openSheetEl) closeSheets(); });
+
+  $("openCartBarBtn").addEventListener("click", function () {
+    const { qty } = getCartStats();
+    if (qty === 0 && SERVER_CART_COUNT > 0) {
+      window.location.href = CART_URL;
+    } else {
+      openSheet(cartDrawer);
+    }
+  });
+
+  $("navCartLink").addEventListener("click", function (e) {
+    const { qty } = getCartStats();
+    if (qty > 0 || SERVER_CART_COUNT === 0) {
+      e.preventDefault();
+      openSheet(cartDrawer);
+    }
+  });
+
+  clearCartBtn.addEventListener("click", function () {
+    cart = {};
+    saveCart();
+    renderCartUI();
+    showToast("Cart cleared");
+  });
+
+  /* ---------- BATCH SYNC & REDIRECT TO CHECKOUT ---------- */
+  const checkoutBtn = $("checkoutBtn");
+  let isSyncing = false;
+
+  checkoutBtn.addEventListener("click", async function () {
+    if (isSyncing) return;
+    const entries = Object.values(cart);
+    if (entries.length === 0) {
+      window.location.href = CART_URL;
+      return;
+    }
+
+    isSyncing = true;
+    checkoutBtn.disabled = true;
+    const totalUnits = entries.reduce((sum, e) => sum + e.qty, 0);
+    let syncedUnits = 0;
+
+    try {
+      for (const entry of entries) {
+        const live = itemCatalog[entry.id];
+        const url = (live && live.action) || entry.action;
+        const csrf = (live && live.csrf) || entry.csrf;
+        if (!url) continue;
+
+        while (entry.qty > 0) {
+          syncedUnits++;
+          checkoutBtn.textContent = "Adding items (" + syncedUnits + "/" + totalUnits + ")...";
+
+          const fd = new FormData();
+          if (csrf) fd.append("csrfmiddlewaretoken", csrf);
+
+          const res = await fetch(url, {
+            method: "POST",
+            body: fd,
+            credentials: "same-origin",
+            headers: csrf ? { "X-CSRFToken": csrf, "X-Requested-With": "XMLHttpRequest" } : { "X-Requested-With": "XMLHttpRequest" }
+          });
+
+          if (!res.ok) throw new Error("Request failed: " + res.status);
+
+          /* Decrement & save after every successful unit so retries never double-add */
+          entry.qty -= 1;
+          if (entry.qty <= 0) delete cart[entry.id];
+          saveCart();
+        }
+      }
+
+      checkoutBtn.textContent = "Opening checkout...";
+      window.location.href = CART_URL;
+    } catch (err) {
+      isSyncing = false;
+      checkoutBtn.disabled = false;
+      checkoutBtn.textContent = "Retry Checkout \u2192";
+      renderCartUI();
+      showToast("Connection issue — please tap Retry");
+    }
+  });
+
+  /* ---------- ITEM QUICK-VIEW MODAL ---------- */
+  function renderDetailAction(id) {
+    const slot = $("detailActionSlot");
+    const q = cart[id] ? cart[id].qty : 0;
+    if (q > 0) {
+      slot.innerHTML =
+        '<div class="qty-pill" style="padding:4px">' +
+          '<button type="button" class="qty-btn" style="width:36px;height:36px;font-size:18px" data-step="-1" data-id="' + escapeHtml(id) + '" aria-label="Decrease quantity">&minus;</button>' +
+          '<span class="qty-val" style="min-width:28px;font-size:15px">' + q + '</span>' +
+          '<button type="button" class="qty-btn" style="width:36px;height:36px;font-size:18px" data-step="1" data-id="' + escapeHtml(id) + '" aria-label="Increase quantity">+</button>' +
+        '</div>';
+    } else {
+      slot.innerHTML =
+        '<button type="button" class="add-btn" style="padding:12px 26px;font-size:14px" data-step="1" data-id="' + escapeHtml(id) + '">' +
+          'Add to Cart' +
+        '</button>';
+    }
+  }
+
+  document.addEventListener("click", function (e) {
+    const trigger = e.target.closest(".card-trigger");
+    if (!trigger) return;
+    const card = trigger.closest(".food-card");
+    if (!card) return;
+    const meta = itemCatalog[card.dataset.id];
+    if (!meta) return;
+
+    activeDetailId = meta.id;
+    const media = $("detailMedia");
+    media.innerHTML = "";
+    if (meta.img) {
+      const im = document.createElement("img");
+      im.src = meta.img;
+      im.alt = meta.name;
+      media.appendChild(im);
+    } else {
+      media.innerHTML = '<svg class="ic" aria-hidden="true"><use href="' + escapeHtml(meta.icon) + '"/></svg>';
+    }
+
+    const vegEl = $("detailVeg");
+    vegEl.className = "veg" + (meta.isVeg ? "" : " nonveg");
+    $("detailCat").textContent = meta.category;
+    $("detailName").textContent = meta.name;
+    $("detailPrice").textContent = formatPrice(meta.price);
+    $("detailFootPrice").textContent = formatPrice(meta.price);
+    $("detailDesc").textContent = meta.desc;
+    $("detailShareBtn").dataset.name = meta.name;
+    $("detailShareBtn").dataset.price = meta.price;
+
+    renderDetailAction(meta.id);
+    openSheet(detailSheet);
+  });
+
+  /* ---------- SHARE ---------- */
+  async function shareItem(name, price) {
+    const text = name + " - \u20B9" + price + "\nCheck it out on the One & Only Food Mall menu!";
+    if (navigator.share) {
+      try { await navigator.share({ title: name, text: text, url: location.href }); } catch (err) {}
+    } else {
+      try {
+        await navigator.clipboard.writeText(text + "\n" + location.href);
+        showToast("Menu link copied");
+      } catch (err) {
+        showToast("Share is not available");
+      }
+    }
+  }
+
+  document.addEventListener("click", function (e) {
+    const sBtn = e.target.closest(".share-btn");
+    if (!sBtn) return;
+    shareItem(sBtn.dataset.name, sBtn.dataset.price);
+  });
+
+  /* Initial paint */
+  renderCartUI();
 });
 </script>
 </body>

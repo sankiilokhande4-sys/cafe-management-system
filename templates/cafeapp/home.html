@@ -2,516 +2,923 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#133827">
     <title>Welcome | Cafe Delights</title>
 
+    <!-- Editorial Serif + Crisp Mobile UI Sans (graceful system fallbacks included) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
 
     <style>
+        :root {
+            --hero-bg: #133827;
+            --hero-bg-deep: #0d281c;
+            --sheet-bg: #faf8f4;
+            --surface: #ffffff;
+            --desktop-bg: #ebe7de;
+
+            --border-subtle: #e6e0d4;
+            --border-mint: #c6e6d4;
+
+            --ink-primary: #17261e;
+            --ink-secondary: #516158;
+            --ink-muted: #74827a;
+
+            --brand: #168a53;
+            --brand-hover: #116f43;
+            --brand-soft: #eaf7f0;
+            --brand-ink: #0f5f39;
+
+            --warm-accent: #d99b52;
+            --warm-pill-bg: rgba(255, 255, 255, 0.12);
+        }
 
         * {
             box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
 
-
+        html,
         body {
-
             margin: 0;
-
-            min-height: 100vh;
-
-            background: #f7faf8;
-
-            font-family:
-                -apple-system,
-                BlinkMacSystemFont,
-                "Segoe UI",
-                Arial,
-                sans-serif;
-
-            color: #263238;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            padding: 20px;
+            padding: 0;
+            background: var(--sheet-bg);
+            color: var(--ink-primary);
+            font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            overscroll-behavior-y: contain;
         }
 
-
         /* =========================================
-           MAIN CARD
+           MOBILE-FIRST APP SHELL
         ========================================= */
-
-        .welcome-card {
-
+        .app-shell {
             width: 100%;
-
-            max-width: 430px;
-
-            background: #ffffff;
-
-            border:
-                1px solid #e4ebe7;
-
-            border-radius: 18px;
-
-            padding: 34px 25px 28px;
-
-            text-align: center;
-
-            box-shadow:
-                0 8px 30px
-                rgba(27, 94, 64, 0.08);
-        }
-
-
-        /* =========================================
-           CAFE ICON
-        ========================================= */
-
-        .logo {
-
-            width: 64px;
-
-            height: 64px;
-
-            margin:
-                0 auto 15px;
-
-            border-radius: 50%;
-
-            background: #e8f7ef;
-
+            min-height: 100vh;
+            min-height: 100dvh;
             display: flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            font-size: 31px;
+            flex-direction: column;
+            background: var(--sheet-bg);
+            position: relative;
         }
 
-
         /* =========================================
-           HEADING
+           BOTANICAL HERO HEADER
         ========================================= */
+        .hero {
+            background:
+                radial-gradient(circle at 85% 18%, rgba(217, 155, 82, 0.22), transparent 46%),
+                radial-gradient(circle at 12% 80%, rgba(22, 138, 83, 0.35), transparent 52%),
+                linear-gradient(165deg, var(--hero-bg) 0%, var(--hero-bg-deep) 100%);
+            color: #ffffff;
+            padding: calc(16px + env(safe-area-inset-top)) 18px 40px;
+            position: relative;
+        }
+
+        .status-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 11px;
+            border-radius: 999px;
+            background: rgba(22, 138, 83, 0.28);
+            border: 1px solid rgba(134, 239, 172, 0.3);
+            color: #d7fae6;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .pulse-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #4ade80;
+            box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.55);
+            animation: pulseRing 2.2s infinite;
+        }
+
+        @keyframes pulseRing {
+            0% {
+                box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.55);
+            }
+            70% {
+                box-shadow: 0 0 0 6px rgba(74, 222, 128, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(74, 222, 128, 0);
+            }
+        }
+
+        .service-tag {
+            padding: 5px 11px;
+            border-radius: 999px;
+            background: var(--warm-pill-bg);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #f6e7d3;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .brand-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-badge {
+            width: 54px;
+            height: 54px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #b7f4d1;
+            flex-shrink: 0;
+            backdrop-filter: blur(8px);
+        }
+
+        .logo-badge svg {
+            width: 28px;
+            height: 28px;
+        }
 
         h1 {
-
-            margin:
-                0 0 8px;
-
-            color: #263238;
-
-            font-size: 25px;
-
+            margin: 0;
+            font-family: "Fraunces", Georgia, "Times New Roman", serif;
+            font-size: 27px;
             font-weight: 700;
-
-            letter-spacing: -0.3px;
+            line-height: 1.12;
+            letter-spacing: -0.02em;
+            color: #ffffff;
         }
 
-
-        .subtitle {
-
-            margin:
-                0 0 6px;
-
-            color: #22a566;
-
-            font-size: 14px;
-
-            font-weight: 600;
+        .greeting {
+            margin: 4px 0 0;
+            font-size: 13.5px;
+            font-weight: 500;
+            color: #cbe7d7;
         }
 
-
-        .description {
-
-            margin: 0 auto;
-
-            max-width: 330px;
-
-            color: #7b8589;
-
-            font-size: 13px;
-
-            line-height: 1.6;
+        .hero-copy {
+            margin: 14px 0 0;
+            font-size: 13.5px;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.82);
         }
-
 
         /* =========================================
-           TABLE INFO
+           OVERLAPPING MOBILE CONTENT SHEET
         ========================================= */
-
-        .table-box {
-
-            margin-top: 22px;
-
-            padding: 12px 15px;
-
-            background: #f1faf5;
-
-            border:
-                1px solid #d9f0e3;
-
-            border-radius: 10px;
-
-            color: #197a4a;
-
-            font-size: 13px;
-
-            font-weight: 600;
-        }
-
-
-        .table-box span {
-
-            display: block;
-
-            margin-top: 3px;
-
-            color: #6e7b75;
-
-            font-size: 10px;
-
-            font-weight: 400;
-        }
-
-
-        /* =========================================
-           ORDER FLOW
-        ========================================= */
-
-        .flow {
-
-            margin-top: 18px;
-
-            padding: 14px 12px;
-
-            background: #f8faf9;
-
-            border:
-                1px solid #e5ebe8;
-
-            border-radius: 10px;
-
-            color: #53615b;
-
-            font-size: 11px;
-
-            font-weight: 600;
-
-            line-height: 1.6;
-        }
-
-
-        .flow-title {
-
-            margin-bottom: 8px;
-
-            color: #34423c;
-
-            font-size: 12px;
-
-            font-weight: 700;
-        }
-
-
-        .flow-steps {
-
+        .sheet {
+            flex: 1;
+            margin-top: -22px;
+            background: var(--sheet-bg);
+            border-radius: 24px 24px 0 0;
+            padding: 18px 16px 20px;
+            position: relative;
+            z-index: 2;
             display: flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            gap: 6px;
-
-            flex-wrap: wrap;
+            flex-direction: column;
+            gap: 16px;
         }
 
+        /* Table Confirmation Card */
+        .table-card {
+            background: var(--surface);
+            border: 1px solid var(--border-mint);
+            border-radius: 16px;
+            padding: 13px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            box-shadow: 0 8px 20px -10px rgba(19, 56, 39, 0.14);
+        }
 
-        .step {
+        .table-left {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
 
-            color: #22a566;
+        .table-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: var(--brand-soft);
+            color: var(--brand);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
 
+        .table-label {
+            font-size: 15.5px;
+            font-weight: 700;
+            color: var(--ink-primary);
+            line-height: 1.2;
+        }
+
+        .table-sub {
+            font-size: 12px;
+            color: var(--ink-secondary);
+            margin-top: 2px;
+        }
+
+        .table-badge {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--brand-ink);
+            background: var(--brand-soft);
+            border: 1px solid var(--border-mint);
+            padding: 5px 10px;
+            border-radius: 999px;
             white-space: nowrap;
         }
 
-
-        .arrow {
-
-            color: #9aa6a1;
-
-            font-size: 11px;
-        }
-
-
-        /* =========================================
-           MENU BUTTON
-        ========================================= */
-
-        .menu-button {
-
+        /* Section Label */
+        .section-head {
             display: flex;
-
             align-items: center;
+            justify-content: space-between;
+            margin-bottom: 9px;
+        }
 
-            justify-content: center;
-
-            width: 100%;
-
-            min-height: 45px;
-
-            margin-top: 21px;
-
-            padding:
-                0 20px;
-
-            background: #18ad68;
-
-            color: #ffffff;
-
-            text-decoration: none;
-
-            border-radius: 8px;
-
-            font-size: 13px;
-
+        .section-title {
+            font-size: 12px;
             font-weight: 700;
-
-            box-shadow:
-                0 4px 10px
-                rgba(24, 173, 104, 0.18);
-
-            transition:
-                background 0.2s ease,
-                transform 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--ink-muted);
         }
 
-
-        .menu-button:hover {
-
-            background: #13965a;
-
-            color: #ffffff;
-
-            transform: translateY(-1px);
+        .section-link {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--brand);
+            text-decoration: none;
         }
 
+        /* Touch-Scrollable Menu Category Strip */
+        .category-strip {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            scroll-snap-type: x proximity;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 2px;
+            scrollbar-width: none;
+        }
 
-        /* =========================================
-           SMALL NOTE
-        ========================================= */
+        .category-strip::-webkit-scrollbar {
+            display: none;
+        }
+
+        .cat-card {
+            flex: 0 0 auto;
+            min-width: 112px;
+            min-height: 76px;
+            scroll-snap-align: start;
+            background: var(--surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 11px 12px;
+            text-decoration: none;
+            color: var(--ink-primary);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            touch-action: manipulation;
+            transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .cat-card:active {
+            transform: scale(0.97);
+            background: var(--brand-soft);
+            border-color: var(--border-mint);
+        }
+
+        .cat-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 20px;
+            line-height: 1;
+        }
+
+        .cat-arrow {
+            font-size: 12px;
+            color: var(--ink-muted);
+        }
+
+        .cat-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--ink-primary);
+            margin-top: 8px;
+        }
+
+        .cat-sub {
+            font-size: 11px;
+            color: var(--ink-muted);
+            margin-top: 1px;
+        }
+
+        /* Compact 3-Step Flow */
+        .flow-card {
+            background: var(--surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 13px 12px;
+        }
+
+        .flow-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .flow-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 4px;
+        }
+
+        .step-num {
+            width: 24px;
+            height: 24px;
+            border-radius: 999px;
+            background: var(--brand-soft);
+            border: 1px solid var(--border-mint);
+            color: var(--brand-ink);
+            font-size: 11.5px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .step-label {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--ink-primary);
+        }
+
+        .step-desc {
+            font-size: 11px;
+            color: var(--ink-muted);
+            line-height: 1.25;
+        }
+
+        /* Guest Utility Buttons (Thumb-Friendly 48px Height) */
+        .utilities {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .utility-btn {
+            appearance: none;
+            min-height: 48px;
+            background: var(--surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--ink-primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            cursor: pointer;
+            touch-action: manipulation;
+            transition: transform 0.14s ease, background-color 0.14s ease;
+        }
+
+        .utility-btn:active {
+            transform: scale(0.98);
+            background: var(--brand-soft);
+        }
+
+        .utility-btn svg {
+            width: 17px;
+            height: 17px;
+            color: var(--brand);
+            flex-shrink: 0;
+        }
 
         .bottom-note {
-
-            margin-top: 14px;
-
-            color: #9aa39f;
-
-            font-size: 9px;
-
-            line-height: 1.5;
+            text-align: center;
+            font-size: 11.5px;
+            line-height: 1.45;
+            color: var(--ink-muted);
+            padding: 0 8px 4px;
         }
-
 
         /* =========================================
-           MOBILE
+           STICKY THUMB-ZONE CTA BAR
         ========================================= */
-
-        @media (max-width: 480px) {
-
-            body {
-
-                padding: 15px;
-            }
-
-
-            .welcome-card {
-
-                padding:
-                    30px 20px 24px;
-
-                border-radius: 16px;
-            }
-
-
-            .logo {
-
-                width: 58px;
-
-                height: 58px;
-
-                font-size: 28px;
-            }
-
-
-            h1 {
-
-                font-size: 23px;
-            }
-
-
-            .description {
-
-                font-size: 12px;
-            }
-
-
-            .table-box {
-
-                margin-top: 19px;
-            }
-
-
-            .flow {
-
-                padding:
-                    13px 8px;
-            }
-
-
-            .flow-steps {
-
-                gap: 5px;
-
-                font-size: 10px;
-            }
-
-
-            .menu-button {
-
-                min-height: 44px;
-
-                font-size: 12px;
-            }
-
+        .thumb-cta-bar {
+            position: sticky;
+            bottom: 0;
+            z-index: 10;
+            background: rgba(250, 248, 244, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid var(--border-subtle);
+            padding: 12px 16px calc(14px + env(safe-area-inset-bottom));
         }
 
+        .menu-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            min-height: 54px;
+            padding: 0 20px;
+            background: var(--brand);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            box-shadow: 0 10px 24px -6px rgba(22, 138, 83, 0.48);
+            touch-action: manipulation;
+            transition: background-color 0.18s ease, transform 0.14s ease;
+        }
 
+        .menu-button:hover {
+            background: var(--brand-hover);
+        }
+
+        .menu-button:active {
+            transform: scale(0.985);
+            background: var(--brand-hover);
+        }
+
+        .menu-button svg {
+            width: 19px;
+            height: 19px;
+        }
+
+        .cta-meta {
+            margin-top: 7px;
+            text-align: center;
+            font-size: 11.5px;
+            font-weight: 500;
+            color: var(--ink-secondary);
+        }
+
+        /* =========================================
+           MOBILE BOTTOM SHEET MODAL (WI-FI / SERVER)
+        ========================================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(13, 40, 28, 0.48);
+            backdrop-filter: blur(3px);
+            z-index: 40;
+            display: none;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .modal-backdrop.is-open {
+            display: flex;
+            animation: fadeIn 0.18s ease both;
+        }
+
+        .modal-sheet {
+            width: 100%;
+            max-width: 430px;
+            background: var(--surface);
+            border-radius: 22px 22px 0 0;
+            padding: 12px 18px calc(22px + env(safe-area-inset-bottom));
+            box-shadow: 0 -14px 36px rgba(0, 0, 0, 0.18);
+            animation: slideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .sheet-handle {
+            width: 38px;
+            height: 4px;
+            border-radius: 999px;
+            background: #d8d2c5;
+            margin: 0 auto 14px;
+        }
+
+        .modal-title {
+            margin: 0 0 6px;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--ink-primary);
+        }
+
+        .modal-body {
+            margin: 0 0 16px;
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--ink-secondary);
+        }
+
+        .wifi-box {
+            background: var(--sheet-bg);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            font-size: 13.5px;
+            color: var(--ink-primary);
+            line-height: 1.6;
+        }
+
+        .wifi-box code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-weight: 700;
+            color: var(--brand-ink);
+            background: var(--brand-soft);
+            padding: 2px 7px;
+            border-radius: 6px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            min-height: 46px;
+            border-radius: 12px;
+            border: 1px solid var(--border-subtle);
+            background: var(--sheet-bg);
+            color: var(--ink-primary);
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        .modal-btn.is-primary {
+            background: var(--brand);
+            border-color: var(--brand);
+            color: #ffffff;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(28px); }
+            to { transform: translateY(0); }
+        }
+
+        /* Focus styles */
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--brand);
+            outline-offset: 2px;
+        }
+
+        /* =========================================
+           DESKTOP / TABLET PREVIEW FRAME
+        ========================================= */
+        @media (min-width: 521px) {
+            body {
+                background: var(--desktop-bg);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                min-height: 100vh;
+                padding: 24px 16px;
+            }
+
+            .app-shell {
+                max-width: 430px;
+                min-height: auto;
+                border-radius: 28px;
+                overflow: hidden;
+                box-shadow: 0 24px 60px -14px rgba(19, 56, 39, 0.22);
+                border: 1px solid rgba(23, 38, 30, 0.08);
+            }
+
+            .modal-sheet {
+                border-radius: 22px;
+                margin-bottom: 16px;
+            }
+
+            .modal-backdrop {
+                align-items: center;
+                padding: 16px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
     </style>
-
 </head>
 
-
 <body>
+    <div class="app-shell">
 
-
-    <div class="welcome-card">
-
-
-        <!-- Cafe Logo -->
-
-        <div class="logo">
-            ☕
-        </div>
-
-
-        <!-- Heading -->
-
-        <h1>
-            Cafe Delights
-        </h1>
-
-
-        <p class="subtitle">
-            Welcome!
-        </p>
-
-
-        <p class="description">
-
-            Please choose from our menu and
-            place your order directly from your table.
-
-        </p>
-
-
-        <!-- Table Information -->
-
-        <div class="table-box">
-
-            Table 1
-
-            <span>
-                Your table is ready for ordering
-            </span>
-
-        </div>
-
-
-        <!-- Ordering Flow -->
-
-        <div class="flow">
-
-
-            <div class="flow-title">
-                Easy Ordering
+        <!-- Top Botanical Hero -->
+        <header class="hero">
+            <div class="status-bar">
+                <span class="status-pill">
+                    <span class="pulse-dot" aria-hidden="true"></span>
+                    Open Now
+                </span>
+                <span class="service-tag" id="service-tag">Freshly Brewed</span>
             </div>
 
-
-            <div class="flow-steps">
-
-                <span class="step">
-                    Scan
-                </span>
-
-                <span class="arrow">
-                    →
-                </span>
-
-                <span class="step">
-                    Select Food
-                </span>
-
-                <span class="arrow">
-                    →
-                </span>
-
-                <span class="step">
-                    Place Order
-                </span>
-
+            <div class="brand-row">
+                <div class="logo-badge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+                        <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+                        <path d="M6 2c0 1.4 1.2 1.8 1.2 3.2" />
+                        <path d="M10 2c0 1.4 1.2 1.8 1.2 3.2" />
+                        <path d="M14 2c0 1.4 1.2 1.8 1.2 3.2" />
+                    </svg>
+                </div>
+                <div>
+                    <h1>Cafe Delights</h1>
+                    <p class="greeting" id="greeting-text">Welcome to your table</p>
+                </div>
             </div>
 
+            <p class="hero-copy">
+                Order specialty coffee, warm artisan bakes, and fresh plates right from your phone.
+            </p>
+        </header>
 
+        <!-- Rounded Mobile Content Sheet -->
+        <main class="sheet">
+
+            <!-- Table Confirmation -->
+            <section class="table-card" aria-label="Table information">
+                <div class="table-left">
+                    <div class="table-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                            <circle cx="12" cy="10" r="3" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="table-label">Table 1</div>
+                        <div class="table-sub">Ready to order &bull; No sign-up needed</div>
+                    </div>
+                </div>
+                <span class="table-badge">Active</span>
+            </section>
+
+            <!-- Touch-Scrollable Menu Categories -->
+            <section aria-label="Menu categories">
+                <div class="section-head">
+                    <span class="section-title">Explore Today</span>
+                    <a href="{% url 'menu' 1 %}" class="section-link">Full Menu &rsaquo;</a>
+                </div>
+
+                <div class="category-strip">
+                    <a href="{% url 'menu' 1 %}" class="cat-card">
+                        <div class="cat-top">
+                            <span aria-hidden="true">☕</span>
+                            <span class="cat-arrow" aria-hidden="true">&rarr;</span>
+                        </div>
+                        <div>
+                            <div class="cat-name">Coffee</div>
+                            <div class="cat-sub">Hot &amp; iced</div>
+                        </div>
+                    </a>
+
+                    <a href="{% url 'menu' 1 %}" class="cat-card">
+                        <div class="cat-top">
+                            <span aria-hidden="true">🥐</span>
+                            <span class="cat-arrow" aria-hidden="true">&rarr;</span>
+                        </div>
+                        <div>
+                            <div class="cat-name">Bakery</div>
+                            <div class="cat-sub">Freshly baked</div>
+                        </div>
+                    </a>
+
+                    <a href="{% url 'menu' 1 %}" class="cat-card">
+                        <div class="cat-top">
+                            <span aria-hidden="true">🥗</span>
+                            <span class="cat-arrow" aria-hidden="true">&rarr;</span>
+                        </div>
+                        <div>
+                            <div class="cat-name">All-Day</div>
+                            <div class="cat-sub">Warm plates</div>
+                        </div>
+                    </a>
+
+                    <a href="{% url 'menu' 1 %}" class="cat-card">
+                        <div class="cat-top">
+                            <span aria-hidden="true">🍵</span>
+                            <span class="cat-arrow" aria-hidden="true">&rarr;</span>
+                        </div>
+                        <div>
+                            <div class="cat-name">Matcha &amp; Tea</div>
+                            <div class="cat-sub">Craft blends</div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Compact 3-Step Guide -->
+            <section class="flow-card" aria-label="How ordering works">
+                <div class="section-head" style="margin-bottom: 10px;">
+                    <span class="section-title">Easy Table Ordering</span>
+                </div>
+                <div class="flow-grid">
+                    <div class="flow-step">
+                        <span class="step-num">1</span>
+                        <span class="step-label">Scan</span>
+                        <span class="step-desc">Linked to Table 1</span>
+                    </div>
+                    <div class="flow-step">
+                        <span class="step-num">2</span>
+                        <span class="step-label">Select</span>
+                        <span class="step-desc">Customize items</span>
+                    </div>
+                    <div class="flow-step">
+                        <span class="step-num">3</span>
+                        <span class="step-label">Enjoy</span>
+                        <span class="step-desc">Served to seat</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mobile Utility Escape Hatches -->
+            <div class="utilities">
+                <button type="button" class="utility-btn" id="wifi-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 13a10 10 0 0 1 14 0" />
+                        <path d="M8.5 16.5a5 5 0 0 1 7 0" />
+                        <path d="M2 8.82a15 15 0 0 1 20 0" />
+                        <line x1="12" y1="20" x2="12.01" y2="20" />
+                    </svg>
+                    Free Wi-Fi
+                </button>
+
+                <button type="button" class="utility-btn" id="server-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                    </svg>
+                    Ask a Server
+                </button>
+            </div>
+
+            <footer class="bottom-note">
+                Have dietary needs or allergies? Add notes on any dish or tap <strong>Ask a Server</strong>.
+            </footer>
+        </main>
+
+        <!-- Sticky Thumb-Zone Primary CTA -->
+        <div class="thumb-cta-bar">
+            <a href="{% url 'menu' 1 %}" class="menu-button">
+                <span>View Menu &amp; Order</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                </svg>
+            </a>
+            <div class="cta-meta">Table 1 &bull; Freshly prepared to order</div>
         </div>
-
-
-        <!-- View Menu -->
-
-        <!-- Temporary testing button -->
-
-        <a
-            href="{% url 'menu' 1 %}"
-            class="menu-button"
-        >
-
-            View Menu
-
-        </a>
-
-
-        <div class="bottom-note">
-
-            Browse our menu, select your favourite items
-            and place your order easily.
-
-        </div>
-
 
     </div>
 
+    <!-- Mobile Bottom-Sheet Modal -->
+    <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-sheet" id="modal-sheet">
+            <div class="sheet-handle" aria-hidden="true"></div>
+            <h2 class="modal-title" id="modal-title"></h2>
+            <div id="modal-dynamic"></div>
+            <div class="modal-actions">
+                <button type="button" class="modal-btn is-primary" id="modal-primary-btn" hidden></button>
+                <button type="button" class="modal-btn" id="modal-close-btn">Close</button>
+            </div>
+        </div>
+    </div>
 
+    <script>
+        (function () {
+            // Time-aware mobile greeting
+            var hour = new Date().getHours();
+            var greetingEl = document.getElementById("greeting-text");
+            var serviceEl = document.getElementById("service-tag");
+
+            if (hour >= 5 && hour < 12) {
+                greetingEl.textContent = "Good morning, Table 1";
+                serviceEl.textContent = "Morning Menu";
+            } else if (hour >= 12 && hour < 17) {
+                greetingEl.textContent = "Good afternoon, Table 1";
+                serviceEl.textContent = "All-Day Menu";
+            } else {
+                greetingEl.textContent = "Good evening, Table 1";
+                serviceEl.textContent = "Evening Cafe";
+            }
+
+            // Bottom-sheet modal logic
+            var backdrop = document.getElementById("modal-backdrop");
+            var modalTitle = document.getElementById("modal-title");
+            var modalDynamic = document.getElementById("modal-dynamic");
+            var primaryBtn = document.getElementById("modal-primary-btn");
+            var closeBtn = document.getElementById("modal-close-btn");
+            var wifiBtn = document.getElementById("wifi-btn");
+            var serverBtn = document.getElementById("server-btn");
+
+            // Update with your cafe's actual Wi-Fi credentials
+            var WIFI_SSID = "CafeDelights_Guest";
+            var WIFI_PASS = "freshbrew2026";
+
+            function openModal(type) {
+                if (type === "wifi") {
+                    modalTitle.textContent = "Guest Wi-Fi";
+                    modalDynamic.innerHTML =
+                        '<p class="modal-body">Connect seamlessly while you dine:</p>' +
+                        '<div class="wifi-box">' +
+                        'Network: <strong>' + WIFI_SSID + '</strong><br>' +
+                        'Password: <code>' + WIFI_PASS + '</code>' +
+                        '</div>';
+                    primaryBtn.hidden = false;
+                    primaryBtn.textContent = "Copy Password";
+                } else {
+                    modalTitle.textContent = "Need Assistance?";
+                    modalDynamic.innerHTML =
+                        '<p class="modal-body">Wave to any barista or let us know at the counter — we’re right around Table 1 to help with allergies, menu questions, or custom requests.</p>';
+                    primaryBtn.hidden = true;
+                }
+                backdrop.classList.add("is-open");
+            }
+
+            function closeModal() {
+                backdrop.classList.remove("is-open");
+            }
+
+            wifiBtn.addEventListener("click", function () {
+                openModal("wifi");
+            });
+
+            serverBtn.addEventListener("click", function () {
+                openModal("server");
+            });
+
+            closeBtn.addEventListener("click", closeModal);
+
+            backdrop.addEventListener("click", function (e) {
+                if (e.target === backdrop) {
+                    closeModal();
+                }
+            });
+
+            primaryBtn.addEventListener("click", function () {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(WIFI_PASS).then(function () {
+                        primaryBtn.textContent = "Password Copied!";
+                    });
+                } else {
+                    primaryBtn.textContent = WIFI_PASS;
+                }
+            });
+        })();
+    </script>
 </body>
 
 </html>
