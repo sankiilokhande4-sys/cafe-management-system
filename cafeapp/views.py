@@ -2159,3 +2159,17 @@ def admin_analytics(request):
         return _export_analytics_csv(context)
 
     return render(request, "cafeapp/admin_analytics.html", context)
+
+from django.shortcuts import render, get_object_or_404
+
+def category_items(request, table_number, category_id):
+    table = get_object_or_404(Table, table_number=table_number)
+    category = get_object_or_404(Category, id=category_id)
+    items = category.menu_items.filter(is_available=True)
+    cart_count = ...  # same way your menu view calculates it
+    return render(request, "cafeapp/category_items.html", {
+        "table": table,
+        "category": category,
+        "items": items,
+        "cart_count": cart_count,
+    })

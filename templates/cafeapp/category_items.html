@@ -1,0 +1,543 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>{{ category.name }} | Creamy Creation</title>
+<style>
+:root{
+  --ink:#1A1A1A;
+  --muted:#5C5C5C;
+  --red:#E4002B;
+  --red-dark:#B8001F;
+  --line:#E6E6E6;
+  --bg:#F7F7F7;
+  --green:#15803D;
+  --brown:#5C3A24;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  min-height:100dvh;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,p{margin:0}
+button{font:inherit;border:0;background:none;color:inherit;padding:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+
+/* ---------- HEADER ---------- */
+.top{
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;gap:12px;
+  padding:calc(10px + env(safe-area-inset-top)) 14px 10px;
+  background:#fff;
+  border-bottom:1px solid var(--line);
+}
+.back{
+  width:38px;height:38px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:#F2F2F2;flex-shrink:0;
+}
+.back svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.top-title{flex:1;min-width:0}
+.top-title h1{
+  font-family:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;
+  font-size:20px;font-weight:900;text-transform:uppercase;letter-spacing:.3px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.top-title p{font-size:12px;color:var(--muted);margin-top:1px}
+.table-badge{
+  font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;
+  border:1px solid var(--line);background:#fff;flex-shrink:0;
+}
+
+/* ---------- GRID ---------- */
+.page{padding:14px 12px calc(110px + env(safe-area-inset-bottom))}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+@media (min-width:720px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media (min-width:1024px){.page{max-width:1080px;margin:0 auto}}
+
+.card{
+  background:#fff;
+  border-radius:4px;
+  box-shadow:0 1px 4px rgba(0,0,0,.12);
+  display:flex;flex-direction:column;
+  overflow:hidden;
+}
+.media{
+  position:relative;
+  aspect-ratio:4 / 3;
+  background:#fff;
+  display:flex;align-items:center;justify-content:center;
+}
+.media img{width:100%;height:100%;object-fit:contain;padding:6px}
+.media .ph{width:40%;height:40%;color:var(--brown);opacity:.6}
+.best{
+  position:absolute;top:8px;left:8px;
+  background:var(--red);color:#fff;
+  font-size:10px;font-weight:800;padding:3px 7px;border-radius:3px;
+}
+
+/* red + button on the image corner */
+.add{
+  position:absolute;right:8px;bottom:8px;
+  width:34px;height:34px;border-radius:6px;
+  background:var(--red);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 6px rgba(228,0,43,.35);
+  transition:transform .12s;
+}
+.add:active{transform:scale(.9)}
+.add svg{width:20px;height:20px;stroke:#fff;stroke-width:2.6;stroke-linecap:round}
+.stepper{
+  position:absolute;right:8px;bottom:8px;
+  display:flex;align-items:center;
+  background:var(--red);color:#fff;border-radius:6px;
+  box-shadow:0 2px 6px rgba(228,0,43,.35);
+}
+.stepper button{width:32px;height:34px;font-size:18px;font-weight:800;color:#fff}
+.stepper span{min-width:20px;text-align:center;font-size:14px;font-weight:800}
+
+.body{padding:10px 10px 12px;display:flex;flex-direction:column;flex:1}
+.name{
+  font-family:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;
+  font-size:15px;font-weight:900;text-transform:uppercase;line-height:1.2;
+  min-height:36px;
+  padding-bottom:8px;
+  border-bottom:1px solid var(--line);
+}
+.desc{font-size:12.5px;line-height:1.45;color:var(--muted);margin-top:8px}
+.meta{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-top:auto;padding-top:10px;
+}
+.price{font-size:15px;font-weight:800}
+.diet{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--ink)}
+.mark{
+  width:13px;height:13px;border:1.5px solid var(--green);border-radius:2px;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.mark i{width:6px;height:6px;border-radius:50%;background:var(--green)}
+.mark.nv{border-color:var(--red-dark)}
+.mark.nv i{width:0;height:0;border-radius:0;background:none;
+  border-left:3.5px solid transparent;border-right:3.5px solid transparent;border-bottom:6px solid var(--red-dark)}
+
+.empty{
+  background:#fff;border-radius:4px;padding:40px 20px;text-align:center;
+  color:var(--muted);font-size:14px;box-shadow:0 1px 4px rgba(0,0,0,.12);
+}
+.empty a{display:inline-block;margin-top:12px;color:var(--red);font-weight:800}
+
+/* ---------- CART BAR ---------- */
+.cart-bar{
+  position:fixed;left:12px;right:12px;
+  bottom:calc(12px + env(safe-area-inset-bottom));
+  z-index:30;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 16px;border-radius:10px;
+  background:var(--red);color:#fff;
+  box-shadow:0 10px 24px rgba(228,0,43,.3);
+}
+@media (min-width:720px){.cart-bar{max-width:520px;left:50%;right:auto;width:calc(100% - 24px);transform:translateX(-50%)}}
+.cart-bar small{display:block;font-size:11px;opacity:.85;font-weight:600}
+.cart-bar strong{font-size:16px}
+.checkout{
+  background:#fff;color:var(--red-dark);
+  font-weight:800;font-size:13px;padding:10px 14px;border-radius:8px;flex-shrink:0;
+}
+.checkout:disabled{opacity:.7}
+
+.toast{
+  position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));
+  transform:translate(-50%,12px);opacity:0;pointer-events:none;
+  background:rgba(20,20,20,.92);color:#fff;font-size:12px;font-weight:650;
+  padding:9px 16px;border-radius:999px;z-index:40;white-space:nowrap;
+  transition:opacity .2s,transform .2s;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ================= ADDED: MOBILE + ATTRACTIVE EXTRAS ================= */
+
+/* Header gets a soft glass look while scrolling */
+.top.scrolled{background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 4px 14px rgba(0,0,0,.06)}
+
+/* Hero strip with the category's first dish */
+.hero{
+  position:relative;overflow:hidden;
+  margin:0 0 12px;border-radius:12px;min-height:118px;
+  background:linear-gradient(120deg,#E4002B 0%,#9E0B0F 100%);
+  color:#fff;display:flex;align-items:center;padding:16px;
+}
+.hero-text{position:relative;z-index:1;max-width:60%}
+.hero-text h2{
+  font-family:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;
+  font-size:26px;font-weight:900;text-transform:uppercase;line-height:1.05;
+}
+.hero-text p{font-size:12.5px;margin-top:6px;opacity:.9}
+.hero img{
+  position:absolute;right:-6px;bottom:-8px;width:46%;max-width:200px;
+  object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35));
+  transform:rotate(-6deg);
+}
+.hero::after{
+  content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;
+  border-radius:50%;background:rgba(255,255,255,.1);
+}
+
+/* Filter chips: All / Veg / Non Veg / Bestseller */
+.chips{
+  position:sticky;top:calc(59px + env(safe-area-inset-top));z-index:15;
+  display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;
+  margin:0 -12px 12px;padding:8px 12px;background:var(--bg);
+}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex-shrink:0;display:inline-flex;align-items:center;gap:6px;
+  padding:8px 14px;border-radius:999px;background:#fff;
+  border:1px solid var(--line);font-size:13px;font-weight:700;
+  transition:background .15s,color .15s,border-color .15s;
+}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.on .mark{background:#fff}
+.chip-count{font-size:11px;opacity:.65}
+.no-match{display:none;text-align:center;color:var(--muted);font-size:13px;padding:30px 10px}
+
+/* Image loads on a soft shimmer, then fades in */
+.media{background:linear-gradient(100deg,#F4F4F4 30%,#FAFAFA 50%,#F4F4F4 70%);background-size:200% 100%}
+.media.loading{animation:shimmer 1.2s linear infinite}
+.media img{opacity:0;transition:opacity .3s}
+.media img.ready{opacity:1}
+@keyframes shimmer{to{background-position:-200% 0}}
+
+/* Card feedback */
+.card{transition:transform .12s,box-shadow .2s}
+.card:active{transform:scale(.985)}
+.card.in-cart{box-shadow:0 0 0 2px var(--red),0 6px 16px rgba(228,0,43,.15)}
+
+/* Bigger thumb-friendly buttons on phones */
+@media (max-width:480px){
+  .add{width:38px;height:38px}
+  .stepper button{width:34px;height:38px}
+}
+
+/* Very small phones: one wide card per row */
+@media (max-width:340px){
+  .grid{grid-template-columns:1fr}
+}
+
+/* Count pops when it changes */
+.pop{animation:pop .28s ease}
+@keyframes pop{40%{transform:scale(1.35)}}
+
+/* Cart bar slides up when it appears */
+.cart-bar{animation:barIn .3s cubic-bezier(.22,1,.36,1)}
+@keyframes barIn{from{opacity:0;translate:0 20px}to{opacity:1;translate:0 0}}
+.cart-bar .bar-left{display:flex;align-items:center;gap:10px}
+.bar-icon{
+  width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,.18);
+  display:flex;align-items:center;justify-content:center;
+}
+.bar-icon svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<svg hidden aria-hidden="true">
+  <symbol id="i-plate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+    <circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/><path d="M3 7v10M21 7v10"/>
+  </symbol>
+</svg>
+
+<header class="top" id="topBar">
+  <button type="button" class="back" id="backBtn" aria-label="Back to menu">
+    <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <div class="top-title">
+    <h1>{{ category.name }}</h1>
+    <p>{{ items|length }} item{{ items|length|pluralize }}</p>
+  </div>
+  <span class="table-badge">Table {{ table.table_number }}</span>
+</header>
+
+<main class="page">
+  {% if items %}
+  <!-- ADDED: hero -->
+  <section class="hero">
+    <div class="hero-text">
+      <h2>{{ category.name }}</h2>
+      <p>{{ items|length }} dish{{ items|length|pluralize:"es" }} made fresh for Table {{ table.table_number }}</p>
+    </div>
+    {% if category.image %}<img src="{{ category.image.url }}" alt="">{% elif items.0.image %}<img src="{{ items.0.image.url }}" alt="">{% endif %}
+  </section>
+
+  <!-- ADDED: filter chips -->
+  <div class="chips" id="chips" role="group" aria-label="Filter dishes">
+    <button type="button" class="chip on" data-filter="all" aria-pressed="true">All <span class="chip-count" data-count="all"></span></button>
+    <button type="button" class="chip" data-filter="veg" aria-pressed="false"><span class="mark"><i></i></span>Veg <span class="chip-count" data-count="veg"></span></button>
+    <button type="button" class="chip" data-filter="nonveg" aria-pressed="false"><span class="mark nv"><i></i></span>Non Veg <span class="chip-count" data-count="nonveg"></span></button>
+    <button type="button" class="chip" data-filter="best" aria-pressed="false">&#9733; Bestseller <span class="chip-count" data-count="best"></span></button>
+  </div>
+
+  <div class="grid">
+    {% for item in items %}
+    <article class="card"
+      data-id="{{ item.id }}"
+      data-name="{{ item.name }}"
+      data-price="{{ item.price|stringformat:'s' }}"
+      data-veg="{% if item.is_veg == False %}false{% else %}true{% endif %}"
+      data-best="{% if item.is_bestseller %}true{% else %}false{% endif %}"
+      data-img="{% if item.image %}{{ item.image.url }}{% endif %}"
+      data-action="{% url 'add_to_cart' table.table_number item.id %}">
+      <div class="media">
+        {% if item.image %}
+        <img src="{{ item.image.url }}" alt="{{ item.name }}" loading="lazy">
+        {% else %}
+        <svg class="ph" aria-hidden="true"><use href="#i-plate"/></svg>
+        {% endif %}
+        {% if item.is_bestseller %}<span class="best">Bestseller</span>{% endif %}
+        <button type="button" class="add" data-step="1" aria-label="Add {{ item.name }}">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="stepper" hidden>
+          <button type="button" data-step="-1" aria-label="Decrease">&minus;</button>
+          <span class="q">1</span>
+          <button type="button" data-step="1" aria-label="Increase">+</button>
+        </div>
+      </div>
+      <div class="body">
+        <h3 class="name">{{ item.name }}</h3>
+        <p class="desc">{{ item.description|default:"Freshly made at Creamy Creation." }}</p>
+        <div class="meta">
+          <span class="price">&#8377;{{ item.price }}</span>
+          <span class="diet">
+            <span class="mark {% if item.is_veg == False %}nv{% endif %}" aria-hidden="true"><i></i></span>
+            {% if item.is_veg == False %}Non Veg{% else %}Veg{% endif %}
+          </span>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  <p class="no-match" id="noMatch">No dishes match this filter. Tap “All” to see everything.</p>
+  {% else %}
+  <div class="empty">
+    Nothing in {{ category.name }} is available right now.<br>
+    <a href="#" id="emptyBack">Back to menu</a>
+  </div>
+  {% endif %}
+  <form id="csrfForm" hidden>{% csrf_token %}</form>
+</main>
+
+<div class="cart-bar" id="cartBar" hidden>
+  <div class="bar-left">
+    <span class="bar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L21 8H6"/></svg></span>
+    <div>
+      <small id="barCount">0 items</small>
+      <strong id="barTotal">&#8377;0</strong>
+    </div>
+  </div>
+  <button type="button" class="checkout" id="checkoutBtn">Place order</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const $ = (id) => document.getElementById(id);
+  const TABLE_NUMBER = "{{ table.table_number|escapejs }}";
+  const CART_URL = "{% url 'cart' table.table_number %}";
+  const STORAGE_KEY = "cc_cart_t_" + TABLE_NUMBER;   /* same key as menu.html */
+  const CSRF = (document.querySelector('#csrfForm input[name="csrfmiddlewaretoken"]') || {}).value || "";
+  const cards = document.querySelectorAll(".card");
+
+  /* Back: go to the previous page (the menu), or the cart if opened directly */
+  function goBack(e) {
+    if (e) e.preventDefault();
+    if (document.referrer && history.length > 1) history.back();
+    else window.location.href = CART_URL;
+  }
+  $("backBtn").addEventListener("click", goBack);
+  if ($("emptyBack")) $("emptyBack").addEventListener("click", goBack);
+
+  let toastTimer;
+  function toast(msg) {
+    const t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
+  }
+  const fmt = (v) => { const n = Number(v) || 0; return "\u20B9" + (Number.isInteger(n) ? n : n.toFixed(2)); };
+
+  function load() {
+    try { const p = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); return p && typeof p === "object" ? p : {}; }
+    catch (e) { return {}; }
+  }
+  function save() {
+    try {
+      if (Object.keys(cart).length) localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+      else localStorage.removeItem(STORAGE_KEY);
+    } catch (e) {}
+  }
+  let cart = load();
+
+  function change(card, delta) {
+    const id = card.dataset.id;
+    const now = cart[id] ? cart[id].qty : 0;
+    const next = now + delta;
+    if (next <= 0) {
+      delete cart[id];
+      toast("Removed " + card.dataset.name);
+    } else {
+      cart[id] = {
+        id: id,
+        name: card.dataset.name,
+        price: parseFloat(card.dataset.price) || 0,
+        isVeg: card.dataset.veg === "true",
+        img: card.dataset.img || "",
+        icon: "#i-plate",
+        action: card.dataset.action,
+        csrf: "",
+        qty: next
+      };
+      if (now === 0) toast("Added " + card.dataset.name);
+    }
+    save();
+    render();
+    /* ADDED: pop the numbers + small vibration on phones */
+    popEl(card.querySelector(".q"));
+    popEl($("barTotal"));
+    if (navigator.vibrate) navigator.vibrate(12);
+  }
+
+  function render() {
+    let qty = 0, total = 0;
+    Object.values(cart).forEach((e) => { qty += e.qty; total += (e.price || 0) * e.qty; });
+
+    cards.forEach(function (card) {
+      const q = cart[card.dataset.id] ? cart[card.dataset.id].qty : 0;
+      card.querySelector(".add").hidden = q > 0;
+      card.querySelector(".stepper").hidden = q === 0;
+      card.querySelector(".q").textContent = q;
+      card.classList.toggle("in-cart", q > 0);   /* ADDED: red outline when in cart */
+    });
+
+    $("cartBar").hidden = qty === 0;
+    $("barCount").textContent = qty + " item" + (qty === 1 ? "" : "s") + " in cart";
+    $("barTotal").textContent = fmt(total);
+  }
+
+  document.addEventListener("click", function (e) {
+    const btn = e.target.closest("[data-step]");
+    if (!btn) return;
+    const card = btn.closest(".card");
+    if (card) change(card, parseInt(btn.dataset.step, 10));
+  });
+
+  /* Keep both pages in sync if the menu tab changes the cart */
+  window.addEventListener("storage", (e) => { if (e.key === STORAGE_KEY) { cart = load(); render(); } });
+  window.addEventListener("pageshow", () => { cart = load(); render(); });
+
+  /* Send the whole local cart (items from every category) to the server, then open checkout */
+  const checkoutBtn = $("checkoutBtn");
+  let busy = false;
+  checkoutBtn.addEventListener("click", async function () {
+    if (busy) return;
+    const entries = Object.values(cart);
+    if (!entries.length) return;
+    busy = true;
+    checkoutBtn.disabled = true;
+    const totalUnits = entries.reduce((s, x) => s + x.qty, 0);
+    let done = 0;
+    try {
+      for (const entry of entries) {
+        if (!entry.action) continue;
+        while (entry.qty > 0) {
+          done++;
+          checkoutBtn.textContent = "Adding " + done + "/" + totalUnits;
+          const fd = new FormData();
+          fd.append("csrfmiddlewaretoken", CSRF);
+          const res = await fetch(entry.action, {
+            method: "POST", body: fd, credentials: "same-origin",
+            headers: { "X-CSRFToken": CSRF, "X-Requested-With": "XMLHttpRequest" }
+          });
+          if (!res.ok) throw new Error(res.status);
+          entry.qty -= 1;
+          if (entry.qty <= 0) delete cart[entry.id];
+          save();
+        }
+      }
+      window.location.href = CART_URL;
+    } catch (err) {
+      busy = false;
+      checkoutBtn.disabled = false;
+      checkoutBtn.textContent = "Retry";
+      render();
+      toast("Connection problem. Tap Retry.");
+    }
+  });
+
+  /* ================= ADDED EXTRAS ================= */
+
+  function popEl(el) {
+    if (!el) return;
+    el.classList.remove("pop");
+    void el.offsetWidth;
+    el.classList.add("pop");
+  }
+
+  /* Header glass effect on scroll */
+  const topBar = $("topBar");
+  window.addEventListener("scroll", () => topBar.classList.toggle("scrolled", window.scrollY > 8), { passive: true });
+
+  /* Image shimmer until loaded */
+  document.querySelectorAll(".media img").forEach(function (img) {
+    const media = img.closest(".media");
+    const done = () => { img.classList.add("ready"); media.classList.remove("loading"); };
+    if (img.complete && img.naturalWidth) done();
+    else { media.classList.add("loading"); img.addEventListener("load", done); img.addEventListener("error", done); }
+  });
+
+  /* Filter chips with counts */
+  const chips = document.querySelectorAll(".chip");
+  const tests = {
+    all: () => true,
+    veg: (c) => c.dataset.veg === "true",
+    nonveg: (c) => c.dataset.veg === "false",
+    best: (c) => c.dataset.best === "true"
+  };
+  chips.forEach(function (chip) {
+    const f = chip.dataset.filter;
+    const n = Array.from(cards).filter(tests[f]).length;
+    const countEl = chip.querySelector("[data-count]");
+    if (countEl) countEl.textContent = n;
+    if (n === 0 && f !== "all") chip.hidden = true;   /* hide chips with nothing to show */
+
+    chip.addEventListener("click", function () {
+      chips.forEach((c) => { const on = c === chip; c.classList.toggle("on", on); c.setAttribute("aria-pressed", on); });
+      let shown = 0;
+      cards.forEach((c) => { const ok = tests[f](c); c.style.display = ok ? "" : "none"; if (ok) shown++; });
+      const nm = $("noMatch");
+      if (nm) nm.style.display = shown ? "none" : "block";
+    });
+  });
+
+  render();
+});
+</script>
+</body>
+</html>

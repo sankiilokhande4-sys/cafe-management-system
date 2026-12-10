@@ -34,6 +34,7 @@ path(
         views.add_to_cart,
         name="add_to_cart"
     ),
+    path("table/<str:table_number>/category/<int:category_id>/",views.category_items, name="category_items"),
 
     path(
         "cart/<int:table_id>/",
