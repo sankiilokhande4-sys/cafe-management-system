@@ -88,6 +88,26 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 .ic{width:54%;height:54%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .empty{background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow-sm);border-radius:20px;padding:36px 20px;text-align:center;color:var(--muted);font-size:13px;line-height:1.6;margin-top:12px}
 
+
+/* ===== BROWSE MENU CATEGORIES (bento style) ===== */
+.block-title{display:flex;align-items:center;gap:12px;font-size:17px;letter-spacing:.6px;margin:18px 0 12px}
+.block-title::after{content:"";flex:1;height:1px;background:var(--border-strong)}
+.cat-row{gap:8px}
+.cat-tile{border:0;border-radius:3px;background:#F8F7F5;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.cat-img{position:relative;aspect-ratio:4/3}
+.cat-img img{transition:transform .35s ease}
+.cat-tile:active .cat-img img{transform:scale(1.05)}
+.cat-name{background:#F8F7F5;padding:12px 6px 14px;font-size:12px;font-weight:900;letter-spacing:.3px;line-height:1.2;white-space:normal;min-height:46px;display:flex;align-items:center;justify-content:center}
+.cat-tile.feature{grid-column:span 2}
+.cat-tile.feature .cat-img{aspect-ratio:16/9}
+.cat-tile.feature .cat-name{font-size:15px;min-height:50px}
+.cat-tile.feature .cat-img::after{content:"Must try";position:absolute;top:10px;left:10px;background:var(--cc-red-bright);color:#fff;font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:4px 8px;border-radius:3px}
+.cat-more{grid-column:span 2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:150px;padding:18px;background:#fff;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.08);text-align:center}
+.cat-more .tagline{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:22px;line-height:1.15;color:var(--cc-red-bright);transform:rotate(-4deg)}
+.cat-more .more-link{font-size:12px;font-weight:700;color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+.cat-more .more-link::after{content:"\2192";font-size:15px}
+.cat-more:active{transform:scale(.98)}
+
 /* SHARED CART BITS */
 .veg{width:14px;height:14px;border:1.5px solid var(--green-bright);border-radius:3px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;background:#fff}
 .veg i{width:7px;height:7px;border-radius:50%;background:var(--green-bright)}
@@ -233,7 +253,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
     <div class="dots" id="dots"></div>
   </section>
 
-  <h2 class="block-title" id="mindTitle">What's on your mind?</h2>
+  <h2 class="block-title" id="mindTitle">Browse menu categories</h2>
   <nav class="cat-row" id="catRow" aria-label="Categories">
     {% for category in categories %}{% with items=category.menu_items.all n=category.name|lower %}{% if items %}
     <a href="{% url 'category_items' table.table_number category.id %}" class="cat-tile"
@@ -245,6 +265,10 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
       <span class="cat-name">{{ category.name }}</span>
     </a>
     {% endif %}{% endwith %}{% endfor %}
+    <button type="button" class="cat-more" id="catMore">
+      <span class="tagline">Freshly made,<br>just for you</span>
+      <span class="more-link">Search all dishes</span>
+    </button>
   </nav>
 
   <div id="searchEmpty" class="empty" hidden>
@@ -339,6 +363,19 @@ document.addEventListener("DOMContentLoaded", function () {
   tiles.forEach((t) => { if (!t.dataset.available) t.hidden = true; });
   const liveTiles = tiles.filter((t) => !t.hidden);
 
+  /* Bento layout: first category is the big featured tile, last tile fills the gap */
+  const catMore = $("catMore");
+  if (liveTiles.length) {
+    liveTiles[0].classList.add("feature");
+    catMore.style.gridColumn = (liveTiles.length - 1) % 2 ? "span 1" : "span 2";
+  } else {
+    catMore.hidden = true;
+  }
+  catMore.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    setTimeout(() => $("menuSearch").focus(), 350);
+  });
+
   /* Sticky search border */
   const searchBox = $("searchBox");
   window.addEventListener("scroll", () => searchBox.classList.toggle("scrolled", window.scrollY > 20), { passive: true });
@@ -387,6 +424,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (show) found++;
     });
     $("carousel").style.display = q ? "none" : "";
+    catMore.style.display = q ? "none" : "";
     clearBtn.hidden = !q;
     resultText.hidden = !q;
     resultText.textContent = found ? found + " categor" + (found === 1 ? "y has" : "ies have") + " a match. Tap to open." : "";
