@@ -40,6 +40,28 @@ button { font-family: inherit; }
 .sound-toggle { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border: 1px solid #cfe6da; background: #eef8f2; color: #1b6e46; border-radius: 999px; font-size: 11px; font-weight: 600; cursor: pointer; }
 .sound-toggle.off { background: #fdf0ef; border-color: #f1caca; color: var(--cancel-fg); }
 
+
+/* ===== dashboard notification bell (added without changing existing styles) ===== */
+.notification-bell-wrap { position: relative; display: inline-flex; align-items: center; }
+.notification-bell { position: relative; width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 9px; background: #fff; color: var(--navy-2); font-size: 16px; cursor: pointer; }
+.notification-bell:hover { background: #f4f8fa; border-color: #c7d6dd; }
+.notification-badge { position: absolute; top: -7px; right: -7px; min-width: 18px; height: 18px; padding: 0 5px; display: inline-flex; align-items: center; justify-content: center; border: 2px solid #fff; border-radius: 999px; background: #e53935; color: #fff; font-size: 10px; line-height: 1; font-weight: 700; }
+.notification-badge[hidden] { display: none; }
+.notification-dropdown { position: absolute; top: calc(100% + 12px); right: 0; z-index: 10000; width: 320px; max-width: calc(100vw - 28px); background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 14px 36px rgba(23,56,77,.17); overflow: hidden; display: none; }
+.notification-dropdown.show { display: block; }
+.notification-dropdown-head { min-height: 48px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--line); }
+.notification-dropdown-head strong { color: var(--text); font-size: 13px; font-weight: 700; }
+.notification-dropdown-head a { color: var(--navy-2); font-size: 11px; font-weight: 600; }
+.notification-list { max-height: 300px; overflow-y: auto; }
+.notification-empty { padding: 24px 14px; text-align: center; color: var(--muted); font-size: 12px; }
+.notification-item { display: block; padding: 12px 14px; border-bottom: 1px solid #edf0f1; color: var(--text); transition: background .15s; }
+.notification-item:last-child { border-bottom: 0; }
+.notification-item:hover { background: #f7fafb; }
+.notification-item-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.notification-item-title { font-size: 12px; font-weight: 700; color: var(--navy-2); }
+.notification-item-time { font-size: 10px; color: var(--muted); }
+.notification-item-detail { margin-top: 4px; color: #68777e; font-size: 11px; }
+
 /* ===== welcome ===== */
 .welcome { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
 .welcome h3 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -.02em; }
@@ -178,6 +200,22 @@ tbody tr:hover { background: #fafcfd; }
       <button type="button" id="soundToggle" class="sound-toggle">
         <i class="bi bi-volume-up-fill"></i><span>Sound on</span>
       </button>
+      <div class="notification-bell-wrap">
+        <button type="button" id="notificationBell" class="notification-bell"
+                aria-label="New order notifications" aria-expanded="false">
+          <i class="bi bi-bell-fill"></i>
+          <span id="notificationBadge" class="notification-badge" hidden>0</span>
+        </button>
+        <div id="notificationDropdown" class="notification-dropdown">
+          <div class="notification-dropdown-head">
+            <strong>New Orders</strong>
+            <a href="{% url 'admin_orders' %}">View all</a>
+          </div>
+          <div id="notificationList" class="notification-list">
+            <div class="notification-empty">No new orders</div>
+          </div>
+        </div>
+      </div>
       <span class="online"><span class="online-dot"></span>Online</span>
     </div>
   </header>
@@ -337,6 +375,90 @@ tbody tr:hover { background: #fafcfd; }
   var waitBtn = document.getElementById("waitOrderBtn");
   var soundBtn = document.getElementById("soundToggle");
 
+  /* ---------- Dashboard notification bell ---------- */
+  var notificationBell = document.getElementById("notificationBell");
+  var notificationBadge = document.getElementById("notificationBadge");
+  var notificationDropdown = document.getElementById("notificationDropdown");
+  var notificationList = document.getElementById("notificationList");
+  var notificationOrders = [];
+
+  function renderNotificationList() {
+    notificationBadge.textContent = notificationOrders.length > 99 ? "99+" : String(notificationOrders.length);
+    notificationBadge.hidden = notificationOrders.length === 0;
+
+    notificationList.innerHTML = "";
+    if (!notificationOrders.length) {
+      var empty = document.createElement("div");
+      empty.className = "notification-empty";
+      empty.textContent = "No new orders";
+      notificationList.appendChild(empty);
+      return;
+    }
+
+    notificationOrders.slice().reverse().forEach(function (order) {
+      var link = document.createElement("a");
+      link.className = "notification-item";
+      link.href = "{% url 'admin_orders' %}";
+
+      var top = document.createElement("div");
+      top.className = "notification-item-top";
+
+      var title = document.createElement("span");
+      title.className = "notification-item-title";
+      title.textContent = "Order #" + order.order_id;
+
+      var time = document.createElement("span");
+      time.className = "notification-item-time";
+      time.textContent = "Just now";
+
+      var detail = document.createElement("div");
+      detail.className = "notification-item-detail";
+      detail.textContent = "Table " + order.table_number + "  ·  ₹" + order.total_amount;
+
+      top.appendChild(title);
+      top.appendChild(time);
+      link.appendChild(top);
+      link.appendChild(detail);
+      notificationList.appendChild(link);
+    });
+  }
+
+  function addOrderToNotificationList(data) {
+    var id = Number(data.order_id);
+    if (!id || notificationOrders.some(function (order) { return Number(order.order_id) === id; })) return;
+
+    notificationOrders.push({
+      order_id: id,
+      table_number: data.table_number,
+      total_amount: data.total_amount
+    });
+    renderNotificationList();
+  }
+
+  notificationBell.addEventListener("click", function (event) {
+    event.stopPropagation();
+    var isOpen = notificationDropdown.classList.toggle("show");
+    notificationBell.setAttribute("aria-expanded", isOpen ? "true" : "false");
+  });
+
+  notificationDropdown.addEventListener("click", function (event) {
+    event.stopPropagation();
+  });
+
+  document.addEventListener("click", function () {
+    notificationDropdown.classList.remove("show");
+    notificationBell.setAttribute("aria-expanded", "false");
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+      notificationDropdown.classList.remove("show");
+      notificationBell.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  renderNotificationList();
+
   /* ---------- Sound ---------- */
   var soundEnabled = true, audioCtx = null;
   try { soundEnabled = localStorage.getItem("orderSound") !== "off"; } catch (e) {}
@@ -452,6 +574,7 @@ tbody tr:hover { background: #fafcfd; }
       .then(function (d) {
         if (d.new_order) {
           lastOrderId = Number(d.order_id);
+          addOrderToNotificationList(d);
           showPopup(d);
         }
       })
