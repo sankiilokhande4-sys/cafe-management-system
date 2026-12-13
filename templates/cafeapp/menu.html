@@ -37,14 +37,6 @@ a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit;padding:0}
 :focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 
-/* SMALLER "MUST TRY" BADGE */
-.cat-tile.feature .cat-img::after{
-  top:8px;left:8px;
-  font-size:8px;
-  letter-spacing:.3px;
-  padding:2px 5px;
-  border-radius:2px;
-}
 
 
 /* HEADER */
@@ -141,6 +133,11 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 .cat-more .more-link{font-size:12px;font-weight:700;color:var(--ink);display:inline-flex;align-items:center;gap:6px}
 .cat-more .more-link::after{content:"\2192";font-size:15px}
 .cat-more:active{transform:scale(.98)}
+
+/* ALL CATEGORY CARDS SAME SIZE */
+.cat-tile.feature{grid-column:span 1}
+.cat-tile.feature .cat-img{aspect-ratio:4/3}
+.cat-tile.feature .cat-name{font-size:12px;min-height:46px}
 
 /* SHARED CART BITS */
 .veg{width:14px;height:14px;border:1.5px solid var(--green-bright);border-radius:3px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;background:#fff}
@@ -401,7 +398,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const catMore = $("catMore");
   if (liveTiles.length) {
     liveTiles[0].classList.add("feature");
-    catMore.style.gridColumn = (liveTiles.length - 1) % 2 ? "span 1" : "span 2";
+    catMore.style.gridColumn = liveTiles.length % 2 ? "span 1" : "span 2";
   } else {
     catMore.hidden = true;
   }
