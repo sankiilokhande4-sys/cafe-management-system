@@ -22,6 +22,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#F4F6F5">
     <meta name="csrf-token" content="{{ csrf_token }}">
+    
+{% load static %}
+<link rel="icon" type="image/png"
+      href="{% static 'image/cc-favicon.png' %}">
 
     <title>Order #{{ order.id }} Placed | Creamy &amp; Creation</title>
 
