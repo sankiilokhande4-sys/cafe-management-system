@@ -5,7 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F4F6F5">
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@1,700&display=swap" rel="stylesheet">
 {% load static %}
 <link rel="icon" type="image/png"
       href="{% static 'image/cc-favicon.png' %}">
@@ -79,7 +80,26 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 .dots{display:flex;justify-content:center;gap:6px;margin-top:4px}
 .dots button{width:6px;height:6px;border-radius:999px;background:rgba(20,23,26,.2);transition:width .25s,background .25s}
 .dots button.on{width:18px;background:var(--cc-red-bright)}
+/* BIGGER CAROUSEL */
+.slide{min-height:clamp(210px,58vw,270px);border-radius:22px;padding:22px}
+.slide.has-img{align-items:flex-end}
+.slide.has-img .slide-bg::after{background:linear-gradient(0deg,rgba(17,24,39,.85) 0%,rgba(17,24,39,.3) 55%,rgba(17,24,39,0) 100%)}
+.slide h2{font-size:25px}
+.slide p{font-size:14px;margin-top:6px}
+.slide-tag{font-size:11px;padding:5px 11px}
+.slide-img{width:104px;height:104px;border-radius:22px}
 
+/* CREAMY CREATION NAME */
+.brand-text h1{
+  font-family:"Lobster Two",Georgia,cursive;
+  font-style:italic;font-weight:700;
+  font-size:clamp(21px,6.6vw,27px);
+  line-height:1.25;letter-spacing:0;
+  padding-right:4px;            /* stops the last letter being cut */
+  color:var(--cc-red);
+  text-shadow:0 2px 0 rgba(158,11,15,.14);
+}
+.brand-sub{font-size:11.5px;margin-top:0}
 /* CATEGORY GRID */
 .block-title{font-family:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;font-size:21px;font-weight:900;letter-spacing:.4px;text-transform:uppercase;margin:16px 0 12px}
 .cat-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:2px 0 10px}
