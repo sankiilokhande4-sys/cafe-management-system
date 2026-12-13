@@ -4,11 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Expenses | Cafe Admin</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 <style>
-  :root { --orange:#f26a1b; --black:#151515; --white:#fff; --soft:#f6f5f3; --line:#e4e1dc; --sidebar:250px; }
+  :root { --orange:#f26a1b; --black:#151515; --white:#fff; --soft:#f6f5f3; --line:#e4e1dc; }
   .exp * { box-sizing:border-box; }
   body { margin:0; background:var(--soft); color:var(--black); font-family:system-ui,sans-serif; }
-  .exp { margin-left:var(--sidebar); padding:28px; }
+  .exp { box-sizing:border-box; padding:28px; }
   .exp h1 { margin:0; }
   .exp header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px; }
   .exp input, .exp select { width:100%; padding:10px; border:1px solid var(--line); border-radius:6px; font:inherit; background:var(--white); }
@@ -33,7 +34,7 @@
   .actions a { color:var(--black); }
   .exp .actions button { background:none; color:#b3261e; padding:0; }
   @media (max-width:800px) {
-    .exp { margin-left:0; padding:16px; }
+    .exp { padding:16px; }
     .totals { grid-template-columns:1fr; }
     .totals .result { border-radius:0 0 10px 10px; }
   }
@@ -42,7 +43,7 @@
 <body>
 {% include "cafeapp/partials/sidebar.html" %}
 
-<main class="exp">
+<main class="main exp">
   <header>
     <h1>Expenses</h1>
     <form method="get" action="{% url 'admin_expenses' %}">
