@@ -145,6 +145,7 @@ body .main { margin-left: var(--sb-w) !important; width: calc(100% - var(--sb-w)
     <a href="{% url 'admin_qr_codes' %}" data-tip="QR Codes" class="nav-link {% if n == 'admin_qr_codes' %}active{% endif %}">
       <span class="nav-icon"><i class="bi bi-qr-code"></i></span><span class="nav-label">QR Codes</span>
     </a>
+    <a href="{% url 'admin_expenses' %}">Expenses</a>
 
     {% endwith %}
   </nav>

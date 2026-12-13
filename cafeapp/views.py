@@ -1,5 +1,4 @@
 from io import BytesIO
-
 import qrcode
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import user_passes_test, login_required
@@ -2173,3 +2172,19 @@ def category_items(request, table_number, category_id):
         "items": items,
         "cart_count": cart_count,
     })
+
+from datetime import datetime
+
+from django import forms
+from django.contrib.auth.decorators import user_passes_test
+from django.db.models import Sum
+from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
+from django.utils import timezone
+from django.views.decorators.http import require_POST
+
+from .models import Expense, Order
+from .views import is_admin_user
+
+admin_only = user_passes_test(is_admin_user, login_url="/admin-login/")
+

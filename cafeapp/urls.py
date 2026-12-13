@@ -1,6 +1,7 @@
 from django.urls import path
 
 from . import views
+from . import expense_views
 
 
 urlpatterns = [
@@ -192,6 +193,9 @@ path(
     views.my_orders,
     name="my_orders"
 ),
+path("admin-expenses/", expense_views.admin_expenses, name="admin_expenses"),
+path("admin-expenses/<int:expense_id>/edit/", expense_views.admin_expenses, name="admin_edit_expense"),
+path("admin-expenses/<int:expense_id>/delete/", expense_views.admin_delete_expense, name="admin_delete_expense"),
 path("admin-analytics/", views.admin_analytics, name="admin_analytics"),
 path("admin-table-map/", views.admin_table_map, name="admin_table_map"),
 path("admin-table-map/status/", views.admin_table_status, name="admin_table_status"),
