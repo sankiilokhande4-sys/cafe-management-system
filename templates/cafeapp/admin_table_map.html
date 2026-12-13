@@ -1596,5 +1596,165 @@ button, input { font-family: inherit; }
   setInterval(poll, POLL_MS);
 })();
 </script>
+<style>
+#snDlg { width: min(340px, 92vw); border: 0; border-radius: 16px; padding: 22px; color: #172521; box-shadow: 0 20px 50px rgba(0,0,0,.25); }
+#snDlg::backdrop { background: rgba(15,23,42,.4); }
+#snDlg h4 { margin: 0 0 14px; font-size: 20px; }
+#snDlg label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 10px; }
+#snDlg input { display: block; width: 100%; height: 40px; margin-top: 4px; padding: 0 10px; border: 1px solid #cbd5cf; border-radius: 8px; font-size: 15px; }
+#snDlg .btn { width: 100%; height: 42px; margin-top: 8px; }
+#snDlg [hidden] { display: none; }
+.sn-time { font-size: 38px; font-weight: 800; text-align: center; font-variant-numeric: tabular-nums; }
+.sn-info { text-align: center; font-size: 13px; color: #718079; margin: 4px 0 10px; }
+.tbl.sn.playing .tbl-surface { border-color: #facc15; }
+.pill.playing { background: #fff6e8; color: #92600e; }
+</style>
+
+<dialog id="snDlg">
+  <h4 id="snName"></h4>
+  <div id="snSetup">
+    <label>Price (₹)<input id="snPrice" type="number" min="1" step="1" inputmode="numeric"></label>
+    <label>For how many minutes<input id="snMins" type="number" min="1" step="1" inputmode="numeric"></label>
+    <button class="btn green" type="button" id="snStart">Start timer</button>
+  </div>
+  <div id="snRun" hidden>
+    <div class="sn-time" id="snTime"></div>
+    <div class="sn-info" id="snAmount"></div>
+    <button class="btn red" type="button" id="snStop">Stop timer</button>
+  </div>
+  <div class="sn-info" id="snMsg" role="status"></div>
+  <button class="btn light" type="button" id="snClose">Close</button>
+</dialog>
+
+<script>
+(function () {
+  var URL_ = "{% url 'admin_snooker' %}", CSRF = "{{ csrf_token }}";
+  var NAMES = { S1: "Snooker 1", S2: "Snooker 2" };
+  var data = { S1: {}, S2: {} }, current = null, confirming = false, busy = false, version = 0;
+  var $ = function (id) { return document.getElementById(id); };
+  var dlg = $("snDlg");
+
+  function seconds(d) { return Math.max(0, Math.floor((Date.now() - d.startedAt) / 1000)); }
+  function amount(d) { return Math.ceil(seconds(d) * d.price / (d.minutes * 60)); }
+  function clock(s) {
+    return [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60]
+      .map(function (n) { return n < 10 ? "0" + n : n; }).join(":");
+  }
+
+  function render() {
+    Object.keys(data).forEach(function (id) {
+      var d = data[id], on = !!d.running;
+      var label = on ? clock(seconds(d)) + " • ₹" + amount(d) : "";
+      var el = document.querySelector('.tbl[data-id="' + id + '"]');
+      if (el) {
+        el.classList.toggle("playing", on);
+        el.classList.toggle("free", !on);
+        el.querySelector("small").textContent = label;
+        el.querySelector(".bd").style.display = "none";
+      }
+      var card = document.querySelector('.tcard[data-id="' + id + '"]');
+      if (card) {
+        var pill = card.querySelector(".pill");
+        pill.className = "pill " + (on ? "playing" : "free");
+        pill.textContent = on ? "Playing" : "Free";
+        card.querySelector(".gc-items").textContent = "Timer";
+        card.querySelector(".gc-total").textContent = on ? "₹" + amount(d) : "₹0";
+        card.querySelector(".gc-time").textContent = on ? clock(seconds(d)) : "-";
+      }
+    });
+    if (!current) return;
+    var c = data[current];
+    $("snSetup").hidden = !!c.running;
+    $("snRun").hidden = !c.running;
+    if (c.running) {
+      $("snTime").textContent = clock(seconds(c));
+      $("snAmount").textContent = "₹" + amount(c) + " so far (₹" + c.price + " per " + c.minutes + " min)";
+      $("snStop").textContent = confirming ? "Tap again to stop" : "Stop timer";
+    }
+  }
+
+  function update(tables) {
+    Object.keys(data).forEach(function (id) {
+      var t = tables[id] || {};
+      // server sends elapsed seconds, so a wrong device clock doesn't matter
+      if (t.running) t.startedAt = Date.now() - t.elapsed * 1000;
+      data[id] = t;
+    });
+    render();
+  }
+
+  function request(body) {
+    var mine = ++version;
+    return fetch(URL_, body ? {
+      method: "POST", credentials: "same-origin",
+      headers: { "Content-Type": "application/json", "X-CSRFToken": CSRF },
+      body: JSON.stringify(body)
+    } : { credentials: "same-origin" })
+      .then(function (r) {
+        return r.json().then(function (d) {
+          if (!r.ok) throw new Error(d.error || "Request failed");
+          if (mine === version) update(d.tables);
+          return d;
+        });
+      });
+  }
+
+  function send(body) {
+    if (busy) return;
+    busy = true;
+    $("snMsg").textContent = "Saving...";
+    request(body)
+      .then(function (d) {
+        $("snMsg").textContent = d.bill ? "Bill: ₹" + d.bill.amount + " for " + clock(d.bill.seconds) : "";
+      })
+      .catch(function (e) { $("snMsg").textContent = e.message + ". Please try again."; })
+      .finally(function () { busy = false; });
+  }
+
+  function open(id) {
+    current = id;
+    confirming = false;
+    $("snName").textContent = NAMES[id];
+    $("snPrice").value = data[id].price || "";
+    $("snMins").value = data[id].minutes || 60;
+    $("snMsg").textContent = "";
+    render();
+    dlg.showModal();
+  }
+
+  // Runs before the map's own click handler, so the order panel never opens for snooker
+  function intercept(e) {
+    if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return;
+    var t = e.target.closest && e.target.closest("[data-id]");
+    if (!t || !NAMES[t.getAttribute("data-id")]) return;
+    e.preventDefault();
+    e.stopPropagation();
+    open(t.getAttribute("data-id"));
+  }
+  document.addEventListener("click", intercept, true);
+  document.addEventListener("keydown", intercept, true);
+
+  $("snStart").addEventListener("click", function () {
+    var price = Number($("snPrice").value), mins = Number($("snMins").value);
+    if (!(Number.isInteger(price) && price > 0 && Number.isInteger(mins) && mins > 0)) {
+      $("snMsg").textContent = "Enter a whole number for price and minutes.";
+      return;
+    }
+    confirming = false;
+    send({ table: current, action: "start", price: price, minutes: mins });
+  });
+  $("snStop").addEventListener("click", function () {
+    if (!confirming) { confirming = true; render(); return; }
+    confirming = false;
+    send({ table: current, action: "stop" });
+  });
+  $("snClose").addEventListener("click", function () { dlg.close(); });
+
+  function refresh() { if (!busy) request().catch(function () {}); }
+  setInterval(render, 1000);
+  setInterval(refresh, 5000);
+  refresh();
+})();
+</script>
 </body>
 </html>

@@ -2,7 +2,7 @@ from django.urls import path
 
 from . import views
 from . import expense_views
-
+from cafeapp import snooker_views
 
 urlpatterns = [
     path(
@@ -142,6 +142,7 @@ path(
     views.admin_add_table,
     name="admin_add_table"
 ),
+path("admin-snooker/", snooker_views.admin_snooker, name="admin_snooker"),
 
 path(
     "admin-tables/<int:table_id>/edit/",

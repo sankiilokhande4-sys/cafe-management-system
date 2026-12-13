@@ -460,3 +460,20 @@ class Expense(models.Model):
     def __str__(self):
         return f"{self.title} - ₹{self.amount}"
 
+class SnookerSession(models.Model):
+    table = models.CharField(max_length=3)
+    price = models.PositiveIntegerField()
+    minutes = models.PositiveIntegerField()
+    started_at = models.DateTimeField(auto_now_add=True)
+    ended_at = models.DateTimeField(null=True, blank=True)
+    amount = models.PositiveIntegerField(null=True, blank=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["table"],
+                condition=models.Q(ended_at__isnull=True),
+                name="one_running_timer_per_table",
+            )
+        ]
+        
