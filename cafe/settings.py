@@ -102,9 +102,10 @@ cloudinary.config(
 # Local development can use MySQL.
 # Render will use DATABASE_URL (PostgreSQL).
 
+# Uses DATABASE_URL if set (Postgres on Fly), otherwise SQLite
 DATABASES = {
     'default': dj_database_url.config(
-        default='mysql://root:sanket@127.0.0.1:3306/cafe_db',
+        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
         conn_max_age=600,
     )
 }
