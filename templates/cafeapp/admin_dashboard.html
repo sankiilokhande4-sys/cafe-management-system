@@ -202,6 +202,9 @@ tbody tr:hover { background: #fafcfd; }
   <header class="top-header">
     <h2>Dashboard</h2>
     <div class="header-right">
+    <a href="{% url 'admin_manual_order' %}" class="btn" style="height:34px;padding:0 12px;font-size:12px;">
+    <i class="bi bi-plus-lg"></i>Manual Order
+    </a>  
       <button type="button" id="soundToggle" class="sound-toggle">
         <i class="bi bi-volume-up-fill"></i><span>Sound on</span>
       </button>
@@ -215,6 +218,7 @@ tbody tr:hover { background: #fafcfd; }
           <div class="notification-dropdown-head">
             <strong>New Orders</strong>
             <a href="{% url 'admin_orders' %}">View all</a>
+                
           </div>
           <div id="notificationList" class="notification-list">
             <div class="notification-empty">No new orders</div>
@@ -229,10 +233,7 @@ tbody tr:hover { background: #fafcfd; }
     <div>
       <h3>Today at the cafe</h3>
       <p>{% now "l, d F Y" %} &ndash; manage and monitor your cafe orders.</p>
-    </div>
-    <a href="{% url 'admin_manual_order' %}" class="btn" style="height:34px;padding:0 12px;font-size:12px;">
-    <i class="bi bi-plus-lg"></i>Manual Order
-    </a>    
+    </div>  
     <a class="btn" href="{% url 'admin_table_map' %}"><i class="bi bi-map"></i>Open live table map</a>
   </div>
 
