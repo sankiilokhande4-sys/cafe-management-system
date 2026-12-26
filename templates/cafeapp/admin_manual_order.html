@@ -1,1 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% load static %}
+<link rel="icon" type="image/png" href="{% static 'image/cc-favicon.png' %}">
+<title>Manual Order | Cafe Admin</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<style>
+:root {
+  --navy: #17384d;
+  --navy-2: #315b72;
+  --bg: #f4f7f9;
+  --surface: #ffffff;
+  --line: #e1e7ea;
+  --text: #26343b;
+  --muted: #7b898f;
+  --ready: #1f9d63;
+  --cancel-bg: #fbe3e1;
+  --cancel-fg: #a33b3b;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; background: var(--bg); color: var(--text); }
+a { text-decoration: none; color: inherit; }
+button, select, input { font-family: inherit; }
 
+.main { min-height: 100vh; padding: 0 26px 40px; }
+.top-header { height: 60px; margin: 0 -26px 24px; padding: 0 26px; background: var(--surface); border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.top-header h2 { margin: 0; font-size: 18px; font-weight: 600; }
+
+.card { max-width: 820px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+.error-box { margin-bottom: 16px; padding: 11px 14px; border-radius: 9px; background: var(--cancel-bg); color: var(--cancel-fg); font-size: 13px; font-weight: 600; }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+.field label { display: block; margin-bottom: 6px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.field select, .field input {
+  width: 100%; height: 40px; padding: 0 12px;
+  border: 1px solid var(--line); border-radius: 9px;
+  background: #fff; color: var(--text); font-size: 13px;
+}
+
+.items-head { display: flex; align-items: center; justify-content: space-between; margin: 6px 0 10px; }
+.items-head h3 { margin: 0; font-size: 14px; font-weight: 600; }
+
+.item-row {
+  display: grid;
+  grid-template-columns: 1fr 90px 100px 110px 38px;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.item-row select, .item-row input {
+  height: 40px; padding: 0 10px;
+  border: 1px solid var(--line); border-radius: 9px;
+  background: #fff; color: var(--text); font-size: 13px;
+}
+.price-box {
+  height: 40px; padding: 0 10px;
+  border: 1px solid var(--line); border-radius: 9px;
+  background: #f8fafb; font-size: 13px; font-weight: 600;
+  display: flex; align-items: center; justify-content: flex-end;
+  font-variant-numeric: tabular-nums;
+}
+.remove-btn {
+  width: 38px; height: 40px; border: 1px solid var(--line); border-radius: 9px;
+  background: #fff; color: var(--cancel-fg); cursor: pointer; font-size: 15px;
+}
+.remove-btn:hover { background: var(--cancel-bg); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 40px; padding: 0 16px; border-radius: 9px; border: 1px solid transparent; font-size: 13px; font-weight: 600; cursor: pointer; }
+.btn-outline { background: #eef2f4; color: var(--navy-2); }
+.btn-outline:hover { background: #dfe8ec; }
+.btn-complete { background: var(--ready); color: #fff; }
+.btn-complete:hover { background: #188352; }
+.btn-pending { background: var(--navy); color: #fff; }
+.btn-pending:hover { background: #102a3a; }
+
+.summary-bar {
+  margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+}
+.grand-total { font-size: 20px; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+@media (max-width: 720px) {
+  .main { padding: 0 14px 90px; }
+  .top-header { margin: 0 -14px 18px; padding: 0 14px; }
+  .form-row { grid-template-columns: 1fr; }
+  .item-row { grid-template-columns: 1fr 75px 85px 38px; }
+  .item-row .unit-price { display: none; }
+}
+</style>
+</head>
+<body>
+
+{% include "cafeapp/partials/sidebar.html" %}
+
+<main class="main">
+  <header class="top-header">
+    <h2>Manual Order</h2>
+    <a href="{% url 'admin_dashboard' %}" class="btn btn-outline" style="height:34px;font-size:12px;">
+      <i class="bi bi-arrow-left"></i>Back to Dashboard
+    </a>
+  </header>
+
+  <div class="card">
+    {% if error %}
+      <div class="error-box">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" id="manualOrderForm">
+      {% csrf_token %}
+
+      <div class="form-row">
+        <div class="field">
+          <label for="tableSelect">Select Table</label>
+          <select id="tableSelect" name="table_id" required>
+            <option value="">-- Choose Table --</option>
+            {% for t in tables %}
+              <option value="{{ t.id }}">Table {{ t.table_number }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="paymentSelect">Payment Method</label>
+          <select id="paymentSelect" name="payment_method" required>
+            <option value="cash">Cash</option>
+            <option value="upi">UPI</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="items-head">
+        <h3>Order Items</h3>
+        <button type="button" id="addRowBtn" class="btn btn-outline" style="height:34px;font-size:12px;">
+          <i class="bi bi-plus-lg"></i>Add Item
+        </button>
+      </div>
+
+      <div id="itemsContainer">
+        <div class="item-row">
+          <select name="item_id" class="item-select" required>
+            <option value="" data-price="0">-- Select Menu Item --</option>
+            {% for item in menu_items %}
+              <option value="{{ item.id }}" data-price="{{ item.price }}">
+                {{ item.name }} ({{ item.category.name }}) — ₹{{ item.price }}
+              </option>
+            {% endfor %}
+          </select>
+
+          <input type="number" name="quantity" class="qty-input" value="1" min="1" required>
+
+          <div class="price-box unit-price">₹0.00</div>
+          <div class="price-box line-total">₹0.00</div>
+
+          <button type="button" class="remove-btn" title="Remove row">
+            <i class="bi bi-trash"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="summary-bar">
+        <div class="grand-total">Total: <span id="grandTotal">₹0.00</span></div>
+        <div class="actions">
+          <button type="submit" name="action" value="pending" class="btn btn-pending">
+            <i class="bi bi-hourglass-split"></i>Save as Pending
+          </button>
+          <button type="submit" name="action" value="complete" class="btn btn-complete">
+            <i class="bi bi-check2-all"></i>Direct Complete
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</main>
+
+<script>
+(function () {
+  var container = document.getElementById("itemsContainer");
+  var addRowBtn = document.getElementById("addRowBtn");
+  var grandTotalEl = document.getElementById("grandTotal");
+  var templateRow = container.querySelector(".item-row").cloneNode(true);
+
+  function updateTotals() {
+    var grand = 0;
+    container.querySelectorAll(".item-row").forEach(function (row) {
+      var select = row.querySelector(".item-select");
+      var qtyInput = row.querySelector(".qty-input");
+      var unitEl = row.querySelector(".unit-price");
+      var lineEl = row.querySelector(".line-total");
+
+      var opt = select.options[select.selectedIndex];
+      var price = parseFloat(opt ? opt.dataset.price : 0) || 0;
+      var qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
+      var line = price * qty;
+
+      unitEl.textContent = "₹" + price.toFixed(2);
+      lineEl.textContent = "₹" + line.toFixed(2);
+      grand += line;
+    });
+    grandTotalEl.textContent = "₹" + grand.toFixed(2);
+  }
+
+  container.addEventListener("change", function (e) {
+    if (e.target.classList.contains("item-select") || e.target.classList.contains("qty-input")) {
+      updateTotals();
+    }
+  });
+
+  container.addEventListener("input", function (e) {
+    if (e.target.classList.contains("qty-input")) {
+      updateTotals();
+    }
+  });
+
+  container.addEventListener("click", function (e) {
+    var btn = e.target.closest(".remove-btn");
+    if (!btn) return;
+    if (container.querySelectorAll(".item-row").length > 1) {
+      btn.closest(".item-row").remove();
+      updateTotals();
+    }
+  });
+
+  addRowBtn.addEventListener("click", function () {
+    var row = templateRow.cloneNode(true);
+    row.querySelector(".item-select").selectedIndex = 0;
+    row.querySelector(".qty-input").value = 1;
+    container.appendChild(row);
+    updateTotals();
+  });
+
+  updateTotals();
+})();
+</script>
+</body>
+</html>
