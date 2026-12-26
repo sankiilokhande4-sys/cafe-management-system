@@ -4,29 +4,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F4F6F5">
+<meta name="theme-color" content="#E4002B">
 <noscript><meta http-equiv="refresh" content="10"></noscript>
-
-{% load static %}
-<link rel="icon" type="image/png"
-      href="{% static 'image/cc-favicon.png' %}">
-<title>My Orders | Creamy &amp; Creation</title>
+<link rel="icon" type="image/png" href="{% static 'image/cc-favicon.png' %}">
+<title>My Orders | Creamy Creation</title>
 
 <style>
 :root{
-  --ink:#14171A;
-  --muted:#5F6B73;
-  --brand:#5C3A24;
-  --brand-dark:#3F2616;
-  --brand-light:#F4ECE6;
-  --sky:#0EA5E9;
-  --sky-light:#38BDF8;
-  --sky-dark:#0284C7;
+  --ink:#202124;
+  --muted:#5F6368;
+  --red:#E4002B;
+  --red-dark:#B8001F;
+  --red-soft:#FFF0F2;
   --green:#16A34A;
   --amber:#D97706;
-  --red:#DC2626;
 
-  --bg:#F4F6F5;
+  --bg:#F4F4F4;
   --surface:#FFFFFF;
   --border:rgba(20,23,26,.08);
   --border-strong:rgba(20,23,26,.14);
@@ -53,7 +46,7 @@ body{
   color:var(--ink);
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,Inter,Arial,sans-serif;
   background:
-    radial-gradient(120% 420px at 50% 0%, #E3F3F0 0%, rgba(227,243,240,0) 70%),
+    radial-gradient(120% 420px at 50% 0%, #FFE4E8 0%, rgba(255,228,232,0) 70%),
     var(--bg);
   -webkit-font-smoothing:antialiased;
 }
@@ -63,7 +56,7 @@ a{text-decoration:none;color:inherit}
 button{font:inherit;border:0;background:none;padding:0;cursor:pointer;color:inherit}
 
 :focus-visible{
-  outline:2px solid var(--sky);
+  outline:2px solid var(--red);
   outline-offset:2px;
 }
 
@@ -89,15 +82,23 @@ button{font:inherit;border:0;background:none;padding:0;cursor:pointer;color:inhe
   top:0;
   z-index:25;
   margin:0 -16px 14px;
-  padding:calc(14px + env(safe-area-inset-top)) 16px 12px;
+  background:rgba(255,255,255,.94);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+}
+
+.top-stripes{
+  height:5px;
+  background:repeating-linear-gradient(90deg,var(--red) 0 18px,#FFFFFF 18px 30px);
+}
+
+.header-inner{
+  padding:calc(12px + env(safe-area-inset-top)) 16px 12px;
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:12px;
-  background:rgba(244,246,245,.88);
-  -webkit-backdrop-filter:blur(14px);
-  backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--border);
 }
 
 .header-left{
@@ -115,20 +116,19 @@ button{font:inherit;border:0;background:none;padding:0;cursor:pointer;color:inhe
   width:40px;
   height:40px;
   border-radius:14px;
-  background:var(--surface);
-  border:1px solid var(--border-strong);
-  box-shadow:var(--shadow-sm);
+  background:#F4F4F4;
+  border:1px solid var(--border);
   color:var(--ink);
-  transition:transform .12s;
+  transition:transform .12s,background .15s;
 }
 
-.back:active{transform:scale(.94)}
+.back:active{transform:scale(.94);background:#EAEAEA}
 
 .header-content{min-width:0}
 
 .header h1{
   font-size:19px;
-  font-weight:800;
+  font-weight:850;
   letter-spacing:-.3px;
   line-height:1.2;
 }
@@ -147,12 +147,10 @@ button{font:inherit;border:0;background:none;padding:0;cursor:pointer;color:inhe
   align-items:center;
   gap:6px;
   flex-shrink:0;
-  background:var(--surface);
-  border:1px solid var(--border-strong);
-  box-shadow:var(--shadow-sm);
-  color:var(--ink);
-  font-size:12px;
-  font-weight:700;
+  background:var(--ink);
+  color:#fff;
+  font-size:11.5px;
+  font-weight:750;
   padding:7px 11px;
   border-radius:999px;
 }
@@ -161,8 +159,8 @@ button{font:inherit;border:0;background:none;padding:0;cursor:pointer;color:inhe
   width:7px;
   height:7px;
   border-radius:50%;
-  background:var(--green);
-  box-shadow:0 0 0 3px rgba(22,163,74,.18);
+  background:#22C55E;
+  box-shadow:0 0 0 3px rgba(34,197,94,.22);
 }
 
 /* ---------- LIVE REFRESH BAR ---------- */
@@ -209,10 +207,10 @@ button{font:inherit;border:0;background:none;padding:0;cursor:pointer;color:inhe
   gap:5px;
   padding:6px 10px;
   border-radius:10px;
-  background:#F0F9FF;
-  color:var(--sky-dark);
+  background:var(--red-soft);
+  color:var(--red);
   font-size:11.5px;
-  font-weight:750;
+  font-weight:800;
   flex-shrink:0;
   transition:transform .12s,background .15s;
 }
@@ -234,7 +232,7 @@ button{font:inherit;border:0;background:none;padding:0;cursor:pointer;color:inhe
 .order-card{
   background:var(--surface);
   border:1px solid var(--border);
-  border-radius:22px;
+  border-radius:20px;
   padding:16px;
   margin-bottom:14px;
   box-shadow:var(--shadow-sm);
@@ -270,8 +268,8 @@ button{font:inherit;border:0;background:none;padding:0;cursor:pointer;color:inhe
   border-radius:999px;
   font-size:11.5px;
   font-weight:800;
-  background:var(--brand-light);
-  color:var(--brand);
+  background:var(--red-soft);
+  color:var(--red);
   white-space:nowrap;
 }
 
@@ -284,7 +282,7 @@ button{font:inherit;border:0;background:none;padding:0;cursor:pointer;color:inhe
 }
 
 .status-preparing{background:#FEF3C7;color:#B45309}
-.status-ready{background:#E0F2FE;color:#0369A1}
+.status-ready{background:var(--red-soft);color:var(--red-dark)}
 .status-completed{background:#DCFCE7;color:#15803D}
 .status-cancelled{background:#FEE2E2;color:#B91C1C}
 
@@ -292,7 +290,7 @@ button{font:inherit;border:0;background:none;padding:0;cursor:pointer;color:inhe
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:10px;
-  background:#F8FAFC;
+  background:#FAFAFA;
   border:1px solid var(--border);
   padding:11px 12px;
   border-radius:14px;
@@ -345,9 +343,9 @@ button{font:inherit;border:0;background:none;padding:0;cursor:pointer;color:inhe
   display:flex;
   justify-content:center;
   align-items:center;
-  background:#F1F5F9;
-  border:2px solid #CBD5E1;
-  color:#94A3B8;
+  background:#F4F4F4;
+  border:2px solid #D4D4D4;
+  color:#9CA3AF;
   font-size:13px;
   font-weight:800;
   position:relative;
@@ -361,10 +359,10 @@ button{font:inherit;border:0;background:none;padding:0;cursor:pointer;color:inhe
 }
 
 .step.current .step-icon{
-  background:var(--sky);
-  border-color:var(--sky);
+  background:var(--red);
+  border-color:var(--red);
   color:#fff;
-  box-shadow:0 0 0 5px rgba(14,165,233,.20);
+  box-shadow:0 0 0 5px rgba(228,0,43,.20);
   animation:stepPulse 2s infinite;
 }
 
@@ -376,9 +374,9 @@ button{font:inherit;border:0;background:none;padding:0;cursor:pointer;color:inhe
 }
 
 @keyframes stepPulse{
-  0%{box-shadow:0 0 0 0 rgba(14,165,233,.45)}
-  70%{box-shadow:0 0 0 8px rgba(14,165,233,0)}
-  100%{box-shadow:0 0 0 0 rgba(14,165,233,0)}
+  0%{box-shadow:0 0 0 0 rgba(228,0,43,.45)}
+  70%{box-shadow:0 0 0 8px rgba(228,0,43,0)}
+  100%{box-shadow:0 0 0 0 rgba(228,0,43,0)}
 }
 
 .step-label{
@@ -398,7 +396,7 @@ button{font:inherit;border:0;background:none;padding:0;cursor:pointer;color:inhe
   height:3px;
   flex:1;
   min-width:6px;
-  background:#E2E8F0;
+  background:#E5E5E5;
   margin-top:15px;
   border-radius:999px;
 }
@@ -413,9 +411,9 @@ button{font:inherit;border:0;background:none;padding:0;cursor:pointer;color:inhe
   font-weight:600;
   line-height:1.45;
   margin-bottom:14px;
-  background:#F0F9FF;
-  border:1px solid #BAE6FD;
-  color:#0369A1;
+  background:var(--red-soft);
+  border:1px solid rgba(228,0,43,.2);
+  color:var(--red-dark);
 }
 
 .details-note.note-preparing{
@@ -478,8 +476,8 @@ button{font:inherit;border:0;background:none;padding:0;cursor:pointer;color:inhe
   justify-content:center;
   padding:2px 7px;
   border-radius:7px;
-  background:var(--brand-light);
-  color:var(--brand);
+  background:var(--red-soft);
+  color:var(--red);
   font-size:11.5px;
   font-weight:800;
   flex-shrink:0;
@@ -492,7 +490,7 @@ button{font:inherit;border:0;background:none;padding:0;cursor:pointer;color:inhe
 }
 
 .food-sub{
-  font-weight:750;
+  font-weight:800;
   color:var(--ink);
   white-space:nowrap;
 }
@@ -515,35 +513,29 @@ button{font:inherit;border:0;background:none;padding:0;cursor:pointer;color:inhe
   border-radius:13px;
   padding:10px 12px;
   font-size:13px;
-  font-weight:750;
+  font-weight:800;
   transition:transform .12s,filter .15s;
 }
 
 .btn:active{transform:scale(.97)}
 
 .btn-secondary{
-  background:var(--brand-light);
-  color:var(--brand);
-  border:1px solid rgba(92,58,36,.15);
+  background:var(--red-soft);
+  color:var(--red);
+  border:1px solid rgba(228,0,43,.2);
 }
 
 .btn-primary{
-  background:linear-gradient(135deg,#38BDF8 0%,#0EA5E9 50%,#0284C7 100%);
+  background:linear-gradient(135deg,#FF1F45 0%,#E4002B 55%,#B8001F 100%);
   color:#fff;
-  box-shadow:0 6px 16px rgba(14,165,233,.28);
-}
-
-.btn-brown{
-  background:linear-gradient(135deg,#6F4E37,#4B2E1F);
-  color:#fff;
-  box-shadow:0 6px 16px rgba(92,58,36,.22);
+  box-shadow:0 6px 16px rgba(228,0,43,.28);
 }
 
 /* EMPTY STATE */
 .empty{
   background:var(--surface);
   border:1px solid var(--border);
-  border-radius:24px;
+  border-radius:22px;
   box-shadow:var(--shadow-sm);
   text-align:center;
   padding:42px 20px;
@@ -555,14 +547,14 @@ button{font:inherit;border:0;background:none;padding:0;cursor:pointer;color:inhe
   height:64px;
   margin:0 auto 14px;
   border-radius:20px;
-  background:#E0F2FE;
-  color:var(--sky-dark);
+  background:var(--red-soft);
+  color:var(--red);
   display:flex;
   align-items:center;
   justify-content:center;
 }
 
-.empty h2{font-size:19px;font-weight:800;margin-bottom:6px}
+.empty h2{font-size:19px;font-weight:850;margin-bottom:6px}
 .empty p{
   color:var(--muted);
   font-size:13.5px;
@@ -570,7 +562,7 @@ button{font:inherit;border:0;background:none;padding:0;cursor:pointer;color:inhe
   margin:0 0 20px;
 }
 
-/* ---------- BOTTOM NAVBAR (matches menu.html) ---------- */
+/* ---------- BOTTOM NAVBAR ---------- */
 .navbar{
   position:fixed;
   left:12px;
@@ -581,7 +573,7 @@ button{font:inherit;border:0;background:none;padding:0;cursor:pointer;color:inhe
   justify-content:space-around;
   padding:6px;
   border-radius:22px;
-  background:rgba(255,255,255,.92);
+  background:rgba(255,255,255,.94);
   border:1px solid var(--border-strong);
   box-shadow:var(--shadow-md);
   -webkit-backdrop-filter:blur(16px);
@@ -624,8 +616,8 @@ button{font:inherit;border:0;background:none;padding:0;cursor:pointer;color:inhe
 }
 
 .nav-item.active{
-  color:var(--brand);
-  background:var(--brand-light);
+  color:var(--red);
+  background:var(--red-soft);
 }
 
 .nav-icon-wrap{
@@ -675,21 +667,24 @@ button{font:inherit;border:0;background:none;padding:0;cursor:pointer;color:inhe
 <div class="page">
 
   <header class="header">
-    <div class="header-left">
-      <a href="{% url 'menu' table.table_number %}" class="back" aria-label="Back to menu">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>
-        </svg>
-      </a>
-      <div class="header-content">
-        <h1>My Orders</h1>
-        <div class="header-sub">One &amp; Only Food Mall &middot; Live tracking</div>
+    <div class="top-stripes" aria-hidden="true"></div>
+    <div class="header-inner">
+      <div class="header-left">
+        <a href="{% url 'menu' table.table_number %}" class="back" aria-label="Back to menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>
+          </svg>
+        </a>
+        <div class="header-content">
+          <h1>My Orders</h1>
+          <div class="header-sub">Creamy Creation &middot; Live tracking</div>
+        </div>
       </div>
-    </div>
 
-    <div class="table-badge" aria-label="Table number">
-      <span class="table-dot" aria-hidden="true"></span>
-      <span>Table {{ table.table_number }}</span>
+      <div class="table-badge" aria-label="Table number">
+        <span class="table-dot" aria-hidden="true"></span>
+        <span>Table {{ table.table_number }}</span>
+      </div>
     </div>
   </header>
 
@@ -793,7 +788,7 @@ button{font:inherit;border:0;background:none;padding:0;cursor:pointer;color:inhe
           {% elif order.status == "ready" %}
             <div class="details-note note-ready">Your order is ready! It will be served to Table {{ table.table_number }} shortly.</div>
           {% elif order.status == "completed" %}
-            <div class="details-note note-completed">Order completed. Thank you for dining at One &amp; Only Food Mall!</div>
+            <div class="details-note note-completed">Order completed. Thank you for dining at Creamy Creation!</div>
           {% endif %}
         {% endif %}
 
@@ -856,9 +851,8 @@ button{font:inherit;border:0;background:none;padding:0;cursor:pointer;color:inhe
 document.addEventListener("DOMContentLoaded", function () {
   const TABLE_NUMBER = "{{ table.table_number|escapejs }}";
   const SERVER_CART_COUNT = parseInt("{{ cart_count|default:0 }}", 10) || 0;
-  const STORAGE_KEY = "oofm_cart_t_" + TABLE_NUMBER;
+  const STORAGE_KEY = "cc_cart_t_" + TABLE_NUMBER;
 
-  /* Keep bottom nav Cart badge synced with localStorage + server cart */
   function syncCartBadge() {
     let localQty = 0;
     try {
@@ -880,7 +874,6 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   syncCartBadge();
 
-  /* Smooth background live-polling every 10s (no page flash or scroll jump) */
   const ordersContent = document.getElementById("ordersContent");
   const statusText = document.getElementById("liveStatusText");
   const refreshBtn = document.getElementById("manualRefreshBtn");
