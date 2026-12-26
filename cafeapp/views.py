@@ -2188,3 +2188,105 @@ from .views import is_admin_user
 
 admin_only = user_passes_test(is_admin_user, login_url="/admin-login/")
 
+@user_passes_test(is_admin_user, login_url="/admin-login/")
+def admin_manual_order(request):
+    tables = Table.objects.filter(is_active=True).order_by("table_number")
+    menu_items = (
+        MenuItem.objects
+        .filter(is_available=True)
+        .select_related("category")
+        .order_by("category__name", "name")
+    )
+
+    if request.method == "POST":
+        table_id = request.POST.get("table_id")
+        payment_method = request.POST.get("payment_method", "cash").lower()
+        if payment_method not in ("cash", "upi"):
+            payment_method = "cash"
+
+        action = request.POST.get("action", "complete")
+        is_complete = action == "complete"
+
+        table = get_object_or_404(Table, id=table_id, is_active=True)
+
+        item_ids = request.POST.getlist("item_id")
+        quantities = request.POST.getlist("quantity")
+
+        # Merge duplicate item selections and validate quantities
+        merged_items = {}
+        for raw_id, raw_qty in zip(item_ids, quantities):
+            if not raw_id:
+                continue
+            try:
+                iid = int(raw_id)
+                qty = int(raw_qty)
+            except (TypeError, ValueError):
+                continue
+            if qty > 0:
+                merged_items[iid] = merged_items.get(iid, 0) + qty
+
+        if not merged_items:
+            return render(
+                request,
+                "cafeapp/admin_manual_order.html",
+                {
+                    "tables": tables,
+                    "menu_items": menu_items,
+                    "error": "Please select at least one menu item.",
+                },
+            )
+
+        items_map = {
+            m.id: m
+            for m in MenuItem.objects.filter(id__in=merged_items.keys(), is_available=True)
+        }
+
+        if not items_map:
+            return render(
+                request,
+                "cafeapp/admin_manual_order.html",
+                {
+                    "tables": tables,
+                    "menu_items": menu_items,
+                    "error": "Selected menu items are unavailable.",
+                },
+            )
+
+        with transaction.atomic():
+            total = Decimal("0.00")
+            lines = []
+            for iid, qty in merged_items.items():
+                menu_item = items_map.get(iid)
+                if not menu_item:
+                    continue
+                total += menu_item.price * qty
+                lines.append((menu_item, qty))
+
+            order = Order.objects.create(
+                table=table,
+                total_amount=total,
+                status="completed" if is_complete else "pending",
+                payment_status="paid" if is_complete else "unpaid",
+                payment_method=payment_method,
+                payment_verified_at=timezone.now() if is_complete else None,
+            )
+
+            for menu_item, qty in lines:
+                OrderItem.objects.create(
+                    order=order,
+                    menu_item=menu_item,
+                    quantity=qty,
+                    price=menu_item.price,
+                )
+
+        return redirect("admin_dashboard")
+
+    return render(
+        request,
+        "cafeapp/admin_manual_order.html",
+        {
+            "tables": tables,
+            "menu_items": menu_items,
+        },
+    )
+    
