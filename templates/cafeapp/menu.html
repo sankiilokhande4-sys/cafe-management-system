@@ -40,16 +40,35 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 
 
 /* HEADER */
-.welcome{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 16px 10px}
-.brand-left{display:flex;align-items:center;gap:12px;min-width:0}
-.logo-wrap{width:50px;height:50px;border-radius:16px;overflow:hidden;flex-shrink:0;box-shadow:var(--shadow-sm)}
-.logo-wrap svg{width:100%;height:100%;display:block}
+/* HEADER */
+.welcome{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:calc(14px + env(safe-area-inset-top)) 16px 10px;
+}
+.brand-left{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  min-width:0;
+}
 .brand-text{min-width:0}
-.brand-text h1{font-size:18px;font-weight:800;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-text h1{
+  font-size:18px;font-weight:800;letter-spacing:-.3px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
 .brand-sub{font-size:12px;color:var(--muted);margin-top:2px}
-.table-badge{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;background:var(--surface);border:1px solid var(--border-strong);box-shadow:var(--shadow-sm);font-size:12px;font-weight:700;padding:7px 12px;border-radius:999px}
+.table-badge{
+  position:absolute;
+  right:16px;
+  display:inline-flex;align-items:center;gap:6px;flex-shrink:0;
+  background:var(--surface);border:1px solid var(--border-strong);box-shadow:var(--shadow-sm);
+  font-size:12px;font-weight:700;padding:7px 12px;border-radius:999px;
+}
 .table-dot{width:7px;height:7px;border-radius:50%;background:var(--green-bright);box-shadow:0 0 0 3px rgba(22,163,74,.18)}
-
 .page{padding:0 16px calc(156px + env(safe-area-inset-bottom))}
 
 /* SEARCH */
@@ -83,7 +102,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 .dots button{width:6px;height:6px;border-radius:999px;background:rgba(20,23,26,.2);transition:width .25s,background .25s}
 .dots button.on{width:18px;background:var(--cc-red-bright)}
 /* BIGGER CAROUSEL */
-.slide{min-height:clamp(210px,58vw,270px);border-radius:22px;padding:22px}
+.slide{min-height:clamp(280px,70vw,360px);border-radius:22px;padding:22px}
 .slide.has-img{align-items:flex-end}
 .slide.has-img .slide-bg::after{background:linear-gradient(0deg,rgba(17,24,39,.85) 0%,rgba(17,24,39,.3) 55%,rgba(17,24,39,0) 100%)}
 .slide h2{font-size:25px}
@@ -203,6 +222,17 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 .toast{position:fixed;left:50%;bottom:calc(146px + env(safe-area-inset-bottom));transform:translate(-50%,16px);background:rgba(20,23,26,.92);color:#fff;font-size:12px;font-weight:650;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;z-index:90;white-space:nowrap}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+/* SQUARE CARDS, NO RADIUS */
+.cat-tile,
+.cat-more,
+.cat-tile.feature .cat-img::after{
+  border-radius:0;
+}
+.cat-tile .cat-img,
+.cat-tile.feature .cat-img{
+  aspect-ratio:1/1;
+}
+      
 @media (min-width:600px){
   body{max-width:480px;margin:0 auto;box-shadow:0 0 0 1px var(--border),0 20px 60px rgba(15,23,42,.08)}
   .cart-bar,.navbar{max-width:456px;left:50%;right:auto;width:calc(100% - 24px);transform:translateX(-50%)}
@@ -225,15 +255,6 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 
 <header class="welcome">
   <div class="brand-left">
-    <div class="logo-wrap">
-      <svg viewBox="0 0 64 64" role="img" aria-label="Creamy Creation logo">
-        <defs><linearGradient id="ccGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#C8102E"/><stop offset="100%" stop-color="#7F091B"/></linearGradient></defs>
-        <rect width="64" height="64" rx="16" fill="url(#ccGrad)"/>
-        <circle cx="32" cy="32" r="24" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
-        <path d="M26 16c1.5-2.5 4.5-3.5 6-3.5s4.5 1 6 3.5c2 0 3.5 1.4 3.5 3.2 0 1.4-1 2.3-2.5 2.3H25c-1.5 0-2.5-.9-2.5-2.3 0-1.8 1.5-3.2 3.5-3.2Z" fill="#FFF5F5" opacity="0.92"/>
-        <text x="32" y="45" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-weight="800" font-style="italic" font-size="23" letter-spacing="-1">CC</text>
-      </svg>
-    </div>
     <div class="brand-text">
       <h1>Creamy Creation</h1>
       <p class="brand-sub">Freshly prepared &middot; Order to table</p>
