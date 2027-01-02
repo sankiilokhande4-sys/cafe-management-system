@@ -898,12 +898,143 @@
             }
         }
 
+      /* =========================================
+         DANGER ZONE / DELETE ORDER
+      ========================================= */
+      .danger-card {
+          border-color: #fecaca;
+      }
+      
+      .danger-card .card-header {
+          background: #fef2f2;
+          border-bottom-color: #fee2e2;
+      }
+      
+      .danger-card .card-heading i,
+      .danger-card .card-heading h3 {
+          color: #991b1b;
+      }
+      
+      .danger-body {
+          padding: 16px 20px 20px;
+      }
+      
+      .danger-text {
+          margin: 0 0 14px;
+          font-size: 12.5px;
+          line-height: 1.5;
+          color: var(--text-muted);
+      }
+      
+      .btn-danger {
+          width: 100%;
+          height: 40px;
+          border: 1px solid #fecaca;
+          border-radius: var(--radius-sm);
+          background: #fef2f2;
+          color: #dc2626;
+          font-family: inherit;
+          font-size: 13px;
+          font-weight: 600;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          transition: all 0.18s ease;
+      }
+      
+      .btn-danger:hover {
+          background: #dc2626;
+          border-color: #dc2626;
+          color: #ffffff;
+      }
+      
+      .btn-danger-solid {
+          background: #dc2626;
+          border-color: #dc2626;
+          color: #ffffff;
+      }
+      
+      .btn-danger-solid:hover {
+          background: #b91c1c;
+          border-color: #b91c1c;
+      }
+      
+      /* =========================================
+         DELETE CONFIRMATION MODAL
+      ========================================= */
+      .modal-backdrop {
+          position: fixed;
+          inset: 0;
+          background: rgba(15, 23, 42, 0.45);
+          backdrop-filter: blur(2px);
+          display: none;
+          align-items: center;
+          justify-content: center;
+          padding: 16px;
+          z-index: 100;
+      }
+      
+      .modal-backdrop.is-open {
+          display: flex;
+      }
+      
+      .modal-dialog {
+          width: 100%;
+          max-width: 420px;
+          background: var(--bg-card);
+          border: 1px solid var(--border-color);
+          border-radius: var(--radius-md);
+          box-shadow: 0 20px 40px rgba(15, 23, 42, 0.18);
+          padding: 22px;
+      }
+      
+      .modal-icon {
+          width: 44px;
+          height: 44px;
+          border-radius: 50%;
+          background: #fee2e2;
+          color: #dc2626;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 20px;
+          margin-bottom: 14px;
+      }
+      
+      .modal-dialog h3 {
+          margin: 0 0 8px;
+          font-size: 17px;
+          font-weight: 700;
+          color: var(--text-main);
+      }
+      
+      .modal-dialog p {
+          margin: 0 0 20px;
+          font-size: 13px;
+          line-height: 1.5;
+          color: var(--text-muted);
+      }
+      
+      .modal-actions {
+          display: flex;
+          gap: 10px;
+          justify-content: flex-end;
+      }
+      
+      .modal-actions .btn {
+          flex: 1;
+      }
+
         @media print {
             .sidebar,
             .mobile-header,
             .top-header,
             .header-actions,
-            .status-card {
+            .statues-card,
+            .danger-card,
+            .modal-backdrop {
                 display: none !important;
             }
 
@@ -1223,6 +1354,25 @@
                         </form>
                     </div>
                 </section>
+            <!-- DELETE ORDER CARD -->
+<section class="card danger-card">
+    <div class="card-header">
+        <div class="card-heading">
+            <i class="bi bi-trash3"></i>
+            <h3>Delete Order</h3>
+        </div>
+    </div>
+
+    <div class="danger-body">
+        <p class="danger-text">
+            Permanently remove Order #{{ order.id }} and all of its items. This action cannot be undone.
+        </p>
+        <button type="button" class="btn-danger" id="openDeleteModal">
+            <i class="bi bi-trash3"></i>
+            Delete Order
+        </button>
+    </div>
+</section> 
 
             </aside>
 
@@ -1230,6 +1380,31 @@
     </div>
 
 </main>
+<!-- DELETE CONFIRMATION MODAL -->
+<div class="modal-backdrop" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-dialog">
+        <div class="modal-icon">
+            <i class="bi bi-exclamation-triangle"></i>
+        </div>
+        <h3 id="deleteModalTitle">Delete Order #{{ order.id }}?</h3>
+        <p>
+            This will permanently delete this order and all associated items from the system. This action cannot be undone.
+        </p>
+
+        <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" id="cancelDeleteModal">
+                Cancel
+            </button>
+            <form method="POST" action="{% url 'admin_order_delete' order.id %}" style="flex: 1;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger-solid" style="width: 100%;">
+                    <i class="bi bi-trash3"></i>
+                    Yes, Delete
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
 
 <script>
     (function () {
@@ -1254,6 +1429,33 @@
             syncChips(select.value);
         });
     })();
+      (function () {
+    const modal = document.getElementById("deleteModal");
+    const openBtn = document.getElementById("openDeleteModal");
+    const cancelBtn = document.getElementById("cancelDeleteModal");
+    if (!modal || !openBtn || !cancelBtn) return;
+
+    function openModal() {
+        modal.classList.add("is-open");
+    }
+
+    function closeModal() {
+        modal.classList.remove("is-open");
+    }
+
+    openBtn.addEventListener("click", openModal);
+    cancelBtn.addEventListener("click", closeModal);
+
+    modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("is-open")) {
+            closeModal();
+        }
+    });
+})();
 </script>
 
 </body>
