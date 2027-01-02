@@ -210,6 +210,7 @@ path("admin-menu/option/<int:option_id>/update/", views.admin_update_option, nam
 path("admin-menu/option/<int:option_id>/toggle/", views.admin_toggle_option, name="admin_toggle_option"),
 path("admin-menu/option/<int:option_id>/delete/", views.admin_delete_option, name="admin_delete_option"),
 path("admin-manual-order/", views.admin_manual_order, name="admin_manual_order"),
+path("orders/<int:order_id>/delete/", views.admin_order_delete, name="admin_order_delete"),
 ]
 # project urls.py
 from django.conf import settings
