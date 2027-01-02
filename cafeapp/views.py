@@ -2289,4 +2289,15 @@ def admin_manual_order(request):
             "menu_items": menu_items,
         },
     )
-    
+
+from django.contrib import messages
+from django.shortcuts import get_object_or_404, redirect
+from django.views.decorators.http import require_POST
+from .models import Order  # adjust import as needed
+
+@require_POST
+def admin_order_delete(request, order_id):
+    order = get_object_or_404(Order, id=order_id)
+    order.delete()
+    messages.success(request, f"Order #{order_id} has been deleted.")
+    return redirect("admin_orders")
